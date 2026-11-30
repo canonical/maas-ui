@@ -1,14 +1,14 @@
 import type { ReactElement } from "react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 
 import {
   Button,
-  Card,
   Col,
   Notification as NotificationBanner,
   Row,
   Strip,
 } from "@canonical/react-components";
+import { Card } from "@canonical/react-ds-global";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useSearchParams } from "react-router";
 import * as Yup from "yup";
@@ -62,6 +62,7 @@ export const Login = (): ReactElement => {
   const authenticationError = useSelector(statusSelectors.authenticationError);
   const authenticated = useSelector(statusSelectors.authenticated);
   const noUsers = useSelector(statusSelectors.noUsers);
+  const noUsersTitleId = useId();
 
   const [searchParams] = useSearchParams();
   const redirect = searchParams.get("redirectTo");
@@ -147,88 +148,106 @@ export const Login = (): ReactElement => {
                 </NotificationBanner>
               )
             ) : null}
-            {noUsers ? (
-              <Card title={Labels.NoUsers}>
-                <p>Use the following command to create one:</p>
-                <CodeBlock copyable>{CREATE_ADMIN_COMMAND}</CodeBlock>
-                <Button
-                  className="u-no-margin--bottom"
-                  onClick={() => dispatch(statusActions.checkAuthenticated())}
-                >
-                  Retry
-                </Button>
-              </Card>
-            ) : (
-              <Card>
-                <h1 className="p-card__title p-heading--3">Login</h1>
-                <FormikForm<LoginValues, LoginError>
-                  aria-label={Labels.APILoginForm}
-                  cancelLabel={Labels.Back}
-                  initialValues={{
-                    password: "",
-                    username: "",
-                  }}
-                  onCancel={hasEnteredUsername ? handleBack : null}
-                  onSubmit={(values, formikHelpers) => {
-                    if (!hasEnteredUsername) {
-                      setSubmittedUsername(values.username);
-                      formikHelpers
-                        .setFieldTouched("password", false)
-                        .catch((reason: unknown) => {
-                          throw new FormikFieldChangeError(
-                            "password",
-                            "setFieldTouched",
-                            reason as string
-                          );
-                        });
-                    } else {
-                      if (isOIDCUser) {
-                        // OIDC login - redirect to provider's auth page
-                        window.location.href = loginState.oidcURL;
-                      } else {
-                        // Local login
-                        handleSubmit(values);
-                      }
-                    }
-                  }}
-                  saved={authenticate.isSuccess}
-                  saving={loginState.isPending || authenticate.isPending}
-                  submitLabel={
-                    !hasEnteredUsername
-                      ? "Next"
-                      : isOIDCUser
-                        ? `Login with ${loginState.providerName}`
-                        : Labels.Submit
-                  }
-                  validationSchema={generateSchema(
-                    hasEnteredUsername && !isOIDCUser
+            <div className="grid standalone-card-grid">
+              <Card
+                aria-labelledby={noUsers ? noUsersTitleId : undefined}
+                role="group"
+              >
+                <Card.Header>
+                  {noUsers ? (
+                    <h3 className="u-no-margin--bottom" id={noUsersTitleId}>
+                      {Labels.NoUsers}
+                    </h3>
+                  ) : (
+                    <h1 className="p-heading--3 u-no-margin--bottom">Login</h1>
                   )}
-                >
-                  {isOIDCUser ? (
-                    <p>
-                      Please sign in with {loginState.providerName} to continue.
-                    </p>
-                  ) : null}
-                  <FormikField
-                    disabled={hasEnteredUsername}
-                    label={Labels.Username}
-                    name="username"
-                    required={true}
-                    takeFocus={!hasEnteredUsername}
-                    type="text"
-                  />
-                  <FormikField
-                    aria-hidden={!requirePassword}
-                    hidden={!requirePassword}
-                    label={requirePassword ? Labels.Password : ""}
-                    name="password"
-                    required={requirePassword}
-                    takeFocus={requirePassword}
-                    type="password"
-                  />
-                </FormikForm>
+                </Card.Header>
+                <Card.Content>
+                  {noUsers ? (
+                    <div>
+                      <p>Use the following command to create one:</p>
+                      <CodeBlock copyable>{CREATE_ADMIN_COMMAND}</CodeBlock>
+                      <Button
+                        className="u-no-margin--bottom"
+                        onClick={() =>
+                          dispatch(statusActions.checkAuthenticated())
+                        }
+                      >
+                        Retry
+                      </Button>
+                    </div>
+                  ) : (
+                    <FormikForm<LoginValues, LoginError>
+                      aria-label={Labels.APILoginForm}
+                      cancelLabel={Labels.Back}
+                      initialValues={{
+                        password: "",
+                        username: "",
+                      }}
+                      onCancel={hasEnteredUsername ? handleBack : null}
+                      onSubmit={(values, formikHelpers) => {
+                        if (!hasEnteredUsername) {
+                          setSubmittedUsername(values.username);
+                          formikHelpers
+                            .setFieldTouched("password", false)
+                            .catch((reason: unknown) => {
+                              throw new FormikFieldChangeError(
+                                "password",
+                                "setFieldTouched",
+                                reason as string
+                              );
+                            });
+                        } else {
+                          if (isOIDCUser) {
+                            // OIDC login - redirect to provider's auth page
+                            window.location.href = loginState.oidcURL;
+                          } else {
+                            // Local login
+                            handleSubmit(values);
+                          }
+                        }
+                      }}
+                      saved={authenticate.isSuccess}
+                      saving={loginState.isPending || authenticate.isPending}
+                      submitLabel={
+                        !hasEnteredUsername
+                          ? "Next"
+                          : isOIDCUser
+                            ? `Login with ${loginState.providerName}`
+                            : Labels.Submit
+                      }
+                      validationSchema={generateSchema(
+                        hasEnteredUsername && !isOIDCUser
+                      )}
+                    >
+                      {isOIDCUser ? (
+                        <p>
+                          Please sign in with {loginState.providerName} to
+                          continue.
+                        </p>
+                      ) : null}
+                      <FormikField
+                        disabled={hasEnteredUsername}
+                        label={Labels.Username}
+                        name="username"
+                        required={true}
+                        takeFocus={!hasEnteredUsername}
+                        type="text"
+                      />
+                      <FormikField
+                        aria-hidden={!requirePassword}
+                        hidden={!requirePassword}
+                        label={requirePassword ? Labels.Password : ""}
+                        name="password"
+                        required={requirePassword}
+                        takeFocus={requirePassword}
+                        type="password"
+                      />
+                    </FormikForm>
+                  )}
+                </Card.Content>
               </Card>
-            )}
+            </div>
           </Col>
         </Row>
       </Strip>

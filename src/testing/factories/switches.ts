@@ -19,7 +19,9 @@ export const switchFactory = Factory.define<SwitchResponse>(({ sequence }) => {
     id: sequence,
     name,
     mac_address: `00:00:00:00:00:${sequence}`,
+    management_mac: `02:00:00:00:00:${sequence.toString(16).padStart(2, "0")}`,
     status: "Ready",
+    target_image: "switch-os-1.0",
     ztp_enabled: sequence % 2 !== 0,
   };
 });
