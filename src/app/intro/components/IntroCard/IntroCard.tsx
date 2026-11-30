@@ -1,11 +1,11 @@
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { useId } from "react";
 
 import { Icon } from "@canonical/react-components";
 import type { CardProps } from "@canonical/react-ds-global";
 import { Card } from "@canonical/react-ds-global";
 
-type Props = Omit<CardProps, "children" | "title"> & {
+type Props = Omit<CardProps, "children" | "className" | "title"> & {
   children: ReactNode;
   complete?: boolean;
   hasErrors?: boolean;
@@ -20,7 +20,7 @@ const IntroCard = ({
   title,
   titleLink,
   ...props
-}: Props): React.ReactElement => {
+}: Props): ReactElement => {
   const titleId = useId();
   let icon = "success-grey";
   if (hasErrors) {
@@ -30,8 +30,13 @@ const IntroCard = ({
   }
   return (
     <div className="grid standalone-card-grid">
-      <Card aria-labelledby={titleId} role="group" {...props}>
-        <Card.Header>
+      <Card
+        aria-labelledby={titleId}
+        className="u-no-border"
+        role="group"
+        {...props}
+      >
+        <Card.Header className="u-no-padding--left u-no-padding--right">
           <h1
             className="p-heading--4 u-no-margin--bottom"
             data-testid="section-header-title"
@@ -46,7 +51,9 @@ const IntroCard = ({
             </span>
           ) : null}
         </Card.Header>
-        <Card.Content>{children}</Card.Content>
+        <Card.Content className="u-no-padding--left u-no-padding--right">
+          {children}
+        </Card.Content>
       </Card>
     </div>
   );
