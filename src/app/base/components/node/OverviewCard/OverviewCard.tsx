@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 
-import { Card } from "@canonical/react-components";
+import { Card } from "@canonical/react-ds-global";
 
 import ControllerStatusCard from "./ControllerStatusCard";
 import CpuCard from "./CpuCard";
@@ -20,19 +20,23 @@ type OverviewCardProps = {
 const OverviewCard = ({ node }: OverviewCardProps): ReactElement => {
   const isMachine = nodeIsMachine(node);
   return (
-    <Card className="u-no-padding">
-      <div className="overview-card">
-        {isMachine ? (
-          <MachineStatusCard machine={node} />
-        ) : (
-          <ControllerStatusCard controller={node} />
-        )}
-        <CpuCard node={node} />
-        <MemoryCard node={node} />
-        <StorageCard node={node} />
-        <DetailsCard node={node} />
-      </div>
-    </Card>
+    <div className="grid standalone-card-grid">
+      <Card role="group">
+        <Card.Content className="u-no-padding">
+          <div className="overview-card">
+            {isMachine ? (
+              <MachineStatusCard machine={node} />
+            ) : (
+              <ControllerStatusCard controller={node} />
+            )}
+            <CpuCard node={node} />
+            <MemoryCard node={node} />
+            <StorageCard node={node} />
+            <DetailsCard node={node} />
+          </div>
+        </Card.Content>
+      </Card>
+    </div>
   );
 };
 
