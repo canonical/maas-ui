@@ -17,18 +17,33 @@ describe("IntroCard", () => {
     expect(card.getByRole("link", { name: "Help" })).toBeVisible();
   });
 
-  it.each([
-    { complete: true, hasErrors: false, status: "success" },
-    { complete: true, hasErrors: true, status: "error" },
-    { complete: false, hasErrors: false, status: "success-grey" },
-  ])("exposes the $status status to assistive technology", (props) => {
-    const { complete, hasErrors, status } = props;
+  it("exposes a success status when complete without errors", () => {
     renderWithProviders(
-      <IntroCard complete={complete} hasErrors={hasErrors} title="Setup MAAS">
+      <IntroCard complete={true} hasErrors={false} title="Setup MAAS">
         Card content
       </IntroCard>
     );
 
-    expect(screen.getByRole("img", { name: status })).toBeVisible();
+    expect(screen.getByRole("img", { name: "success" })).toBeVisible();
+  });
+
+  it("exposes an error status when complete with errors", () => {
+    renderWithProviders(
+      <IntroCard complete={true} hasErrors={true} title="Setup MAAS">
+        Card content
+      </IntroCard>
+    );
+
+    expect(screen.getByRole("img", { name: "error" })).toBeVisible();
+  });
+
+  it("exposes an incomplete success status when incomplete", () => {
+    renderWithProviders(
+      <IntroCard complete={false} hasErrors={false} title="Setup MAAS">
+        Card content
+      </IntroCard>
+    );
+
+    expect(screen.getByRole("img", { name: "success-grey" })).toBeVisible();
   });
 });
