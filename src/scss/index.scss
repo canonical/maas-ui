@@ -106,7 +106,6 @@
 @import "@/app/base/components/node/OverviewCard";
 @import "@/app/base/components/node/StorageTables/AvailableStorageTable";
 @import "@/app/base/components/NodeName";
-@import "@/app/base/components/NodeSummaryNetworkCard";
 @import "@/app/base/components/NodeSummaryNetworkCard/NetworkCardTable";
 @import "@/app/base/components/Placeholder";
 @import "@/app/base/components/Popover";
@@ -134,7 +133,6 @@
 @include NetworkCardTable;
 @include NetworkTable;
 @include NodeName;
-@include NodeSummaryNetworkCard;
 @include NodeTestsTable;
 @include OverviewCard;
 @include Placeholder;

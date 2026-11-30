@@ -9,4 +9,13 @@
       grid-column-gap: map.get($grid-gutter-widths, small);
     }
   }
+
+  // Give one Card its four section tracks without gaps for absent sections.
+  .grid.standalone-card-grid {
+    align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(4, auto);
+    margin-block-end: $spv--x-large;
+    row-gap: 0;
+  }
 }

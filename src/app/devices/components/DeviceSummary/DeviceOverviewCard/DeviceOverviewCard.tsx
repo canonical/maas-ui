@@ -1,4 +1,4 @@
-import { Card } from "@canonical/react-components";
+import { Card } from "@canonical/react-ds-global";
 import { useSelector } from "react-redux";
 
 import LabelledList from "@/app/base/components/LabelledList";
@@ -34,43 +34,48 @@ const DeviceOverviewCard = ({ systemId }: Props): React.ReactElement | null => {
     zone: { name: zoneName },
   } = device;
   return (
-    <Card>
-      <h4 className="p-muted-heading u-sv1">Overview</h4>
-      <hr />
-      <LabelledList
-        className="u-no-margin--bottom"
-        items={[
-          {
-            label: "Owner",
-            value: owner || "—",
-          },
-          {
-            label: "Domain",
-            value: domainName || "—",
-          },
-          {
-            label: "Zone",
-            value: zoneName || "—",
-          },
-          {
-            label: "Note",
-            value: isDeviceDetails(device) ? (
-              <span data-testid="device-note">{device.description || "—"}</span>
-            ) : (
-              <Spinner data-testid="loading-note" />
-            ),
-          },
-          {
-            label: "Tags",
-            value: tagsLoaded ? (
-              <span data-testid="device-tags">{tagDisplay}</span>
-            ) : (
-              <Spinner data-testid="loading-tags" />
-            ),
-          },
-        ]}
-      />
-    </Card>
+    <div className="grid standalone-card-grid">
+      <Card>
+        <Card.Header>
+          <h4 className="p-muted-heading u-no-margin--bottom">Overview</h4>
+        </Card.Header>
+        <Card.Content>
+          <LabelledList
+            className="u-no-margin--bottom"
+            items={[
+              {
+                label: "Owner",
+                value: owner || "—",
+              },
+              {
+                label: "Domain",
+                value: domainName || "—",
+              },
+              {
+                label: "Zone",
+                value: zoneName || "—",
+              },
+              {
+                label: "Note",
+                value: isDeviceDetails(device) ? (
+                  <span data-testid="device-note">{device.description || "—"}</span>
+                ) : (
+                  <Spinner data-testid="loading-note" />
+                ),
+              },
+              {
+                label: "Tags",
+                value: tagsLoaded ? (
+                  <span data-testid="device-tags">{tagDisplay}</span>
+                ) : (
+                  <Spinner data-testid="loading-tags" />
+                ),
+              },
+            ]}
+          />
+        </Card.Content>
+      </Card>
+    </div>
   );
 };
 

@@ -1,4 +1,4 @@
-import { Card } from "@canonical/react-components";
+import { Card } from "@canonical/react-ds-global";
 
 import LabelledList from "@/app/base/components/LabelledList";
 import type { CertificateMetadata as CertificateMetadataType } from "@/app/store/general/types";
@@ -9,22 +9,26 @@ type Props = {
 
 const CertificateMetadata = ({ metadata }: Props): React.ReactElement => {
   return (
-    <Card className="certificate-metadata">
-      <LabelledList
-        className="certificate-metadata__list u-no-margin--bottom"
-        items={[
-          { label: "CN", value: metadata.CN },
-          {
-            label: "Expiration date",
-            value: metadata.expiration,
-          },
-          {
-            label: "Fingerprint",
-            value: metadata.fingerprint,
-          },
-        ]}
-      />
-    </Card>
+    <div className="grid standalone-card-grid">
+      <Card className="certificate-metadata">
+        <Card.Content>
+          <LabelledList
+            className="certificate-metadata__list u-no-margin--bottom"
+            items={[
+              { label: "CN", value: metadata.CN },
+              {
+                label: "Expiration date",
+                value: metadata.expiration,
+              },
+              {
+                label: "Fingerprint",
+                value: metadata.fingerprint,
+              },
+            ]}
+          />
+        </Card.Content>
+      </Card>
+    </div>
   );
 };
 

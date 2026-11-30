@@ -1,7 +1,5 @@
 @mixin HardwareCard {
     .hardware-card {
-        padding: $spv--small $sph--large $spv--large $sph--large;
-
         li.p-list__item {
             padding: $spv--small 0 !important;
         }
