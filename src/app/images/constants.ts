@@ -105,4 +105,8 @@ export const ARCHITECTURES = [
     label: "i386",
     value: "i386",
   },
+  {
+    label: "riscv64",
+    value: "riscv64",
+  },
 ] as const;
