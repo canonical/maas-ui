@@ -11,6 +11,15 @@
         flex-shrink: 0;
         overflow-y: auto;
 
+        // The secondary navigation is wrapped in a themed background div
+        // (see AppLayout). Without an explicit height, that wrapper collapses
+        // to the height of its content, which breaks the `min-height: 100%`
+        // chain down to `.p-side-navigation` and stops the nav's background
+        // from stretching to the bottom of the screen.
+        > * {
+          height: 100%;
+        }
+
         // The nav is always rendered, even when empty. Only reserve space for
         // it (its height on mobile, and the scrollbar gutter) when the
         // secondary navigation is open, otherwise the empty element adds extra
