@@ -11,12 +11,13 @@
         flex-shrink: 0;
         overflow-y: auto;
 
-        // The secondary navigation is wrapped in a themed background div
-        // (see AppLayout). Without an explicit height, that wrapper collapses
-        // to the height of its content, which breaks the `min-height: 100%`
-        // chain down to `.p-side-navigation` and stops the nav's background
-        // from stretching to the bottom of the screen.
-        > * {
+        // The secondary navigation is wrapped in `.l-main__nav-inner` (see
+        // AppLayout) to apply a themed background. Without an explicit
+        // height, that wrapper collapses to the height of its content, which
+        // breaks the `min-height: 100%` chain down to `.p-side-navigation`
+        // and stops the nav's background from stretching to the bottom of
+        // the screen.
+        .l-main__nav-inner {
           height: 100%;
         }
 
