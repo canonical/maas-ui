@@ -1,54 +1,34 @@
 import IntroCard from "./IntroCard";
 
-import { screen, renderWithProviders } from "@/testing/utils";
+import { screen, renderWithProviders, within } from "@/testing/utils";
 
 describe("IntroCard", () => {
-  it("displays a title link if supplied", () => {
+  it("exposes the help link separately from the card heading", () => {
     renderWithProviders(
-      <IntroCard
-        title="Setup MAAS"
-        titleLink={
-          <a data-testid="help-link" href="#help">
-            Help!
-          </a>
-        }
-      >
+      <IntroCard title="Setup MAAS" titleLink={<a href="#help">Help</a>}>
         Card content
       </IntroCard>
     );
-    expect(screen.getByText("Help!")).toBeInTheDocument();
+
+    const card = within(screen.getByRole("group", { name: /Setup MAAS/ }));
+    expect(
+      card.getByRole("heading", { level: 1, name: /Setup MAAS/ })
+    ).not.toHaveAccessibleName(/Help/);
+    expect(card.getByRole("link", { name: "Help" })).toBeVisible();
   });
 
-  it("can display a green tick icon", () => {
+  it.each([
+    { complete: true, hasErrors: false, status: "success" },
+    { complete: true, hasErrors: true, status: "error" },
+    { complete: false, hasErrors: false, status: "success-grey" },
+  ])("exposes the $status status to assistive technology", (props) => {
+    const { complete, hasErrors, status } = props;
     renderWithProviders(
-      <IntroCard complete title="Setup MAAS">
+      <IntroCard complete={complete} hasErrors={hasErrors} title="Setup MAAS">
         Card content
       </IntroCard>
     );
-    const icon = screen.getByLabelText("success");
-    expect(icon).toBeInTheDocument();
-    expect(icon).toHaveClass("p-icon--success");
-  });
 
-  it("can display an error icon", () => {
-    renderWithProviders(
-      <IntroCard hasErrors title="Setup MAAS">
-        Card content
-      </IntroCard>
-    );
-    const icon = screen.getByLabelText("error");
-    expect(icon).toBeInTheDocument();
-    expect(icon).toHaveClass("p-icon--error");
-  });
-
-  it("can display a grey tick icon", () => {
-    renderWithProviders(
-      <IntroCard complete={false} title="Setup MAAS">
-        Card content
-      </IntroCard>
-    );
-    const icon = screen.getByLabelText("success-grey");
-    expect(icon).toBeInTheDocument();
-    expect(icon).toHaveClass("p-icon--success-grey");
+    expect(screen.getByRole("img", { name: status })).toBeVisible();
   });
 });

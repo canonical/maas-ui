@@ -1,6 +1,7 @@
 import { useState } from "react";
 
-import { ActionButton, Button, Card, Icon } from "@canonical/react-components";
+import { ActionButton, Button, Icon } from "@canonical/react-components";
+import { Card } from "@canonical/react-ds-global";
 
 import { useCompleteIntro, useGetCurrentUser } from "@/app/api/query/auth";
 import { useListSshKeys } from "@/app/api/query/sshKeys";
@@ -83,28 +84,32 @@ const UserIntro = (): React.ReactElement => {
         </ActionButton>
       </div>
       {showSkip && (
-        <Card data-testid="skip-setup" highlighted>
-          <TableConfirm
-            confirmLabel={Labels.Skip}
-            errors={completeIntro.error?.message}
-            finished={completeIntro.isSuccess}
-            inProgress={completeIntro.isPending && showSkip}
-            message={
-              <>
-                <Icon className="is-inline" name="warning" />
-                {Labels.AreYouSure}
-              </>
-            }
-            onClose={() => {
-              setShowSkip(false);
-            }}
-            onConfirm={() => {
-              setCookie("skipintro", "true");
-              completeIntro.mutate({});
-            }}
-            sidebar={false}
-          />
-        </Card>
+        <div className="grid standalone-card-grid">
+          <Card data-testid="skip-setup" role="group">
+            <Card.Content>
+              <TableConfirm
+                confirmLabel={Labels.Skip}
+                errors={completeIntro.error?.message}
+                finished={completeIntro.isSuccess}
+                inProgress={completeIntro.isPending && showSkip}
+                message={
+                  <>
+                    <Icon className="is-inline" name="warning" />
+                    {Labels.AreYouSure}
+                  </>
+                }
+                onClose={() => {
+                  setShowSkip(false);
+                }}
+                onConfirm={() => {
+                  setCookie("skipintro", "true");
+                  completeIntro.mutate({});
+                }}
+                sidebar={false}
+              />
+            </Card.Content>
+          </Card>
+        </div>
       )}
     </IntroSection>
   );

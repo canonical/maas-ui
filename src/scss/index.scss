@@ -163,10 +163,6 @@
 @include ImagesTable;
 @include DownloadImages;
 
-// intro
-@import "@/app/intro/views/MaasIntro";
-@include MaasIntro;
-
 // kvm
 @import "@/app/base/components/MachineSelect";
 @include MachineSelect;

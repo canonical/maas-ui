@@ -1,6 +1,7 @@
 import { useState } from "react";
 
-import { Card, Icon } from "@canonical/react-components";
+import { Icon } from "@canonical/react-components";
+import { Card } from "@canonical/react-ds-global";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router";
 import * as Yup from "yup";
@@ -134,36 +135,40 @@ const MaasIntro = (): React.ReactElement => {
           <ConnectivityCard />
         </FormikForm>
         {showSkip && (
-          <Card data-testid="skip-setup" highlighted>
-            <TableConfirm
-              confirmLabel={
-                user.data?.statistics?.completed_intro
-                  ? Labels.SecondarySubmit
-                  : Labels.SkipToUserSetup
-              }
-              message={
-                <>
-                  <Icon className="is-inline" name="warning" />
-                  {Labels.AreYouSure}
-                </>
-              }
-              onClose={() => {
-                setShowSkip(false);
-              }}
-              onConfirm={() => {
-                dispatch(configActions.update({ completed_intro: true }));
-                setCookie("skipsetupintro", "true");
-                if (!user.data?.statistics?.completed_intro) {
-                  navigate({ pathname: urls.intro.user });
-                } else {
-                  navigate({
-                    pathname: exitURL,
-                  });
-                }
-              }}
-              sidebar={false}
-            />
-          </Card>
+          <div className="grid standalone-card-grid">
+            <Card data-testid="skip-setup" role="group">
+              <Card.Content>
+                <TableConfirm
+                  confirmLabel={
+                    user.data?.statistics?.completed_intro
+                      ? Labels.SecondarySubmit
+                      : Labels.SkipToUserSetup
+                  }
+                  message={
+                    <>
+                      <Icon className="is-inline" name="warning" />
+                      {Labels.AreYouSure}
+                    </>
+                  }
+                  onClose={() => {
+                    setShowSkip(false);
+                  }}
+                  onConfirm={() => {
+                    dispatch(configActions.update({ completed_intro: true }));
+                    setCookie("skipsetupintro", "true");
+                    if (!user.data?.statistics?.completed_intro) {
+                      navigate({ pathname: urls.intro.user });
+                    } else {
+                      navigate({
+                        pathname: exitURL,
+                      });
+                    }
+                  }}
+                  sidebar={false}
+                />
+              </Card.Content>
+            </Card>
+          </div>
         )}
       </>
     </IntroSection>

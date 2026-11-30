@@ -1,18 +1,17 @@
 import type { ReactNode } from "react";
+import { useId } from "react";
 
-import type { CardProps, PropsWithSpread } from "@canonical/react-components";
-import { Card, Icon } from "@canonical/react-components";
+import { Icon } from "@canonical/react-components";
+import type { CardProps } from "@canonical/react-ds-global";
+import { Card } from "@canonical/react-ds-global";
 
-type Props = PropsWithSpread<
-  {
-    children: ReactNode;
-    complete?: boolean;
-    hasErrors?: boolean;
-    title: ReactNode;
-    titleLink?: ReactNode;
-  },
-  CardProps
->;
+type Props = Omit<CardProps, "children" | "title"> & {
+  children: ReactNode;
+  complete?: boolean;
+  hasErrors?: boolean;
+  title: ReactNode;
+  titleLink?: ReactNode;
+};
 
 const IntroCard = ({
   children,
@@ -22,6 +21,7 @@ const IntroCard = ({
   titleLink,
   ...props
 }: Props): React.ReactElement => {
+  const titleId = useId();
   let icon = "success-grey";
   if (hasErrors) {
     icon = "error";
@@ -29,29 +29,26 @@ const IntroCard = ({
     icon = "success";
   }
   return (
-    <Card
-      className="maas-intro__card"
-      highlighted
-      title={
-        <>
-          <span className="u-flex--between">
-            <h1 className="p-heading--4" data-testid="section-header-title">
-              <Icon aria-label={icon} name={icon} />
-              &ensp;{title}
-            </h1>
-            {titleLink ? (
-              <span className="p-text--default u-text--default-size">
-                {titleLink}
-              </span>
-            ) : null}
-          </span>
-          <hr />
-        </>
-      }
-      {...props}
-    >
-      {children}
-    </Card>
+    <div className="grid standalone-card-grid">
+      <Card aria-labelledby={titleId} role="group" {...props}>
+        <Card.Header>
+          <h1
+            className="p-heading--4 u-no-margin--bottom"
+            data-testid="section-header-title"
+            id={titleId}
+          >
+            <Icon aria-label={icon} name={icon} role="img" />
+            &ensp;{title}
+          </h1>
+          {titleLink ? (
+            <span className="p-text--default u-text--default-size">
+              {titleLink}
+            </span>
+          ) : null}
+        </Card.Header>
+        <Card.Content>{children}</Card.Content>
+      </Card>
+    </div>
   );
 };
 

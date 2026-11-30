@@ -33,19 +33,17 @@ describe("UserIntro", () => {
       );
   });
 
-  it("displays a green tick icon when there are ssh keys", async () => {
+  it("shows the SSH key setup as complete when there are SSH keys", async () => {
     renderWithProviders(<UserIntro />, {
       initialEntries: ["/intro/user"],
     });
 
     await waitForLoading();
 
-    const icon = screen.getByLabelText("success");
-    expect(icon).toBeInTheDocument();
-    expect(icon).toHaveClass("p-icon--success");
+    expect(screen.getByRole("img", { name: "success" })).toBeVisible();
   });
 
-  it("displays a grey tick icon when there are no ssh keys", async () => {
+  it("shows the SSH key setup as incomplete when there are no SSH keys", async () => {
     mockServer.use(
       sshKeyResolvers.listSshKeys.handler({ items: [], total: 0 })
     );
@@ -54,9 +52,7 @@ describe("UserIntro", () => {
     });
 
     await waitForLoading();
-    const icon = screen.getByLabelText("success-grey");
-    expect(icon).toBeInTheDocument();
-    expect(icon).toHaveClass("p-icon--success-grey");
+    expect(screen.getByRole("img", { name: "success-grey" })).toBeVisible();
   });
 
   it("redirects if the user has already completed the intro", async () => {
