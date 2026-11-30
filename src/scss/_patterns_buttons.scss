@@ -61,6 +61,39 @@
     transition-duration: revert-layer;
   }
 
+  // Theme fixes. Pragma's palette differs from MAAS's Vanilla theme, so adjust
+  // a few channels where Pragma's look clashes with the surrounding UI.
+  button:where(.ds.button) {
+    // Pragma's highlighted (white) border is too stark against Vanilla's dark
+    // theme, so dark mode uses Pragma's standard grey border instead.
+    --button-color-border: light-dark(
+      var(--color-border-highlighted),
+      var(--color-border)
+    );
+  }
+
+  // Ghost buttons sit on Vanilla's page background, which doesn't match
+  // Pragma's ghost surface, so keep them transparent until hovered.
+  button:where(.ds.button.secondary, .ds.button.tertiary) {
+    --modifier-surface: transparent;
+    --modifier-surface-disabled: transparent;
+  }
+
+  // Pragma wraps all children in a single `.label`, so recreate Vanilla's
+  // `has-icon` spacing for Vanilla icons, at the same specificity as Vanilla's.
+  .ds.button:where(.has-icon) [class*="p-icon"] {
+    margin-left: $sph--small;
+    margin-right: $sph--small;
+
+    &:first-child {
+      margin-left: -$sph--small;
+    }
+
+    &:last-child {
+      margin-right: -$sph--small;
+    }
+  }
+
   // The Button adapter marks disabled buttons with `aria-disabled` (as Vanilla
   // does) so they keep receiving hover/focus for tooltips. Pragma only styles
   // `:disabled`, so mirror its disabled tokens here.
@@ -69,9 +102,14 @@
       --modifier-surface-disabled,
       var(--button-color-background-disabled)
     );
-    border-color: var(
-      --modifier-color-border-disabled,
-      var(--color-border-highlighted-disabled)
+    border-color: color-mix(
+      in srgb,
+      var(
+          --modifier-color-border-disabled,
+          var(--color-border-highlighted-disabled)
+        )
+        calc(var(--modifier-outline, 0) * 100%),
+      transparent
     );
     color: var(--modifier-color-text-disabled, var(--color-text-disabled));
     cursor: not-allowed;
@@ -89,6 +127,23 @@
   button:where(.ds.button.link)[aria-disabled="true"] {
     background-color: transparent;
     border-color: transparent;
+  }
+
+  // In dark mode Pragma puts near-black disabled text on dark coloured fills,
+  // which is unreadable, so use muted light text there instead.
+  button:where(.ds.button.primary:is(.constructive, .destructive)) {
+    --modifier-color-text-disabled: light-dark(
+      var(--color-text-onForegroundPrimary-disabled),
+      color-mix(in srgb, var(--color-palette-white) 70%, transparent)
+    );
+  }
+
+  // Link-variant buttons use MAAS's link colour so they match other links, and
+  // drop Vanilla's block padding so they keep their inline link height.
+  button:where(.ds.button.link) {
+    color: var(--vf-color-link-default);
+    padding-bottom: 0;
+    padding-top: 0;
   }
 
   // Link-variant buttons used as navigation items or table headers keep their

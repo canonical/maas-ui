@@ -53,7 +53,16 @@ describe("Button", () => {
     expect(button).toHaveAttribute("type", "button");
     expect(button).not.toHaveAttribute("dense");
     expect(button).not.toHaveAttribute("hasIcon");
+    expect(button).toHaveClass("has-icon");
     expect(button.querySelector("i")).toHaveClass("p-icon--edit");
+  });
+
+  it("only adds the has-icon class when hasIcon is set", () => {
+    renderWithProviders(<Button className="custom">Save</Button>);
+
+    const button = screen.getByRole("button", { name: "Save" });
+    expect(button).toHaveClass("custom");
+    expect(button).not.toHaveClass("has-icon");
   });
 
   it("disables the button with aria-disabled so it stays focusable", async () => {

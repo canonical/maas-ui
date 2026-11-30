@@ -18,7 +18,7 @@ type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> & {
   className?: classNames.Argument;
   /** Accepted so existing call sites type-check. Pragma has no dense size. */
   dense?: boolean;
-  /** Accepted so existing call sites type-check. Icons stay in `children`. */
+  /** Spaces Vanilla `p-icon` children from the label, as Vanilla's `has-icon` did. */
   hasIcon?: boolean;
   /** Accepted so existing call sites type-check. Pragma buttons are inline-flex. */
   inline?: boolean;
@@ -55,7 +55,7 @@ const Button = ({
   className,
   dense: _dense,
   disabled,
-  hasIcon: _hasIcon,
+  hasIcon,
   inline: _inline,
   onClick,
   small: _small,
@@ -70,7 +70,7 @@ const Button = ({
       aria-disabled={disabled || undefined}
       {...buttonProps}
       anticipation={mapped.anticipation}
-      className={classNames(className) || undefined}
+      className={classNames(className, { "has-icon": hasIcon }) || undefined}
       importance={mapped.importance}
       onClick={
         disabled
