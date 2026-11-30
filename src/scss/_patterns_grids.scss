@@ -18,4 +18,11 @@
     margin-block-end: $spv--x-large;
     row-gap: 0;
   }
+
+  // Use Vanilla's higher-contrast border colour for Pragma cards.
+  // Pragma borders currently have too low contrast.
+  // TODO: remove override when Pragma colors are to be adopted globally
+  .ds.card {
+    --card-color-border: var(--vf-color-border-default);
+  }
 }
