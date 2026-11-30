@@ -1,10 +1,11 @@
 import { useState } from "react";
 
-import { ActionButton, Button, Icon } from "@canonical/react-components";
+import { ActionButton, Icon } from "@canonical/react-components";
 import { Card } from "@canonical/react-ds-global";
 
 import { useCompleteIntro, useGetCurrentUser } from "@/app/api/query/auth";
 import { useListSshKeys } from "@/app/api/query/sshKeys";
+import Button from "@/app/base/components/Button";
 import TableConfirm from "@/app/base/components/TableConfirm";
 import { useCycled } from "@/app/base/hooks";
 import IntroCard from "@/app/intro/components/IntroCard";
