@@ -54,7 +54,10 @@ const DevicesTable = ({
       className="devices-table"
       columns={columns}
       data={devices.map(
-        (device): DeviceRow => ({ ...device, zone: device.zone.name })
+        (device): DeviceRow => ({
+          ...device,
+          zone: device.zone.name,
+        })
       )}
       isLoading={devicesLoading}
       noData="No devices available."

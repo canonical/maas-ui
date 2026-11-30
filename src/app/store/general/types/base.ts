@@ -113,6 +113,7 @@ export type KnownArchitecture =
   | "armhf"
   | "i386"
   | "ppc64el"
+  | "riscv64"
   | "s390x";
 
 export type KnownArchitecturesState = {
