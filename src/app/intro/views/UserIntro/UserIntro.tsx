@@ -1,27 +1,26 @@
-import { useState } from "react";
+import { ActionButton } from "@canonical/react-components";
 
-import { ActionButton, Icon } from "@canonical/react-components";
-import { Card } from "@canonical/react-ds-global";
+import SkipUserSetup, {
+  Labels as SkipUserSetupLabels,
+} from "./SkipUserSetup/SkipUserSetup";
 
 import { useCompleteIntro, useGetCurrentUser } from "@/app/api/query/auth";
 import { useListSshKeys } from "@/app/api/query/sshKeys";
 import Button from "@/app/base/components/Button";
-import TableConfirm from "@/app/base/components/TableConfirm";
 import { useCycled } from "@/app/base/hooks";
+import { useModal } from "@/app/base/modal-context";
 import IntroCard from "@/app/intro/components/IntroCard";
 import IntroSection from "@/app/intro/components/IntroSection";
 import { AddSSHKey } from "@/app/preferences/views/SSHKeys/components";
 import SSHKeysList from "@/app/preferences/views/SSHKeys/views";
-import { formatErrors, setCookie } from "@/app/utils";
+import { formatErrors } from "@/app/utils";
 
 export enum Labels {
   Continue = "Finish setup",
-  Skip = "Skip user setup",
-  AreYouSure = "Are you sure you want to skip your user setup? You will still be able to manage your SSH keys in your user preferences.",
 }
 
 const UserIntro = (): React.ReactElement => {
-  const [showSkip, setShowSkip] = useState(false);
+  const { openModal } = useModal();
 
   const user = useGetCurrentUser();
   const eTag = user.data?.headers?.get("ETag");
@@ -62,16 +61,19 @@ const UserIntro = (): React.ReactElement => {
         <Button
           data-testid="skip-button"
           onClick={() => {
-            setShowSkip(true);
+            openModal({
+              component: SkipUserSetup,
+              title: SkipUserSetupLabels.Skip,
+            });
           }}
         >
-          {Labels.Skip}
+          {SkipUserSetupLabels.Skip}
         </Button>
         <ActionButton
           appearance="positive"
           data-testid="continue-button"
           disabled={!hasSSHKeys}
-          loading={completeIntro.isPending && !showSkip}
+          loading={completeIntro.isPending}
           onClick={() => {
             completeIntro.mutate({
               headers: {
@@ -84,34 +86,6 @@ const UserIntro = (): React.ReactElement => {
           {Labels.Continue}
         </ActionButton>
       </div>
-      {showSkip && (
-        <div className="grid standalone-card-grid">
-          <Card data-testid="skip-setup" role="group">
-            <Card.Content>
-              <TableConfirm
-                confirmLabel={Labels.Skip}
-                errors={completeIntro.error?.message}
-                finished={completeIntro.isSuccess}
-                inProgress={completeIntro.isPending && showSkip}
-                message={
-                  <>
-                    <Icon className="is-inline" name="warning" />
-                    {Labels.AreYouSure}
-                  </>
-                }
-                onClose={() => {
-                  setShowSkip(false);
-                }}
-                onConfirm={() => {
-                  setCookie("skipintro", "true");
-                  completeIntro.mutate({});
-                }}
-                sidebar={false}
-              />
-            </Card.Content>
-          </Card>
-        </div>
-      )}
     </IntroSection>
   );
 };
