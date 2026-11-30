@@ -230,7 +230,9 @@ describe("Login", () => {
     expect(
       within(notice).getByRole("heading", { level: 3, name: Labels.NoUsers })
     ).toBeInTheDocument();
-    expect(within(notice).getByText("sudo maas createadmin")).toBeInTheDocument();
+    expect(
+      within(notice).getByText("sudo maas createadmin")
+    ).toBeInTheDocument();
     expect(
       within(notice).getByRole("button", { name: "Copy" })
     ).toBeInTheDocument();

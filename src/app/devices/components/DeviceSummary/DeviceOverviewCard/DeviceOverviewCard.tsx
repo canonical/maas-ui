@@ -58,7 +58,9 @@ const DeviceOverviewCard = ({ systemId }: Props): React.ReactElement | null => {
               {
                 label: "Note",
                 value: isDeviceDetails(device) ? (
-                  <span data-testid="device-note">{device.description || "—"}</span>
+                  <span data-testid="device-note">
+                    {device.description || "—"}
+                  </span>
                 ) : (
                   <Spinner data-testid="loading-note" />
                 ),

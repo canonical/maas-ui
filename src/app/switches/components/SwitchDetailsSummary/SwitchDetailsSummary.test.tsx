@@ -20,9 +20,9 @@ describe("SwitchDetailsSummary", () => {
       )
     ).toBeInTheDocument();
     expect(
-      await within(screen.getByRole("group", { name: "Mac Address" })).findByText(
-        "02:00:00:00:00:01"
-      )
+      await within(
+        screen.getByRole("group", { name: "Mac Address" })
+      ).findByText("02:00:00:00:00:01")
     ).toBeInTheDocument();
   });
 });

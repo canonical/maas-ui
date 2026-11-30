@@ -75,7 +75,8 @@ const HardwareCard = ({ node }: Props): React.ReactElement => {
               },
               {
                 label: Labels.MainboardFirmware,
-                value: node.metadata.mainboard_firmware_vendor || Labels.Unknown,
+                value:
+                  node.metadata.mainboard_firmware_vendor || Labels.Unknown,
               },
               {
                 label: Labels.BiosBootMode,
@@ -85,7 +86,8 @@ const HardwareCard = ({ node }: Props): React.ReactElement => {
               },
               {
                 label: Labels.MainboardVersion,
-                value: node.metadata.mainboard_firmware_version || Labels.Unknown,
+                value:
+                  node.metadata.mainboard_firmware_version || Labels.Unknown,
               },
               {
                 label: Labels.Date,
