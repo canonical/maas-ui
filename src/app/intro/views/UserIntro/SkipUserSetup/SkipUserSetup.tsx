@@ -6,7 +6,6 @@ import { useModal } from "@/app/base/modal-context";
 import { setCookie } from "@/app/utils";
 
 export enum Labels {
-  AreYouSure = "Are you sure you want to skip your user setup? You will still be able to manage your SSH keys in your user preferences.",
   Skip = "Skip user setup",
 }
 
@@ -19,7 +18,15 @@ const SkipUserSetup = (): ReactElement => {
       aria-label={Labels.Skip}
       errors={completeIntro.error}
       initialValues={{}}
-      message={Labels.AreYouSure}
+      message={
+        <>
+          <p>Are you sure you want to skip your user setup?</p>
+          <p>
+            You will still be able to manage your SSH keys in your user
+            preferences.
+          </p>
+        </>
+      }
       modelType="user setup"
       onCancel={closeModal}
       onSubmit={() => {

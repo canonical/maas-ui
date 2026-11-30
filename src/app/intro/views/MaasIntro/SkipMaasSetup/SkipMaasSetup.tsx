@@ -13,7 +13,6 @@ import { configActions } from "@/app/store/config";
 import { setCookie } from "@/app/utils";
 
 export enum Labels {
-  AreYouSure = "Are you sure you want to skip the initial MAAS setup? You will still be able to find all configuration options in the Settings and Images tabs.",
   SkipSetup = "Skip setup",
   SkipToUserSetup = "Skip to user setup",
 }
@@ -30,7 +29,15 @@ const SkipMaasSetup = (): ReactElement => {
     <ModelActionForm
       aria-label={Labels.SkipSetup}
       initialValues={{}}
-      message={Labels.AreYouSure}
+      message={
+        <>
+          <p>Are you sure you want to skip the initial MAAS setup?</p>
+          <p>
+            You will still be able to find all configuration options in the
+            Settings and Images tabs.
+          </p>
+        </>
+      }
       modelType="setup"
       onCancel={closeModal}
       onSubmit={() => {
