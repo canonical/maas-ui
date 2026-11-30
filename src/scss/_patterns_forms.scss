@@ -46,6 +46,12 @@
     }
   }
 
+  .maas-form-help {
+    @extend %small-text;
+    color: $color-mid-dark;
+    margin-top: $spv--x-small;
+  }
+
   // Make text small for readonly text areas.
   // Used for displaying very long strings, e.g. certificates.
   .p-textarea--readonly {

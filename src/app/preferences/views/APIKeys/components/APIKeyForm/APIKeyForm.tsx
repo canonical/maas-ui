@@ -85,7 +85,7 @@ export const APIKeyForm = ({ token }: Props): React.ReactElement => {
           />
         </Col>
         <Col size={12}>
-          <p className="form-card__help">
+          <p className="maas-form-help">
             The API key is used to log in to the API from the MAAS CLI and by
             other services connecting to MAAS, such as Juju.
           </p>

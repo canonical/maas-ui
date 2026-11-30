@@ -65,7 +65,7 @@ export const AddSSLKey = (): ReactElement => {
           />
         </Col>
         <Col size={12}>
-          <p className="form-card__help">
+          <p className="maas-form-help">
             You will be able to access Windows winrm service with a registered
             key.
           </p>
