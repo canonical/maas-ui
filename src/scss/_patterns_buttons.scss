@@ -145,16 +145,11 @@
     border-color: transparent;
   }
 
-  // In dark mode Pragma puts near-black text on its green/red fills, which
-  // doesn't match MAAS's theme, so keep the text white as Vanilla did, with
-  // muted white text when disabled.
-  :is(a, button):where(.ds.button.primary:is(.constructive, .destructive)) {
-    --modifier-color-icon: var(--color-palette-white);
-    --modifier-color-text: var(--color-palette-white);
-    --modifier-color-text-disabled: light-dark(
-      var(--color-text-onForegroundPrimary-disabled),
-      color-mix(in srgb, var(--color-palette-white) 70%, transparent)
-    );
+  // ActionButton uses a light (white) loading/success icon on green/red primary
+  // buttons to match their white text. Pragma's dark theme uses black text on
+  // these fills, so make the icon black there too.
+  .is-dark .ds.button.primary:is(.constructive, .destructive) .is-light {
+    filter: brightness(0);
   }
 
   // Link-variant buttons use MAAS's link colour so they match other links, and
