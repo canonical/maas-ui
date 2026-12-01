@@ -1,13 +1,14 @@
 import type { ReactNode } from "react";
 
 import {
-  ActionButton,
   Col,
   Notification as NotificationBanner,
   Row,
 } from "@canonical/react-components";
-import type { ActionButtonProps, ColSize } from "@canonical/react-components";
+import type { ColSize } from "@canonical/react-components";
 
+import ActionButton from "@/app/base/components/ActionButton";
+import type { ActionButtonProps } from "@/app/base/components/ActionButton";
 import Button from "@/app/base/components/Button";
 import { COL_SIZES } from "@/app/base/constants";
 import { useCycled } from "@/app/base/hooks";

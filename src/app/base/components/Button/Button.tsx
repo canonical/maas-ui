@@ -1,5 +1,5 @@
 import type {
-  ButtonHTMLAttributes,
+  ComponentProps,
   MouseEvent,
   ReactElement,
   ReactNode,
@@ -8,10 +8,10 @@ import type {
 import { Button as PragmaButton } from "@canonical/react-ds-global";
 import classNames from "classnames";
 
-type Appearance =
+export type Appearance =
   "" | "base" | "brand" | "link" | "negative" | "neutral" | "positive";
 
-type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> & {
+export type ButtonProps = Omit<ComponentProps<"button">, "className"> & {
   /** Vanilla appearance. Mapped onto Pragma importance, anticipation, and variant. */
   appearance?: Appearance | string;
   children?: ReactNode;
@@ -26,8 +26,8 @@ type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> & {
   small?: boolean;
 };
 
-const mapAppearance = (
-  appearance: Props["appearance"]
+export const mapAppearance = (
+  appearance: ButtonProps["appearance"]
 ): {
   anticipation?: "constructive" | "destructive";
   importance: "primary" | "secondary" | "tertiary";
@@ -60,7 +60,7 @@ const Button = ({
   onClick,
   small: _small,
   ...buttonProps
-}: Props): ReactElement => {
+}: ButtonProps): ReactElement => {
   const mapped = mapAppearance(appearance);
 
   // Match Vanilla: use aria-disabled instead of the native attribute so disabled

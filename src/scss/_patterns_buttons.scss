@@ -30,7 +30,13 @@
   // Vanilla inputs. `:where()` keeps specificity equal to Vanilla's selectors,
   // so these win by source order. Call-site classes can still override the
   // rest state, but not the background/border/decoration of the states below.
-  button:where(.ds.button) {
+  // Router links styled as buttons (LinkButton) get the same treatment, and
+  // reuse Vanilla's button metrics so they line up with neighbouring buttons.
+  a:where(.ds.button) {
+    @extend %vf-button-base;
+  }
+
+  :is(a, button):where(.ds.button) {
     background-color: revert-layer;
     border-color: revert-layer;
     border-style: revert-layer;
@@ -47,7 +53,7 @@
     transition: revert-layer;
   }
 
-  button:where(.ds.button):is(
+  :is(a, button):where(.ds.button):is(
       :hover,
       :active,
       :focus,
@@ -61,9 +67,14 @@
     transition-duration: revert-layer;
   }
 
+  // Vanilla colours visited links, which would override the button text.
+  a:where(.ds.button):visited {
+    color: revert-layer;
+  }
+
   // Theme fixes. Pragma's palette differs from MAAS's Vanilla theme, so adjust
   // a few channels where Pragma's look clashes with the surrounding UI.
-  button:where(.ds.button) {
+  :is(a, button):where(.ds.button) {
     // Pragma's highlighted (white) border is too stark against Vanilla's dark
     // theme, so dark mode uses Pragma's standard grey border instead.
     --button-color-border: light-dark(
@@ -73,10 +84,14 @@
   }
 
   // Ghost buttons sit on Vanilla's page background, which doesn't match
-  // Pragma's ghost surface, so keep them transparent until hovered.
-  button:where(.ds.button.secondary, .ds.button.tertiary) {
+  // Pragma's ghost surface, so keep them transparent until hovered. Pragma's
+  // dark ghost hover/active surfaces match Vanilla's page background, making
+  // the hover invisible, so use Vanilla's hover/active backgrounds instead.
+  :is(a, button):where(.ds.button.secondary, .ds.button.tertiary) {
     --modifier-surface: transparent;
     --modifier-surface-disabled: transparent;
+    --modifier-surface-hover: var(--vf-color-background-hover);
+    --modifier-surface-active: var(--vf-color-background-active);
   }
 
   // Pragma wraps all children in a single `.label`, so recreate Vanilla's
@@ -97,7 +112,7 @@
   // The Button adapter marks disabled buttons with `aria-disabled` (as Vanilla
   // does) so they keep receiving hover/focus for tooltips. Pragma only styles
   // `:disabled`, so mirror its disabled tokens here.
-  button:where(.ds.button)[aria-disabled="true"] {
+  :is(a, button):where(.ds.button)[aria-disabled="true"] {
     background-color: var(
       --modifier-surface-disabled,
       var(--button-color-background-disabled)
@@ -118,8 +133,9 @@
       color: var(--modifier-color-icon-disabled, var(--color-icon-disabled));
     }
 
-    // Vanilla icons are background images, so dim them as Vanilla did.
-    [class*="p-icon"] {
+    // Vanilla icons are background images, so dim them as Vanilla did, except
+    // for ActionButton's loading/success icon.
+    &:not(.is-processing) [class*="p-icon"] {
       opacity: 0.333;
     }
   }
@@ -129,9 +145,12 @@
     border-color: transparent;
   }
 
-  // In dark mode Pragma puts near-black disabled text on dark coloured fills,
-  // which is unreadable, so use muted light text there instead.
-  button:where(.ds.button.primary:is(.constructive, .destructive)) {
+  // In dark mode Pragma puts near-black text on its green/red fills, which
+  // doesn't match MAAS's theme, so keep the text white as Vanilla did, with
+  // muted white text when disabled.
+  :is(a, button):where(.ds.button.primary:is(.constructive, .destructive)) {
+    --modifier-color-icon: var(--color-palette-white);
+    --modifier-color-text: var(--color-palette-white);
     --modifier-color-text-disabled: light-dark(
       var(--color-text-onForegroundPrimary-disabled),
       color-mix(in srgb, var(--color-palette-white) 70%, transparent)
