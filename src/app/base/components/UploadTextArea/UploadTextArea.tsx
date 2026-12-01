@@ -98,11 +98,11 @@ export const UploadTextArea = <V extends AnyObject>({
 
   return (
     <div {...getRootProps()}>
-      <label className="p-button" id={id}>
-        <span className="u-nudge-left--small">
+      <label className="ds button secondary has-icon" id={id}>
+        <span className="label">
           <Icon name="back-to-top" />
+          <span>{label}</span>
         </span>
-        {label}
         <input {...getInputProps()} />
       </label>
       <FormikField
