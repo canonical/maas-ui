@@ -70,4 +70,63 @@ describe("ActionButton", () => {
       "is-processing"
     );
   });
+
+  describe("size", () => {
+    beforeEach(() => {
+      vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({
+        height: 36,
+        width: 80,
+      } as DOMRect);
+    });
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+
+    it("keeps its size while processing, then releases it", () => {
+      const { rerender } = renderWithProviders(
+        <ActionButton loading>Save</ActionButton>
+      );
+      expect(screen.getByRole("button")).toHaveStyle({ width: "80px" });
+
+      rerender(<ActionButton loading={false}>Save</ActionButton>);
+      act(() => {
+        vi.advanceTimersByTime(LOADER_MIN_DURATION);
+      });
+
+      const button = screen.getByRole("button", { name: "Save" });
+      expect(button.style.width).toBe("");
+      expect(button.style.height).toBe("");
+    });
+
+    it("keeps its size if loading restarts while showing success", () => {
+      const { rerender } = renderWithProviders(
+        <ActionButton loading>Save</ActionButton>
+      );
+      rerender(
+        <ActionButton loading={false} success>
+          Save
+        </ActionButton>
+      );
+      act(() => {
+        vi.advanceTimersByTime(LOADER_MIN_DURATION);
+      });
+      expect(
+        screen.getByRole("button", { name: Label.SUCCESS })
+      ).toBeInTheDocument();
+
+      rerender(
+        <ActionButton loading success>
+          Save
+        </ActionButton>
+      );
+      act(() => {
+        vi.advanceTimersByTime(SUCCESS_DURATION);
+      });
+
+      expect(screen.getByRole("button", { name: Label.WAITING })).toHaveStyle({
+        width: "80px",
+      });
+    });
+  });
 });

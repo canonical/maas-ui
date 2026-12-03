@@ -181,6 +181,15 @@ describe("MachineActionMenuBar", () => {
     );
   });
 
+  it("renders 'Delete' as a destructive button", () => {
+    renderWithProviders(<MachineActionMenuBar />, { state });
+
+    expect(screen.getByRole("button", { name: "Delete" })).toHaveClass(
+      "primary",
+      "destructive"
+    );
+  });
+
   it("renders an icon for buttons that have one", () => {
     renderWithProviders(<MachineActionMenuBar />, { state });
 

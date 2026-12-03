@@ -43,49 +43,54 @@ const ActionButton = ({
   const startLoadTime = useRef<number | null>(null);
 
   useEffect(() => {
-    let loaderTimeout: number | undefined;
-    if (loading) {
-      if (startLoadTime.current === null) {
-        startLoadTime.current = Date.now();
-      }
-      // Keep the button's size while its label is swapped for an icon.
-      const rect = ref.current?.getBoundingClientRect();
-      if (rect) {
-        setSize({ height: rect.height, width: rect.width });
-      }
-      setShowLoader(true);
+    if (!loading) {
+      return;
     }
-    if (!loading && showLoader) {
-      const elapsed = Date.now() - (startLoadTime.current ?? Date.now());
-      const finishLoading = () => {
-        startLoadTime.current = null;
-        setShowLoader(false);
-        if (success) {
-          setShowSuccess(true);
-        }
-      };
-      const remaining = Math.max(LOADER_MIN_DURATION - elapsed, 0);
-      if (remaining > 0) {
-        loaderTimeout = window.setTimeout(finishLoading, remaining);
+    if (startLoadTime.current === null) {
+      startLoadTime.current = Date.now();
+    }
+    // Keep the button's size while its label is swapped for an icon.
+    const rect = ref.current?.getBoundingClientRect();
+    if (rect) {
+      setSize({ height: rect.height, width: rect.width });
+    }
+    setShowSuccess(false);
+    setShowLoader(true);
+  }, [loading]);
+
+  useEffect(() => {
+    if (loading || !showLoader) {
+      return;
+    }
+    const finishLoading = () => {
+      startLoadTime.current = null;
+      setShowLoader(false);
+      if (success) {
+        setShowSuccess(true);
       } else {
-        finishLoading();
+        setSize(null);
       }
+    };
+    const elapsed = Date.now() - (startLoadTime.current ?? Date.now());
+    const remaining = Math.max(LOADER_MIN_DURATION - elapsed, 0);
+    if (remaining === 0) {
+      finishLoading();
+      return;
     }
-    if (!loading && !showLoader && !showSuccess) {
-      setSize(null);
-    }
+    const loaderTimeout = window.setTimeout(finishLoading, remaining);
     return () => {
       window.clearTimeout(loaderTimeout);
     };
-  }, [loading, showLoader, showSuccess, success]);
+  }, [loading, showLoader, success]);
 
   useEffect(() => {
-    let successTimeout: number | undefined;
-    if (showSuccess) {
-      successTimeout = window.setTimeout(() => {
-        setShowSuccess(false);
-      }, SUCCESS_DURATION);
+    if (!showSuccess) {
+      return;
     }
+    const successTimeout = window.setTimeout(() => {
+      setShowSuccess(false);
+      setSize(null);
+    }, SUCCESS_DURATION);
     return () => {
       window.clearTimeout(successTimeout);
     };
