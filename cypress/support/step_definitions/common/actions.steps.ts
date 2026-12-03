@@ -27,6 +27,12 @@ When("the user clicks the {string} link", (link: string) => {
   cy.findByRole("link", { name: link }).click();
 });
 
+When("the user opens the {string} tab", (tab: string) => {
+  cy.findByRole("navigation", { name: "Section navigation" }).within(() => {
+    cy.findByRole("link", { name: new RegExp(tab, "i") }).click();
+  });
+});
+
 When(
   "the user clicks the {string} link in the main navigation",
   (linkName: string) => {

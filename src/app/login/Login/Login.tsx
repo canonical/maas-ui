@@ -2,9 +2,7 @@ import type { ReactElement } from "react";
 import { useCallback, useEffect, useState } from "react";
 
 import {
-  Button,
   Card,
-  Code,
   Col,
   Notification as NotificationBanner,
   Row,
@@ -16,6 +14,8 @@ import * as Yup from "yup";
 
 import { useAuthenticate, useIsOIDCUser } from "@/app/api/query/auth";
 import type { LoginError } from "@/app/apiclient";
+import Button from "@/app/base/components/Button";
+import CodeBlock from "@/app/base/components/CodeBlock";
 import FormikField from "@/app/base/components/FormikField";
 import { FormikFieldChangeError } from "@/app/base/components/FormikField/FormikField";
 import FormikForm from "@/app/base/components/FormikForm";
@@ -54,6 +54,8 @@ export const Labels = {
 } as const;
 
 type LoginStep = "OIDC" | "PASSWORD" | "USERNAME";
+
+const CREATE_ADMIN_COMMAND = "sudo maas createadmin";
 
 export const Login = (): ReactElement => {
   const dispatch = useDispatch();
@@ -148,7 +150,7 @@ export const Login = (): ReactElement => {
             {noUsers ? (
               <Card title={Labels.NoUsers}>
                 <p>Use the following command to create one:</p>
-                <Code copyable>sudo maas createadmin</Code>
+                <CodeBlock copyable>{CREATE_ADMIN_COMMAND}</CodeBlock>
                 <Button
                   className="u-no-margin--bottom"
                   onClick={() => dispatch(statusActions.checkAuthenticated())}

@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { useSidePanel } from "@canonical/maas-react-components";
-import { Col, Row, Spinner, Strip } from "@canonical/react-components";
+import { Col, Row, Strip } from "@canonical/react-components";
 import ipaddr from "ipaddr.js";
 import { isIP, isIPv4 } from "is-ip";
 import { useDispatch, useSelector } from "react-redux";
@@ -15,6 +15,7 @@ import DomainSelect from "@/app/base/components/DomainSelect";
 import FormikField from "@/app/base/components/FormikField";
 import FormikForm from "@/app/base/components/FormikForm";
 import { formatIpAddress } from "@/app/base/components/PrefixedIpInput";
+import Spinner from "@/app/base/components/Spinner";
 import ZoneSelect from "@/app/base/components/ZoneSelect";
 import { useFetchActions } from "@/app/base/hooks";
 import { hostnameValidation, MAC_ADDRESS_REGEX } from "@/app/base/validation";
@@ -36,72 +37,74 @@ const AddDeviceInterfaceSchema = Yup.object().shape({
     .when("ip_assignment", {
       is: (ipAssignment: DeviceIpAssignment) =>
         ipAssignment === DeviceIpAssignment.STATIC,
-      then: Yup.string()
-        .test({
-          name: "ip-is-valid",
-          message: "This is not a valid IP address",
-          test: (ip_address, context) => {
-            // Wrap this in a try/catch since the subnet might not be loaded yet
-            try {
-              return isIP(
-                formatIpAddress(
-                  ip_address,
-                  context.parent.subnet_cidr as string
-                )
-              );
-            } catch {
-              return false;
-            }
-          },
-        })
-        .test({
-          name: "ip-is-in-subnet",
-          message: "The IP address is outside of the subnet's range.",
-          test: (ip_address, context) => {
-            // Wrap this in a try/catch since the subnet might not be loaded yet
-            try {
-              const cidr: string = context.parent.subnet_cidr;
-              const networkAddress = cidr.split("/")[0];
-              const prefixLength = parseInt(cidr.split("/")[1]);
-              const subnetIsIpv4 = isIPv4(networkAddress);
-
-              const ip = formatIpAddress(ip_address, cidr);
-              if (subnetIsIpv4) {
-                return isIpInSubnet(ip, cidr);
-              } else {
-                try {
-                  const addr = ipaddr.parse(ip);
-                  const netAddr = ipaddr.parse(networkAddress);
-                  return addr.match(netAddr, prefixLength);
-                } catch {
-                  return false;
-                }
+      then: (schema) =>
+        schema
+          .test({
+            name: "ip-is-valid",
+            message: "This is not a valid IP address",
+            test: (ip_address, context) => {
+              // Wrap this in a try/catch since the subnet might not be loaded yet
+              try {
+                return isIP(
+                  formatIpAddress(
+                    ip_address,
+                    context.parent.subnet_cidr as string
+                  )
+                );
+              } catch {
+                return false;
               }
-            } catch {
-              return false;
-            }
-          },
-        }),
+            },
+          })
+          .test({
+            name: "ip-is-in-subnet",
+            message: "The IP address is outside of the subnet's range.",
+            test: (ip_address, context) => {
+              // Wrap this in a try/catch since the subnet might not be loaded yet
+              try {
+                const cidr: string = context.parent.subnet_cidr;
+                const networkAddress = cidr.split("/")[0];
+                const prefixLength = parseInt(cidr.split("/")[1]);
+                const subnetIsIpv4 = isIPv4(networkAddress);
+
+                const ip = formatIpAddress(ip_address, cidr);
+                if (subnetIsIpv4) {
+                  return isIpInSubnet(ip, cidr);
+                } else {
+                  try {
+                    const addr = ipaddr.parse(ip);
+                    const netAddr = ipaddr.parse(networkAddress);
+                    return addr.match(netAddr, prefixLength);
+                  } catch {
+                    return false;
+                  }
+                }
+              } catch {
+                return false;
+              }
+            },
+          }),
     })
     .when("ip_assignment", {
       is: (ipAssignment: DeviceIpAssignment) =>
         ipAssignment === DeviceIpAssignment.EXTERNAL,
-      then: Yup.string().test({
-        name: "ip-is-valid",
-        message: "This is not a valid IP address",
-        test: (ip_address) => isIP(`${ip_address}`),
-      }),
+      then: (schema) =>
+        schema.test({
+          name: "ip-is-valid",
+          message: "This is not a valid IP address",
+          test: (ip_address) => isIP(`${ip_address}`),
+        }),
     })
     .when("ip_assignment", {
       is: (ipAssignment: DeviceIpAssignment) =>
         ipAssignment === DeviceIpAssignment.STATIC ||
         ipAssignment === DeviceIpAssignment.EXTERNAL,
-      then: Yup.string().required("IP address is required"),
+      then: (schema) => schema.required("IP address is required"),
     }),
   subnet: Yup.number().when("ip_assignment", {
     is: (ipAssignment: DeviceIpAssignment) =>
       ipAssignment === DeviceIpAssignment.STATIC,
-    then: Yup.number().required("Subnet is required"),
+    then: (schema) => schema.required("Subnet is required"),
   }),
   subnet_cidr: Yup.string(),
 });

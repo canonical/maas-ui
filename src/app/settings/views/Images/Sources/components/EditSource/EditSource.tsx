@@ -6,7 +6,6 @@ import {
   Icon,
   Notification as NotificationBanner,
   Select,
-  Spinner,
   Textarea,
   Tooltip,
 } from "@canonical/react-components";
@@ -25,6 +24,7 @@ import type {
 import FormikField from "@/app/base/components/FormikField";
 import { FormikFieldChangeError } from "@/app/base/components/FormikField/FormikField";
 import FormikForm from "@/app/base/components/FormikForm";
+import Spinner from "@/app/base/components/Spinner";
 import type { SourceValues } from "@/app/settings/views/Images/Sources/components/AddSource/AddSource";
 import { SourceSchema } from "@/app/settings/views/Images/Sources/components/AddSource/AddSource";
 import { Labels } from "@/app/settings/views/Images/Sources/constants";
@@ -117,9 +117,7 @@ const EditSource = ({ id }: EditSourceProps): ReactElement => {
   const errors =
     updateSource.error || fetchImageSource.error
       ? ((updateSource.error ?? fetchImageSource.error) as
-          | NotFoundBodyResponse
-          | ValidationErrorBodyResponse
-          | null)
+          NotFoundBodyResponse | ValidationErrorBodyResponse | null)
       : null;
 
   return (
@@ -214,9 +212,7 @@ const EditSource = ({ id }: EditSourceProps): ReactElement => {
                   name="keyring_type"
                   onChange={async (e: React.ChangeEvent<HTMLSelectElement>) => {
                     const newType = e.target.value as
-                      | "keyring_data"
-                      | "keyring_filename"
-                      | "keyring_unsigned";
+                      "keyring_data" | "keyring_filename" | "keyring_unsigned";
                     await setFieldValue("keyring_type", newType).catch(
                       (reason: unknown) => {
                         throw new FormikFieldChangeError(

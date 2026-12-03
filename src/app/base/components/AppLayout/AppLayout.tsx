@@ -48,7 +48,10 @@ const AppLayout = ({ children }: AppLayoutProps): ReactElement => {
       secondaryNavigation={
         isSecondaryNavVisible ? (
           <div
-            className={classNames("l-main__nav", `is-maas-${theme}--accent`)}
+            className={classNames(
+              "l-main__nav-inner",
+              `is-maas-${theme}--accent`
+            )}
           >
             <SecondaryNavigation
               isOpen

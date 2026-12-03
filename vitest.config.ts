@@ -31,12 +31,16 @@ export default defineConfig({
     globals: true,
     environment: "jsdom",
     setupFiles: ["./src/setupTests.ts"],
-    exclude: [...configDefaults.exclude, "**/tests/**"],
+    exclude: [...configDefaults.exclude, "**/tests/**", "**/cypress/**"],
     clearMocks: true,
     server: {
       deps: {
         // Symlink-only
-        inline: [/maas-react-components\/node_modules\//],
+        inline: [
+          /maas-react-components\/node_modules\//,
+          // Pragma components import their own CSS, which Node can't load when externalized.
+          /@canonical\/react-ds-global\//,
+        ],
       },
     },
     coverage: {

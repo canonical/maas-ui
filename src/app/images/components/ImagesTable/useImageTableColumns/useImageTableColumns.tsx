@@ -1,9 +1,7 @@
 import { type Dispatch, type SetStateAction, useMemo } from "react";
 
 import {
-  Button,
   Icon,
-  Spinner,
   Tooltip,
   useToastNotification,
 } from "@canonical/react-components";
@@ -23,7 +21,9 @@ import {
   useAvailableSelections,
   useDeleteSelections,
 } from "@/app/api/query/images";
+import Button from "@/app/base/components/Button";
 import DoubleRow from "@/app/base/components/DoubleRow/DoubleRow";
+import Spinner from "@/app/base/components/Spinner";
 import { useHasEntitlements } from "@/app/base/hooks";
 import { useModal } from "@/app/base/modal-context";
 import DeleteImages from "@/app/images/components/DeleteImages";

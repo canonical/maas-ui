@@ -1,6 +1,9 @@
 import type { HTMLProps } from "react";
 
-import { Button, Icon, Spinner } from "@canonical/react-components";
+import { Icon } from "@canonical/react-components";
+
+import Button from "@/app/base/components/Button";
+import Spinner from "@/app/base/components/Spinner";
 
 type Props = HTMLProps<HTMLElement> & {
   currentPage: number;

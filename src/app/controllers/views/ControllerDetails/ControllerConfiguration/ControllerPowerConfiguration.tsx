@@ -1,16 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 
-import {
-  Notification as NotificationBanner,
-  Spinner,
-} from "@canonical/react-components";
+import { Notification as NotificationBanner } from "@canonical/react-components";
 import { useDispatch, useSelector } from "react-redux";
-import type { SchemaOf } from "yup";
 import * as Yup from "yup";
 
 import EditableSection from "@/app/base/components/EditableSection";
 import FormikForm from "@/app/base/components/FormikForm";
 import PowerTypeFields from "@/app/base/components/PowerTypeFields";
+import Spinner from "@/app/base/components/Spinner";
 import NodePowerParameters from "@/app/base/components/node/NodePowerParameters";
 import {
   useCanEdit,
@@ -76,7 +73,7 @@ const ControllerPowerConfiguration = ({
   const powerParametersSchema =
     generatePowerParametersSchema(selectedPowerType);
 
-  const PowerFormSchema: SchemaOf<PowerFormValues> = Yup.object()
+  const PowerFormSchema = Yup.object()
     .shape({
       powerParameters: Yup.object().shape(powerParametersSchema),
       powerType: Yup.string().required("Power type is required"),

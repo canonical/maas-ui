@@ -10,11 +10,32 @@
       .l-main__nav {
         flex-shrink: 0;
         overflow-y: auto;
-        height: 30%;
-        scrollbar-gutter: stable;
+
+        // The secondary navigation is wrapped in `.l-main__nav-inner` (see
+        // AppLayout) to apply a themed background. Without an explicit
+        // height, that wrapper collapses to the height of its content, which
+        // breaks the `min-height: 100%` chain down to `.p-side-navigation`
+        // and stops the nav's background from stretching to the bottom of
+        // the screen.
+        .l-main__nav-inner {
+          height: 100%;
+        }
+
+        // The nav is always rendered, even when empty. Only reserve space for
+        // it (its height on mobile, and the scrollbar gutter) when the
+        // secondary navigation is open, otherwise the empty element adds extra
+        // space around the content.
+        &.is-open {
+          height: 30%;
+          scrollbar-gutter: stable;
+        }
 
         @media (min-width: $breakpoint-small) {
           height: calc(100vh - 2.5rem);
+
+          &.is-open {
+            height: calc(100vh - 2.5rem);
+          }
         }
       }
       .l-main__content {

@@ -2,7 +2,7 @@ import type { ReactElement } from "react";
 import { useState } from "react";
 
 import { useSidePanel } from "@canonical/maas-react-components";
-import { Spinner, useToastNotification } from "@canonical/react-components";
+import { useToastNotification } from "@canonical/react-components";
 import { useQueryClient } from "@tanstack/react-query";
 import { useDispatch, useSelector } from "react-redux";
 import type { Dispatch } from "redux";
@@ -16,6 +16,7 @@ import { useCreateSwitch } from "@/app/api/query/switches";
 import type { DiscoveryResponse } from "@/app/apiclient";
 import { listDiscoveriesQueryKey } from "@/app/apiclient/@tanstack/react-query.gen";
 import FormikForm from "@/app/base/components/FormikForm";
+import Spinner from "@/app/base/components/Spinner";
 import { useCycled, useFetchActions } from "@/app/base/hooks";
 import urls from "@/app/base/urls";
 import { hostnameValidation, MAC_ADDRESS_REGEX } from "@/app/base/validation";
@@ -109,9 +110,8 @@ const setRedirectURL = (
 const DiscoveryAddSchema = Yup.object().shape({
   [DeviceMeta.PK]: Yup.string().when("type", {
     is: DeviceType.INTERFACE,
-    then: Yup.string().required(
-      "A device is required when adding an interface."
-    ),
+    then: (schema) =>
+      schema.required("A device is required when adding an interface."),
   }),
   domain: Yup.string(),
   hostname: hostnameValidation,
@@ -122,9 +122,10 @@ const DiscoveryAddSchema = Yup.object().shape({
   image: Yup.string(),
   mac_address: Yup.string().when("type", {
     is: DeviceType.SWITCH,
-    then: Yup.string()
-      .required("MAC address is required")
-      .matches(MAC_ADDRESS_REGEX, "Invalid MAC address"),
+    then: (schema) =>
+      schema
+        .required("MAC address is required")
+        .matches(MAC_ADDRESS_REGEX, "Invalid MAC address"),
   }),
 });
 
