@@ -44,6 +44,7 @@
 @import "./truncated-border";
 
 // Import and include MAAS global styles
+@import "./patterns_accordion";
 @import "./patterns_application";
 @import "./patterns_buttons";
 @import "./patterns_code";
@@ -63,6 +64,7 @@
 @import "./patterns_typography";
 @import "./pseudo-border";
 @import "./utilities";
+@include maas-accordion;
 @include maas-application;
 @include maas-buttons;
 @include maas-code;

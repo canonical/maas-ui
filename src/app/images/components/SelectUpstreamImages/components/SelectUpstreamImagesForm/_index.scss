@@ -4,8 +4,21 @@
       margin: 0;
     }
 
-    .p-accordion__tab {
-      padding-inline: 0.5rem;
+    .ds.accordion {
+      background-color: transparent;
+    }
+
+    .ds.accordion-item > .header:not(:hover, :active) {
+      background-color: transparent;
+    }
+
+    .ds.accordion-item > .header > .heading h4 {
+      font-size: 1.25rem;
+      line-height: 1.5rem;
+    }
+
+    .ds.accordion-item:last-child {
+      border-block-end: none;
     }
 
     footer.content-section__footer {

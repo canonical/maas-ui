@@ -1,7 +1,8 @@
 import type { ReactNode, AriaAttributes } from "react";
 import { useMemo, useState } from "react";
 
-import { Accordion, ContextualMenu, List } from "@canonical/react-components";
+import { ContextualMenu, List } from "@canonical/react-components";
+import { Accordion } from "@canonical/react-ds-global";
 import classNames from "classnames";
 
 import Button from "@/app/base/components/Button";
@@ -198,15 +199,22 @@ const FilterAccordion = <I, PK extends keyof I>({
       toggleDisabled={disabled || items?.length === 0}
       toggleLabel={Labels.Toggle}
     >
-      <Accordion
-        className="filter-accordion__dropdown"
-        expanded={expandedSection}
-        externallyControlled
-        onExpandedChange={(id, _title) => {
-          setExpandedSection(id);
-        }}
-        sections={sections}
-      />
+      <Accordion className="filter-accordion__dropdown">
+        {sections.map(({ content, key, title }) => (
+          <Accordion.Item
+            expanded={expandedSection === key}
+            heading={title}
+            key={key}
+            onExpandedChange={(expanded) => {
+              setExpandedSection((current) =>
+                expanded ? key : current === key ? undefined : current
+              );
+            }}
+          >
+            {content}
+          </Accordion.Item>
+        ))}
+      </Accordion>
     </ContextualMenu>
   );
 };

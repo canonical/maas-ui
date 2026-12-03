@@ -2,12 +2,11 @@ import type { ReactElement } from "react";
 import { useEffect, useCallback, useState, useMemo } from "react";
 
 import {
-  Accordion,
   FormikField,
   MultiSelect,
   type MultiSelectItem,
 } from "@canonical/react-components";
-import type { Section } from "@canonical/react-components/dist/components/Accordion/Accordion";
+import { Accordion } from "@canonical/react-ds-global";
 
 import type { GroupedImages } from "@/app/images/components/SelectUpstreamImages/components/SelectUpstreamImagesForm/SelectUpstreamImagesForm";
 import { getOsDisplayName } from "@/app/images/utils";
@@ -85,65 +84,69 @@ const SelectUpstreamImagesSelect = ({
     }
   }, [openMultiSelectKey]);
 
-  const accordionSections = useMemo(
+  const accordionItems = useMemo(
     () =>
       Object.keys(groupedImages).map((distro) => {
-        return {
-          key: distro,
-          content: (
-            <table className="download-images-table">
-              <thead>
-                <tr>
-                  <th>Release Title</th>
-                  <th>Architecture</th>
-                </tr>
-              </thead>
-              <tbody>
-                {Object.keys(groupedImages[distro]).map((key) => {
-                  const [title, release] = key.split("&");
-                  const multiSelectKey = getValueKey(distro, release, title);
-                  return (
-                    <tr key={key}>
-                      <td>
-                        <div>{title}</div>
-                        <small className="u-text--muted">{release}</small>
-                      </td>
-                      <td
-                        data-multiselect-key={multiSelectKey}
-                        onClick={() => {
-                          setOpenMultiSelectKey(multiSelectKey);
-                        }}
-                      >
-                        <FormikField
-                          component={MultiSelect}
-                          items={groupedImages[distro][key]}
-                          key={`${multiSelectKey}-${forceRenderKeys[multiSelectKey] || 0}`}
-                          name={multiSelectKey}
-                          onItemsUpdate={(items: MultiSelectItem[]) => {
-                            setFieldValue(multiSelectKey, items);
+        return (
+          <Accordion.Item
+            heading={<h4>{getOsDisplayName(distro)}</h4>}
+            key={distro}
+            onExpandedChange={handleAccordionExpandedChange}
+          >
+            <div className="download-images-table-wrapper">
+              <table className="download-images-table">
+                <thead>
+                  <tr>
+                    <th>Release Title</th>
+                    <th>Architecture</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.keys(groupedImages[distro]).map((key) => {
+                    const [title, release] = key.split("&");
+                    const multiSelectKey = getValueKey(distro, release, title);
+                    return (
+                      <tr key={key}>
+                        <td>
+                          <div>{title}</div>
+                          <small className="u-text--muted">{release}</small>
+                        </td>
+                        <td
+                          data-multiselect-key={multiSelectKey}
+                          onClick={() => {
+                            setOpenMultiSelectKey(multiSelectKey);
                           }}
-                          placeholder="Select architectures"
-                          selectedItems={values[multiSelectKey]}
-                          variant="condensed"
-                        />
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          ),
-          titleElement: "h4",
-          title: getOsDisplayName(distro),
-        } as Section;
+                        >
+                          <FormikField
+                            component={MultiSelect}
+                            items={groupedImages[distro][key]}
+                            key={`${multiSelectKey}-${forceRenderKeys[multiSelectKey] || 0}`}
+                            name={multiSelectKey}
+                            onItemsUpdate={(items: MultiSelectItem[]) => {
+                              setFieldValue(multiSelectKey, items);
+                            }}
+                            placeholder="Select architectures"
+                            selectedItems={values[multiSelectKey]}
+                            variant="condensed"
+                          />
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </Accordion.Item>
+        );
       }),
-    [groupedImages, values, setFieldValue, forceRenderKeys]
+    [
+      groupedImages,
+      values,
+      setFieldValue,
+      forceRenderKeys,
+      handleAccordionExpandedChange,
+    ]
   );
-  return (
-    <Accordion
-      onExpandedChange={handleAccordionExpandedChange}
-      sections={accordionSections}
-    />
-  );
+  return <Accordion>{accordionItems}</Accordion>;
 };
 export default SelectUpstreamImagesSelect;

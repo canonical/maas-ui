@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
-import { Accordion, ContextualMenu } from "@canonical/react-components";
+import { ContextualMenu } from "@canonical/react-components";
+import { Accordion } from "@canonical/react-ds-global";
 import { useDispatch, useSelector } from "react-redux";
 
 import MachinesFilterOptions from "./MachinesFilterOptions";
@@ -99,15 +100,22 @@ const MachinesFilterAccordion = ({
       toggleDisabled={!filtersLoaded}
       toggleLabel={Label.Toggle}
     >
-      <Accordion
-        className="filter-accordion__dropdown"
-        expanded={expandedSection}
-        externallyControlled
-        onExpandedChange={(id, _title) => {
-          setExpandedSection(id);
-        }}
-        sections={sections}
-      />
+      <Accordion className="filter-accordion__dropdown">
+        {sections.map(({ content, key, title }) => (
+          <Accordion.Item
+            expanded={expandedSection === key}
+            heading={title}
+            key={key}
+            onExpandedChange={(expanded) => {
+              setExpandedSection((current) =>
+                expanded ? key : current === key ? undefined : current
+              );
+            }}
+          >
+            {content}
+          </Accordion.Item>
+        ))}
+      </Accordion>
     </ContextualMenu>
   );
 };

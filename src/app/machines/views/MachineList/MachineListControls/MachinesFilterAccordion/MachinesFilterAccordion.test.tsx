@@ -72,7 +72,7 @@ describe("MachinesFilterAccordion", () => {
     // Open the menu:
     await userEvent.click(screen.getByRole("button", { name: Label.Toggle }));
     // Toggle open a filter group.
-    await userEvent.click(screen.getByRole("tab", { name: Label.Status }));
+    await userEvent.click(screen.getByText(Label.Status));
     expect(
       screen.getByRole("checkbox", { name: "Status 1" })
     ).toBeInTheDocument();
