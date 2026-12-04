@@ -179,6 +179,31 @@
     padding-top: 0;
   }
 
+  // "Clear selection" sits on the toolbar row with Delete and Columns. Zero
+  // block padding lifts it above them, and the toolbar's baseline alignment
+  // leaves the label high in the button. Restore Vanilla's vertical padding
+  // and center the label. The `.main-toolbar` prefix matches the toolbar rule
+  // so this centering wins.
+  .main-toolbar .main-toolbar__controls > button:where(.ds.button.link) {
+    align-items: center;
+    padding-bottom: $input-vertical-padding;
+    padding-top: $input-vertical-padding;
+  }
+
+  // "Clear selection" keeps a Vanilla close icon inside Pragma's `.label`.
+  // `has-icon` would pull that icon outside the control: its negative end
+  // margin assumes horizontal padding, and link buttons have none. Centre the
+  // icon on the label instead, at the label's font size. The space in the
+  // markup is the gap.
+  button:where(.ds.button.link) .label:has(.p-icon--close-link) {
+    align-items: center;
+    display: inline-flex;
+  }
+
+  button:where(.ds.button.link) .p-icon--close-link {
+    @include vf-icon-size(1em);
+  }
+
   // Link-variant buttons used as navigation items or table headers keep their
   // previous Vanilla look rather than Pragma's underlined inline link.
   .ds.button.link:is(
