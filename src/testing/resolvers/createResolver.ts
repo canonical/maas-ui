@@ -127,7 +127,7 @@ export const createResolver = <TData, TError extends { code?: number }>({
     malformed: (malformedStatus = 502, options) =>
       intercept(
         () =>
-          new HttpResponse("<html><body>Bad Gateway</body></html>", {
+          new HttpResponse('<html lang="en"><body>Bad Gateway</body></html>', {
             status: malformedStatus,
             headers: { "Content-Type": "text/html" },
           }),
