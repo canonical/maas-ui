@@ -1,0 +1,27 @@
+@mixin maas-accordion {
+  // Pragma accordion items (@canonical/react-ds-global) are styled in a cascade
+  // layer, so Vanilla's unlayered `details` and `summary` rules would otherwise
+  // override them. `revert-layer` drops those values and lets Pragma's layout
+  // apply.
+  .ds.accordion-item {
+    margin-bottom: revert-layer;
+    overflow: revert-layer;
+  }
+
+  .ds.accordion-item > .header {
+    display: revert-layer;
+    margin-bottom: revert-layer;
+    max-width: revert-layer;
+    padding-top: revert-layer;
+    padding-bottom: revert-layer;
+  }
+
+  // Vanilla's heading rules would otherwise add size, margin and padding to
+  // headings passed as an item's `heading`.
+  .ds.accordion-item > .header > .heading :is(h1, h2, h3, h4, h5) {
+    font: inherit;
+    letter-spacing: inherit;
+    margin: 0;
+    padding: 0;
+  }
+}

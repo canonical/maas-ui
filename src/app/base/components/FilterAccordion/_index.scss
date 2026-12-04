@@ -19,17 +19,19 @@
     }
   }
 
-  .filter-accordion .p-accordion__list {
-    margin-bottom: 0;
-  }
-
   .filter-accordion__dropdown {
     max-height: 66vh;
     overflow-y: auto;
+
+    // The accordion is a flex column; stop items shrinking and clipping.
+    details {
+      flex-shrink: 0;
+      overflow: visible;
+    }
   }
 
-  .filter-accordion .p-accordion__panel {
-    padding-left: 0;
+  .filter-accordion .ds.accordion-item > .content {
+    padding-inline: 0;
   }
 
   .filter-accordion .p-list__item {
@@ -48,6 +50,7 @@
   }
 
   .filter-accordion__item {
+    justify-content: flex-start;
     padding-left: $sp-unit * 6;
 
     &.is-active {

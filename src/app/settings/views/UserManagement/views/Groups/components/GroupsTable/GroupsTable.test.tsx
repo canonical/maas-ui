@@ -86,6 +86,8 @@ describe("GroupsTable", () => {
         expect(
           screen.getAllByRole("button", { name: "Edit" })[0]
         ).not.toBeAriaDisabled();
+        // Statistics load in a second query and re-render the rows.
+        expect(screen.getAllByText("5").length).toBeGreaterThan(0);
       });
       await userEvent.click(screen.getAllByRole("button", { name: "Edit" })[0]);
       expect(mockOpen).toHaveBeenCalledWith(
@@ -102,6 +104,8 @@ describe("GroupsTable", () => {
         expect(
           screen.getAllByRole("button", { name: "Delete" })[0]
         ).not.toBeAriaDisabled();
+        // Statistics load in a second query and re-render the rows.
+        expect(screen.getAllByText("5").length).toBeGreaterThan(0);
       });
       await userEvent.click(
         screen.getAllByRole("button", { name: "Delete" })[0]

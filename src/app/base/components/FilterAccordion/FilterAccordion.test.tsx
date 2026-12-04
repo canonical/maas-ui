@@ -73,9 +73,7 @@ describe("FilterAccordion", () => {
 
     // Open menu and pool filter accordion
     await userEvent.click(screen.getByRole("button", { name: Labels.Toggle }));
-    await userEvent.click(
-      screen.getByRole("tab", { name: filterNames.get("pool") })
-    );
+    await userEvent.click(screen.getByText(filterNames.get("pool") as string));
 
     // Pool 1 should be active due to filterString prop
     expect(
@@ -102,9 +100,7 @@ describe("FilterAccordion", () => {
 
     // Open menu and pool filter accordion and click pool 1 option
     await userEvent.click(screen.getByRole("button", { name: Labels.Toggle }));
-    await userEvent.click(
-      screen.getByRole("tab", { name: filterNames.get("pool") })
-    );
+    await userEvent.click(screen.getByText(filterNames.get("pool") as string));
     await userEvent.click(screen.getByRole("checkbox", { name: "pool1 (1)" }));
 
     expect(onUpdateFilterString).toHaveBeenCalledWith("pool:(=pool1)");

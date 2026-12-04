@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 
-import { Accordion, ContextualMenu } from "@canonical/react-components";
+import { ContextualMenu } from "@canonical/react-components";
+import { Accordion } from "@canonical/react-ds-global";
 import { useDispatch, useSelector } from "react-redux";
 
 import MachinesFilterOptions from "./MachinesFilterOptions";
 
+import useAccordionKeyboardNavigation from "@/app/base/hooks/useAccordionKeyboardNavigation";
+import useContextualMenuOutsideClick from "@/app/base/hooks/useContextualMenuOutsideClick";
 import { machineActions } from "@/app/store/machine";
 import machineSelectors from "@/app/store/machine/selectors";
 import { FilterGroupKey } from "@/app/store/machine/types";
@@ -67,6 +70,8 @@ const MachinesFilterAccordion = ({
   const dispatch = useDispatch();
   const filtersLoaded = useSelector(machineSelectors.filtersLoaded);
   const [expandedSection, setExpandedSection] = useState<string>();
+  const accordionRef = useAccordionKeyboardNavigation();
+  const menuProps = useContextualMenuOutsideClick(".filter-accordion");
 
   const sections = filterOrder.map((groupKey) => {
     return {
@@ -94,20 +99,28 @@ const MachinesFilterAccordion = ({
       className="filter-accordion filter-accordion--expanded"
       constrainPanelWidth
       hasToggleIcon
+      {...menuProps}
       position="left"
       toggleClassName="filter-accordion__toggle"
       toggleDisabled={!filtersLoaded}
       toggleLabel={Label.Toggle}
     >
-      <Accordion
-        className="filter-accordion__dropdown"
-        expanded={expandedSection}
-        externallyControlled
-        onExpandedChange={(id, _title) => {
-          setExpandedSection(id);
-        }}
-        sections={sections}
-      />
+      <Accordion className="filter-accordion__dropdown" ref={accordionRef}>
+        {sections.map(({ content, key, title }) => (
+          <Accordion.Item
+            expanded={expandedSection === key}
+            heading={title}
+            key={key}
+            onExpandedChange={(expanded) => {
+              setExpandedSection((current) =>
+                expanded ? key : current === key ? undefined : current
+              );
+            }}
+          >
+            {content}
+          </Accordion.Item>
+        ))}
+      </Accordion>
     </ContextualMenu>
   );
 };
