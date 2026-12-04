@@ -6,6 +6,8 @@ import { Accordion } from "@canonical/react-ds-global";
 import classNames from "classnames";
 
 import Button from "@/app/base/components/Button";
+import useAccordionKeyboardNavigation from "@/app/base/hooks/useAccordionKeyboardNavigation";
+import useContextualMenuOutsideClick from "@/app/base/hooks/useContextualMenuOutsideClick";
 import type { FilterValue } from "@/app/utils/search/filter-handlers";
 import type FilterItems from "@/app/utils/search/filter-items";
 
@@ -120,6 +122,8 @@ const FilterAccordion = <I, PK extends keyof I>({
 }: Props<I, PK>): React.ReactElement => {
   const currentFilters = getCurrentFilters(filterString);
   const [expandedSection, setExpandedSection] = useState<string>();
+  const accordionRef = useAccordionKeyboardNavigation();
+  const menuProps = useContextualMenuOutsideClick(".filter-accordion");
   const sections = useMemo(() => {
     const filterOptions = getFilters<I, PK>(items, filterOrder, getValue);
     return filterOrder.reduce<Section[]>((options, filter) => {
@@ -194,12 +198,13 @@ const FilterAccordion = <I, PK extends keyof I>({
       className="filter-accordion filter-accordion--expanded"
       constrainPanelWidth
       hasToggleIcon
+      {...menuProps}
       position="left"
       toggleClassName="filter-accordion__toggle"
       toggleDisabled={disabled || items?.length === 0}
       toggleLabel={Labels.Toggle}
     >
-      <Accordion className="filter-accordion__dropdown">
+      <Accordion className="filter-accordion__dropdown" ref={accordionRef}>
         {sections.map(({ content, key, title }) => (
           <Accordion.Item
             expanded={expandedSection === key}
