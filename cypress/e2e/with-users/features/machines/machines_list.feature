@@ -37,7 +37,7 @@ Feature: Machine listing
     And the user navigates to the machines page
     And initial state of the page is correct
     When the user clicks the button matching "filters"
-    And the user selects the "Status" filter tab
+    And the user expands the "Status" filter section
     And the user enables the "Testing" filter
     Then the machine searchbox should contain "status:(=testing)"
     And the machine URL should contain the testing status filter
@@ -81,7 +81,7 @@ Feature: Machine listing
     Given a pools link should be visible
     And the "0 pools" link should not be visible
     When the user clicks the button matching "filters"
-    And the user selects the "Deployment target" filter tab
+    And the user expands the "Deployment Target" filter section
     Then the "deployed to disk" filter should be visible
     When the user enables the filter matching "Deployed in memory"
     Then the machine searchbox should contain "deployment_target:(=memory)"

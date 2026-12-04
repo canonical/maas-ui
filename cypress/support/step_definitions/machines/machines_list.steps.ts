@@ -158,10 +158,8 @@ When("the user deletes the selected machines", () => {
   throw new Error("Could not determine how many machines should be deleted");
 });
 
-When("the user selects the {string} filter tab", (tabName: string) => {
-  cy.findByRole("tab", { name: new RegExp(tabName, "i") })
-    .should("exist")
-    .click();
+When("the user expands the {string} filter section", (sectionName: string) => {
+  cy.get(".filter-accordion__dropdown").findByText(sectionName).click();
 });
 
 When("the user enables the {string} filter", (filterName: string) => {

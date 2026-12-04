@@ -439,7 +439,7 @@ describe("Machines", () => {
     renderWithProviders(<Machines />, { initialEntries: ["/machines"], state });
 
     await userEvent.click(screen.getByRole("button", { name: "Filters" }));
-    await userEvent.click(screen.getByRole("tab", { name: "Workload" }));
+    await userEvent.click(screen.getByText("Workload"));
 
     await userEvent.click(screen.getByRole("checkbox", { name: "animal (1)" }));
 
