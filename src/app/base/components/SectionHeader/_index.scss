@@ -16,6 +16,8 @@
     // small screens they stack properly.
     > [class*="p-button"],
     > * > [class*="p-button"],
+    > .ds.button,
+    > * > .ds.button,
     .p-contextual-menu__toggle {
       margin-bottom: $spv--small;
     }

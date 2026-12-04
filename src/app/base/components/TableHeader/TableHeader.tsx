@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 
-import type { ButtonProps } from "@canonical/react-components";
 import { Icon } from "@canonical/react-components";
 import classNames from "classnames";
 
 import Button from "@/app/base/components/Button";
+import type { ButtonProps } from "@/app/base/components/Button";
 import type { Sort } from "@/app/base/types";
 
 type Props = {

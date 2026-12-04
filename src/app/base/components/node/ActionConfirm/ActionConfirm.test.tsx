@@ -114,7 +114,8 @@ describe("ActionConfirm", () => {
     );
 
     expect(screen.getByRole("button", { name: "Confirm" })).toHaveClass(
-      "p-button--positive"
+      "primary",
+      "constructive"
     );
   });
 

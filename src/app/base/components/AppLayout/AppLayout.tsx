@@ -47,7 +47,12 @@ const AppLayout = ({ children }: AppLayoutProps): ReactElement => {
       pageTitle="MAAS"
       secondaryNavigation={
         isSecondaryNavVisible ? (
-          <div className={classNames(`is-maas-${theme}--accent`)}>
+          <div
+            className={classNames(
+              "l-main__nav-inner",
+              `is-maas-${theme}--accent`
+            )}
+          >
             <SecondaryNavigation
               isOpen
               items={isSettingsPage ? settingsNavItems : preferencesNavItems}
