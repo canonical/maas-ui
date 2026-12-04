@@ -21,10 +21,12 @@ When("the user skips the initial setup", () => {
     "exist"
   );
   cy.findByRole("button", { name: /Skip/i }).click();
-  cy.findByText(
-    /Are you sure you want to skip the initial MAAS setup?/i
-  ).should("exist");
-  cy.findByRole("button", { name: /Skip/i }).click();
+  cy.findByRole("dialog").within(() => {
+    cy.findByText(
+      /Are you sure you want to skip the initial MAAS setup?/i
+    ).should("exist");
+    cy.findByRole("button", { name: /Skip to user setup/i }).click();
+  });
 });
 
 Then("the intro page should be displayed", () => {

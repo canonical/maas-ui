@@ -24,7 +24,6 @@ export const COMMON_WEBSOCKET_METHODS = {
  * Common column sizes used in <Col> components
  */
 export const COL_SIZES = {
-  CARD_TITLE: 2,
   TABLE_CONFIRM_BUTTONS: 4,
   SIDEBAR: 3,
   TOTAL: 12,

@@ -1,6 +1,7 @@
-import { Card, Col, Row } from "@canonical/react-components";
+import { useId } from "react";
 
-import "./_index.scss";
+import { Card, Cards } from "@canonical/react-ds-global";
+
 import { useGetSwitch } from "@/app/api/query/switches";
 
 type Props = {
@@ -9,24 +10,39 @@ type Props = {
 
 const SwitchDetailsSummary = ({ id }: Props) => {
   const { data: details } = useGetSwitch({ path: { switch_id: id } });
+  const labelId = useId();
+  const imageLabelId = `${labelId}-image`;
+  const macLabelId = `${labelId}-mac`;
 
   return (
-    <Row>
-      <Col size={3}>
-        <Card className="switch-details-summary__card">
-          <strong className="p-muted-heading u-no-padding--top">Image</strong>
-          <h4 className="u-no-margin--bottom">{details?.target_image}</h4>
+    <div className="grid responsive">
+      <Cards cardSpan={4}>
+        <Card aria-labelledby={imageLabelId} role="group">
+          <Card.Header>
+            <strong className="p-muted-heading" id={imageLabelId}>
+              Image
+            </strong>
+          </Card.Header>
+          <Card.Content>
+            <h4 className="u-break-word u-no-margin--bottom">
+              {details?.target_image}
+            </h4>
+          </Card.Content>
         </Card>
-      </Col>
-      <Col size={3}>
-        <Card className="switch-details-summary__card">
-          <strong className="p-muted-heading u-no-padding--top">
-            Mac Address
-          </strong>
-          <h4 className="u-no-margin--bottom">{details?.management_mac}</h4>
+        <Card aria-labelledby={macLabelId} role="group">
+          <Card.Header>
+            <strong className="p-muted-heading" id={macLabelId}>
+              Mac Address
+            </strong>
+          </Card.Header>
+          <Card.Content>
+            <h4 className="u-break-word u-no-margin--bottom">
+              {details?.management_mac}
+            </h4>
+          </Card.Content>
         </Card>
-      </Col>
-    </Row>
+      </Cards>
+    </div>
   );
 };
 

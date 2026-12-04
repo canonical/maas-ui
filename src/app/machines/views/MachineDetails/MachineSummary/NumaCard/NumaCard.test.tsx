@@ -31,7 +31,9 @@ describe("NumaCard", () => {
       state,
     });
 
-    const numa_card = screen.getByLabelText(NumaCardLabels.NumaCard);
+    const numa_card = screen.getByRole("group", {
+      name: NumaCardLabels.NumaCard,
+    });
     expect(within(numa_card).getByText("0 NUMA nodes")).toBeInTheDocument();
     expect(
       within(numa_card).queryByRole("list", { name: NumaCardLabels.NumaList })

@@ -1,4 +1,5 @@
-import { Card, List } from "@canonical/react-components";
+import { List } from "@canonical/react-components";
+import { Card } from "@canonical/react-ds-global";
 import pluralize from "pluralize";
 import { useSelector } from "react-redux";
 
@@ -54,10 +55,12 @@ const NumaCard = ({ id }: Props): React.ReactElement => {
   }
 
   return (
-    <div className="machine-summary__numa-card">
-      <Card aria-label={Labels.NumaCard} className="numa-card">
-        <div className="u-sv1 p-muted-heading">{numaNodeString}</div>
-        {content}
+    <div className="machine-summary__numa-card grid standalone-card-grid">
+      <Card aria-label={Labels.NumaCard} role="group">
+        <Card.Header>
+          <div className="p-muted-heading">{numaNodeString}</div>
+        </Card.Header>
+        {content ? <Card.Content>{content}</Card.Content> : null}
       </Card>
     </div>
   );

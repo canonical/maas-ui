@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Fragment } from "react";
 
-import { Card } from "@canonical/react-components";
+import { Card } from "@canonical/react-ds-global";
 import { useSelector } from "react-redux";
 import { Link } from "react-router";
 
@@ -160,12 +160,16 @@ const NodeSummaryNetworkCard = ({
   }
 
   return (
-    <Card className="network-card">
-      <h4 className="p-muted-heading u-sv1">
-        <Link to={networkURL}>Network&nbsp;&rsaquo;</Link>
-      </h4>
-      {content}
-    </Card>
+    <div className="grid standalone-card-grid">
+      <Card>
+        <Card.Header>
+          <h4 className="p-muted-heading u-no-margin--bottom">
+            <Link to={networkURL}>Network&nbsp;&rsaquo;</Link>
+          </h4>
+        </Card.Header>
+        <Card.Content>{content}</Card.Content>
+      </Card>
+    </div>
   );
 };
 

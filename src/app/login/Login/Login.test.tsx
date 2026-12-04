@@ -9,6 +9,7 @@ import {
   setupMockServer,
   userEvent,
   waitFor,
+  within,
 } from "@/testing/utils";
 
 const mockServer = setupMockServer(
@@ -37,6 +38,9 @@ describe("Login", () => {
   it("can render api login", () => {
     renderWithProviders(<Login />, { initialEntries: ["/login"], state });
 
+    expect(
+      screen.getByRole("heading", { level: 1, name: Labels.APILoginForm })
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("form", { name: Labels.APILoginForm })
     ).toBeInTheDocument();
@@ -222,11 +226,16 @@ describe("Login", () => {
     state.status.noUsers = true;
     renderWithProviders(<Login />, { initialEntries: ["/login"], state });
 
+    const notice = screen.getByRole("group", { name: Labels.NoUsers });
     expect(
-      screen.getByRole("heading", { name: Labels.NoUsers })
+      within(notice).getByRole("heading", { level: 3, name: Labels.NoUsers })
     ).toBeInTheDocument();
-    expect(screen.getByText("sudo maas createadmin")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Copy" })).toBeInTheDocument();
+    expect(
+      within(notice).getByText("sudo maas createadmin")
+    ).toBeInTheDocument();
+    expect(
+      within(notice).getByRole("button", { name: "Copy" })
+    ).toBeInTheDocument();
   });
 
   it("shows an error if the provider is misconfigured", async () => {

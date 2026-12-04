@@ -12,8 +12,13 @@ it("renders with system data", () => {
     state,
   });
 
-  const system = screen.getByRole("list", { name: HardwareCardLabels.System });
-  const mainboard = screen.getByRole("list", {
+  const hardware = screen.getByRole("group", {
+    name: HardwareCardLabels.HardwareInfo,
+  });
+  const system = within(hardware).getByRole("list", {
+    name: HardwareCardLabels.System,
+  });
+  const mainboard = within(hardware).getByRole("list", {
     name: HardwareCardLabels.Mainboard,
   });
 

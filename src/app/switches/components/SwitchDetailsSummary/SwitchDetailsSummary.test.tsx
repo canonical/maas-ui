@@ -1,15 +1,28 @@
 import SwitchDetailsSummary from "./SwitchDetailsSummary";
 
-import { switchResolvers } from "@/testing/resolvers/switches";
-import { renderWithProviders, screen, setupMockServer } from "@/testing/utils";
+import { mockSwitches, switchResolvers } from "@/testing/resolvers/switches";
+import {
+  renderWithProviders,
+  screen,
+  setupMockServer,
+  within,
+} from "@/testing/utils";
 
 setupMockServer(switchResolvers.getSwitch.handler());
 
 describe("SwitchDetailsSummary", () => {
-  it("renders the image and mac address cards", () => {
-    renderWithProviders(<SwitchDetailsSummary id={1} />);
+  it("displays the fetched image and management MAC in their named groups", async () => {
+    renderWithProviders(<SwitchDetailsSummary id={mockSwitches.items[0].id} />);
 
-    expect(screen.getByText("Image")).toBeInTheDocument();
-    expect(screen.getByText("Mac Address")).toBeInTheDocument();
+    expect(
+      await within(screen.getByRole("group", { name: "Image" })).findByText(
+        "switch-os-1.0"
+      )
+    ).toBeInTheDocument();
+    expect(
+      await within(
+        screen.getByRole("group", { name: "Mac Address" })
+      ).findByText("02:00:00:00:00:01")
+    ).toBeInTheDocument();
   });
 });

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
-import { Card, Icon } from "@canonical/react-components";
+import { Icon } from "@canonical/react-components";
+import { Card } from "@canonical/react-ds-global";
 import { useSelector } from "react-redux";
 
 import ServiceStatus from "./ServiceStatus";
@@ -175,18 +176,23 @@ const ServicesCard = ({ controller }: Props): React.ReactElement => {
   useFetchActions([serviceActions.fetch]);
 
   return (
-    <Card>
-      <strong className="p-muted-heading u-sv1">Services</strong>
-      <hr />
-      {servicesLoading ? (
-        <Spinner aria-label="Loading services" text="Loading..." />
-      ) : (
-        <>
-          <h4>{generateTitle(services)}</h4>
-          {generateTree(SERVICE_ITEMS, services, controller.node_type)}
-        </>
-      )}
-    </Card>
+    <div className="grid standalone-card-grid">
+      <Card>
+        <Card.Header>
+          <strong className="p-muted-heading">Services</strong>
+        </Card.Header>
+        <Card.Content>
+          {servicesLoading ? (
+            <Spinner aria-label="Loading services" text="Loading..." />
+          ) : (
+            <>
+              <h4>{generateTitle(services)}</h4>
+              {generateTree(SERVICE_ITEMS, services, controller.node_type)}
+            </>
+          )}
+        </Card.Content>
+      </Card>
+    </div>
   );
 };
 

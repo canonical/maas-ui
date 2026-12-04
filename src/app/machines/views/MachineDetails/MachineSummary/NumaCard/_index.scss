@@ -1,11 +1,6 @@
 @use "sass:map";
 
 @mixin NumaCard {
-
-  .numa-card {
-    padding: $spv--small $sph--large $spv--large $sph--large;
-  }
-
   .numa-card__list {
     position: relative;
     padding-top: 0 !important;

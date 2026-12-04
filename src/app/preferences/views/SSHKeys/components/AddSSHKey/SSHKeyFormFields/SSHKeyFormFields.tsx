@@ -58,7 +58,7 @@ export const SSHKeyFormFields = (): React.ReactElement => {
           )}
         </Col>
         <Col size={12}>
-          <p className="form-card__help">
+          <p className="p-form-help-text">
             Before you can deploy a machine you must import at least one public
             SSH key into MAAS, so the deployed machine can be accessed.
           </p>

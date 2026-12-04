@@ -3,6 +3,9 @@ import { waitFor } from "@testing-library/react";
 import { Labels as ConnectivityCardLabels } from "./ConnectivityCard/ConnectivityCard";
 import MaasIntro, { Labels as MaasIntroLabels } from "./MaasIntro";
 import { Labels as NameCardLabels } from "./NameCard/NameCard";
+import SkipMaasSetup, {
+  Labels as SkipMaasSetupLabels,
+} from "./SkipMaasSetup/SkipMaasSetup";
 
 import { configActions } from "@/app/store/config";
 import { ConfigNames } from "@/app/store/config/types";
@@ -11,6 +14,7 @@ import type { RootState } from "@/app/store/root/types";
 import * as factory from "@/testing/factories";
 import { authResolvers } from "@/testing/resolvers/auth";
 import {
+  mockModal,
   renderWithProviders,
   screen,
   setupMockServer,
@@ -24,6 +28,8 @@ setupMockServer(
     factory.userStatistics({ completed_intro: false })
   )
 );
+
+const { mockOpen } = await mockModal();
 
 describe("MaasIntro", () => {
   let state: RootState;
@@ -172,41 +178,19 @@ describe("MaasIntro", () => {
     expect(updateRepoActions[1]).toStrictEqual(updatePortsArchiveAction);
   });
 
-  it("can skip the initial MAAS setup", async () => {
-    const { store } = renderWithProviders(<MaasIntro />, {
+  it("opens the skip setup modal", async () => {
+    renderWithProviders(<MaasIntro />, {
       state,
       initialEntries: ["/intro"],
     });
-    await waitFor(() => {
-      expect(
-        screen.queryByText(MaasIntroLabels.AreYouSure)
-      ).not.toBeInTheDocument();
-    });
 
-    await waitFor(() => {
-      expect(
-        screen.getByRole("button", { name: MaasIntroLabels.SecondarySubmit })
-      ).toBeInTheDocument();
-    });
-
-    // Open the skip confirmation.
     await userEvent.click(
-      screen.getByRole("button", { name: MaasIntroLabels.SecondarySubmit })
+      await screen.findByRole("button", { name: SkipMaasSetupLabels.SkipSetup })
     );
 
-    expect(screen.getByText(MaasIntroLabels.AreYouSure)).toBeInTheDocument();
-
-    // Confirm skipping MAAS setup.
-    await userEvent.click(
-      screen.getByRole("button", { name: MaasIntroLabels.SkipToUserSetup })
-    );
-    const expectedAction = configActions.update({
-      completed_intro: true,
+    expect(mockOpen).toHaveBeenCalledWith({
+      component: SkipMaasSetup,
+      title: SkipMaasSetupLabels.SkipSetup,
     });
-    const actualAction = store
-      .getActions()
-      .find((action) => action.type === expectedAction.type);
-
-    expect(actualAction).toStrictEqual(expectedAction);
   });
 });

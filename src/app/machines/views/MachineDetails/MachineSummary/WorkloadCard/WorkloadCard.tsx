@@ -1,5 +1,5 @@
 import { ExternalLink } from "@canonical/maas-react-components";
-import { Card } from "@canonical/react-components";
+import { Card } from "@canonical/react-ds-global";
 import { useSelector } from "react-redux";
 import { Link as RouterLink } from "react-router";
 
@@ -70,10 +70,10 @@ const WorkloadCard = ({ id }: Props): React.ReactElement => {
   }
 
   return (
-    <div className="machine-summary__workload-card">
+    <div className="machine-summary__workload-card grid standalone-card-grid">
       <Card>
-        <div className="u-flex--between">
-          <div className="u-sv1">
+        <Card.Header className="u-flex--between">
+          <div>
             <strong className="p-muted-heading">Workload annotations</strong>
             <span className="u-nudge-right--small">
               <TooltipButton
@@ -95,9 +95,8 @@ const WorkloadCard = ({ id }: Props): React.ReactElement => {
           >
             Read more
           </ExternalLink>
-        </div>
-        <hr />
-        {content}
+        </Card.Header>
+        <Card.Content>{content}</Card.Content>
       </Card>
     </div>
   );

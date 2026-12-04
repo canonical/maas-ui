@@ -1,7 +1,8 @@
 import type { ChangeEvent } from "react";
 import { useEffect, useRef } from "react";
 
-import { Card, Icon } from "@canonical/react-components";
+import { Icon } from "@canonical/react-components";
+import { Card } from "@canonical/react-ds-global";
 import { useFormikContext } from "formik";
 import { useSelector } from "react-redux";
 
@@ -55,89 +56,93 @@ const AddDeviceInterfaceFields = ({
   const showSubnetField = iface.ip_assignment === DeviceIpAssignment.STATIC;
 
   return (
-    <Card data-testid="interface-card" key={iface.id}>
-      <FormikField
-        label="Name"
-        name={`interfaces[${iface.id}].name`}
-        type="text"
-      />
-      <MacAddressField
-        label="MAC address"
-        name={`interfaces[${iface.id}].mac`}
-        required
-      />
-      <IpAssignmentSelect
-        name={`interfaces[${iface.id}].ip_assignment`}
-        onChange={(e: ChangeEvent<HTMLSelectElement>) => {
-          setFieldValue(`interfaces[${iface.id}]`, {
-            ...iface,
-            ip_assignment: e.target.value as DeviceIpAssignment,
-            subnet: "",
-            subnet_cidr: "",
-            ip_address: "",
-          }).catch((reason: unknown) => {
-            throw new FormikFieldChangeError(
-              `interfaces[${iface.id}]`,
-              "setFieldValue",
-              reason as string
-            );
-          });
-        }}
-        required
-      />
-      {showSubnetField ? (
-        <SubnetSelect
-          data-testid="subnet-field"
-          name={`interfaces[${iface.id}].subnet`}
-          onChange={(e) => {
-            const selectedSubnet = subnets.find(
-              (item) => item.id === parseInt(e.target.value)
-            );
-            setFieldValue(`interfaces[${iface.id}]`, {
-              ...iface,
-              subnet: e.target.value,
-              subnet_cidr: selectedSubnet?.cidr ?? "",
-            }).catch((reason: unknown) => {
-              throw new FormikFieldChangeError(
-                `interfaces[${iface.id}]`,
-                "setFieldValue",
-                reason as string
-              );
-            });
-          }}
-        />
-      ) : null}
-      {iface.ip_assignment === DeviceIpAssignment.STATIC ? (
-        subnet ? (
+    <div className="grid standalone-card-grid">
+      <Card data-testid="interface-card" role="group">
+        <Card.Content>
           <FormikField
-            cidr={subnet.cidr}
-            component={PrefixedIpInput}
-            data-testid="prefixed-ip-address-field"
-            label="IP address"
-            name={`interfaces[${iface.id}].ip_address`}
+            label="Name"
+            name={`interfaces[${iface.id}].name`}
+            type="text"
           />
-        ) : null
-      ) : iface.ip_assignment === DeviceIpAssignment.EXTERNAL ? (
-        <FormikField
-          data-testid="ip-address-field"
-          label="IP address"
-          name={`interfaces[${iface.id}].ip_address`}
-          type="text"
-        />
-      ) : null}
-      {!deleteDisabled ? (
-        <div className="u-align--right">
-          <Button
-            onClick={() => {
-              removeInterface(iface.id);
+          <MacAddressField
+            label="MAC address"
+            name={`interfaces[${iface.id}].mac`}
+            required
+          />
+          <IpAssignmentSelect
+            name={`interfaces[${iface.id}].ip_assignment`}
+            onChange={(e: ChangeEvent<HTMLSelectElement>) => {
+              setFieldValue(`interfaces[${iface.id}]`, {
+                ...iface,
+                ip_assignment: e.target.value as DeviceIpAssignment,
+                subnet: "",
+                subnet_cidr: "",
+                ip_address: "",
+              }).catch((reason: unknown) => {
+                throw new FormikFieldChangeError(
+                  `interfaces[${iface.id}]`,
+                  "setFieldValue",
+                  reason as string
+                );
+              });
             }}
-            type="button"
-          >
-            Delete
-          </Button>
-        </div>
-      ) : null}
-    </Card>
+            required
+          />
+          {showSubnetField ? (
+            <SubnetSelect
+              data-testid="subnet-field"
+              name={`interfaces[${iface.id}].subnet`}
+              onChange={(e) => {
+                const selectedSubnet = subnets.find(
+                  (item) => item.id === parseInt(e.target.value)
+                );
+                setFieldValue(`interfaces[${iface.id}]`, {
+                  ...iface,
+                  subnet: e.target.value,
+                  subnet_cidr: selectedSubnet?.cidr ?? "",
+                }).catch((reason: unknown) => {
+                  throw new FormikFieldChangeError(
+                    `interfaces[${iface.id}]`,
+                    "setFieldValue",
+                    reason as string
+                  );
+                });
+              }}
+            />
+          ) : null}
+          {iface.ip_assignment === DeviceIpAssignment.STATIC ? (
+            subnet ? (
+              <FormikField
+                cidr={subnet.cidr}
+                component={PrefixedIpInput}
+                data-testid="prefixed-ip-address-field"
+                label="IP address"
+                name={`interfaces[${iface.id}].ip_address`}
+              />
+            ) : null
+          ) : iface.ip_assignment === DeviceIpAssignment.EXTERNAL ? (
+            <FormikField
+              data-testid="ip-address-field"
+              label="IP address"
+              name={`interfaces[${iface.id}].ip_address`}
+              type="text"
+            />
+          ) : null}
+          {!deleteDisabled ? (
+            <div className="u-align--right">
+              <Button
+                onClick={() => {
+                  removeInterface(iface.id);
+                }}
+                type="button"
+              >
+                Delete
+              </Button>
+            </div>
+          ) : null}
+        </Card.Content>
+      </Card>
+    </div>
   );
 };
 

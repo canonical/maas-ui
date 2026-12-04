@@ -1,6 +1,9 @@
 import { waitFor } from "@testing-library/react";
 import type { MockInstance } from "vitest";
 
+import SkipUserSetup, {
+  Labels as SkipUserSetupLabels,
+} from "./SkipUserSetup/SkipUserSetup";
 import UserIntro, { Labels as UserIntroLabels } from "./UserIntro";
 
 import * as baseHooks from "@/app/base/hooks/base";
@@ -8,12 +11,12 @@ import urls from "@/app/base/urls";
 import { authResolvers } from "@/testing/resolvers/auth";
 import { sshKeyResolvers } from "@/testing/resolvers/sshKeys";
 import {
+  mockModal,
   renderWithProviders,
   screen,
   setupMockServer,
   userEvent,
   waitForLoading,
-  within,
 } from "@/testing/utils";
 
 const mockServer = setupMockServer(
@@ -22,6 +25,8 @@ const mockServer = setupMockServer(
   authResolvers.getMeStatistics.handler(),
   authResolvers.completeIntro.handler()
 );
+
+const { mockOpen } = await mockModal();
 
 describe("UserIntro", () => {
   let markedIntroCompleteMock: MockInstance;
@@ -33,19 +38,17 @@ describe("UserIntro", () => {
       );
   });
 
-  it("displays a green tick icon when there are ssh keys", async () => {
+  it("shows the SSH key setup as complete when there are SSH keys", async () => {
     renderWithProviders(<UserIntro />, {
       initialEntries: ["/intro/user"],
     });
 
     await waitForLoading();
 
-    const icon = screen.getByLabelText("success");
-    expect(icon).toBeInTheDocument();
-    expect(icon).toHaveClass("p-icon--success");
+    expect(screen.getByRole("img", { name: "success" })).toBeVisible();
   });
 
-  it("displays a grey tick icon when there are no ssh keys", async () => {
+  it("shows the SSH key setup as incomplete when there are no SSH keys", async () => {
     mockServer.use(
       sshKeyResolvers.listSshKeys.handler({ items: [], total: 0 })
     );
@@ -54,9 +57,7 @@ describe("UserIntro", () => {
     });
 
     await waitForLoading();
-    const icon = screen.getByLabelText("success-grey");
-    expect(icon).toBeInTheDocument();
-    expect(icon).toHaveClass("p-icon--success-grey");
+    expect(screen.getByRole("img", { name: "success-grey" })).toBeVisible();
   });
 
   it("redirects if the user has already completed the intro", async () => {
@@ -148,27 +149,19 @@ describe("UserIntro", () => {
     });
   });
 
-  it("can skip the user setup", async () => {
+  it("opens the skip user setup modal", async () => {
     renderWithProviders(<UserIntro />, {
       initialEntries: ["/intro/user"],
     });
     await waitForLoading();
 
-    // Open the skip confirmation.
     await userEvent.click(
-      screen.getByRole("button", { name: UserIntroLabels.Skip })
+      screen.getByRole("button", { name: SkipUserSetupLabels.Skip })
     );
 
-    // Confirm skipping MAAS setup.
-    const confirm = screen.getByTestId("skip-setup");
-    expect(confirm).toBeInTheDocument();
-
-    await userEvent.click(
-      within(confirm).getByRole("button", { name: UserIntroLabels.Skip })
-    );
-
-    await waitFor(() => {
-      expect(authResolvers.completeIntro.resolved).toBe(true);
+    expect(mockOpen).toHaveBeenCalledWith({
+      component: SkipUserSetup,
+      title: SkipUserSetupLabels.Skip,
     });
   });
 });
