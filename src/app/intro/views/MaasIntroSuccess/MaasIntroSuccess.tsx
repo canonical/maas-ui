@@ -1,8 +1,8 @@
-import { Button, List } from "@canonical/react-components";
+import { List } from "@canonical/react-components";
 import { useDispatch } from "react-redux";
-import { Link } from "react-router";
 
 import { useGetCurrentUser } from "@/app/api/query/auth";
+import LinkButton from "@/app/base/components/LinkButton";
 import urls from "@/app/base/urls";
 import IntroCard from "@/app/intro/components/IntroCard";
 import IntroSection from "@/app/intro/components/IntroSection";
@@ -37,20 +37,17 @@ const MaasIntroSuccess = (): React.ReactElement => {
         />
       </IntroCard>
       <div className="u-align--right">
-        <Button element={Link} to={urls.intro.images}>
-          Back
-        </Button>
-        <Button
+        <LinkButton to={urls.intro.images}>Back</LinkButton>
+        <LinkButton
           appearance="positive"
           data-testid="continue-button"
-          element={Link}
           onClick={() => {
             dispatch(configActions.update({ completed_intro: true }));
           }}
           to={continueLink}
         >
           {Labels.FinishSetup}
-        </Button>
+        </LinkButton>
       </div>
     </IntroSection>
   );

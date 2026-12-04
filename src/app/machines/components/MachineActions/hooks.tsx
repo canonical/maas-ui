@@ -545,6 +545,7 @@ export const useMachineActionMenus = (
       ],
       render: (disabled?: boolean) => (
         <Button
+          appearance="negative"
           disabled={disabled}
           onClick={() => {
             openModal({
@@ -556,7 +557,7 @@ export const useMachineActionMenus = (
             });
           }}
         >
-          <Icon name="delete" />
+          <Icon light name="delete" />
           Delete
         </Button>
       ),

@@ -1,5 +1,5 @@
 import type {
-  ButtonHTMLAttributes,
+  ComponentProps,
   MouseEvent,
   ReactElement,
   ReactNode,
@@ -8,17 +8,17 @@ import type {
 import { Button as PragmaButton } from "@canonical/react-ds-global";
 import classNames from "classnames";
 
-type Appearance =
+export type Appearance =
   "" | "base" | "brand" | "link" | "negative" | "neutral" | "positive";
 
-type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> & {
+export type ButtonProps = Omit<ComponentProps<"button">, "className"> & {
   /** Vanilla appearance. Mapped onto Pragma importance, anticipation, and variant. */
   appearance?: Appearance | string;
   children?: ReactNode;
   className?: classNames.Argument;
   /** Accepted so existing call sites type-check. Pragma has no dense size. */
   dense?: boolean;
-  /** Accepted so existing call sites type-check. Icons stay in `children`. */
+  /** Spaces Vanilla `p-icon` children from the label, as Vanilla's `has-icon` did. */
   hasIcon?: boolean;
   /** Accepted so existing call sites type-check. Pragma buttons are inline-flex. */
   inline?: boolean;
@@ -26,8 +26,8 @@ type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> & {
   small?: boolean;
 };
 
-const mapAppearance = (
-  appearance: Props["appearance"]
+export const mapAppearance = (
+  appearance: ButtonProps["appearance"]
 ): {
   anticipation?: "constructive" | "destructive";
   importance: "primary" | "secondary" | "tertiary";
@@ -55,12 +55,12 @@ const Button = ({
   className,
   dense: _dense,
   disabled,
-  hasIcon: _hasIcon,
+  hasIcon,
   inline: _inline,
   onClick,
   small: _small,
   ...buttonProps
-}: Props): ReactElement => {
+}: ButtonProps): ReactElement => {
   const mapped = mapAppearance(appearance);
 
   // Match Vanilla: use aria-disabled instead of the native attribute so disabled
@@ -70,7 +70,7 @@ const Button = ({
       aria-disabled={disabled || undefined}
       {...buttonProps}
       anticipation={mapped.anticipation}
-      className={classNames(className) || undefined}
+      className={classNames(className, { "has-icon": hasIcon }) || undefined}
       importance={mapped.importance}
       onClick={
         disabled

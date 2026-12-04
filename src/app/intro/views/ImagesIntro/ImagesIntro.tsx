@@ -2,18 +2,18 @@ import type { ReactElement } from "react";
 import { useState } from "react";
 
 import {
-  Button as LinkButton,
   Icon,
   Notification as NotificationBanner,
   Tooltip,
 } from "@canonical/react-components";
 import type { RowSelectionState } from "@tanstack/react-table";
-import { useNavigate, Link } from "react-router";
+import { useNavigate } from "react-router";
 
 import { useGetConfiguration } from "@/app/api/query/configurations";
 import { useImageSources } from "@/app/api/query/imageSources";
 import { useCustomImages, useSelections } from "@/app/api/query/images";
 import Button from "@/app/base/components/Button";
+import LinkButton from "@/app/base/components/LinkButton";
 import type { SyncNavigateFunction } from "@/app/base/types";
 import urls from "@/app/base/urls";
 import ImagesTable from "@/app/images/components/ImagesTable";
@@ -73,9 +73,7 @@ const ImagesIntro = (): ReactElement => {
         )}
       </IntroCard>
       <div className="u-align--right">
-        <LinkButton element={Link} to={urls.intro.index}>
-          Back
-        </LinkButton>
+        <LinkButton to={urls.intro.index}>Back</LinkButton>
         <Button
           appearance="positive"
           data-testid="images-intro-continue"

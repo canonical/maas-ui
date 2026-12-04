@@ -30,7 +30,21 @@
   // Vanilla inputs. `:where()` keeps specificity equal to Vanilla's selectors,
   // so these win by source order. Call-site classes can still override the
   // rest state, but not the background/border/decoration of the states below.
-  button:where(.ds.button) {
+  // Router links (LinkButton) and file upload labels styled as buttons get the
+  // same treatment, and reuse Vanilla's button metrics so they line up with
+  // neighbouring buttons.
+  :is(a, label):where(.ds.button) {
+    @extend %vf-button-base;
+  }
+
+  // `@extend` places the rule above Vanilla's `label` styles, so restore the
+  // button spacing they override.
+  label:where(.ds.button) {
+    margin-bottom: $input-margin-bottom;
+    padding-top: $input-vertical-padding;
+  }
+
+  :is(a, button, label):where(.ds.button) {
     background-color: revert-layer;
     border-color: revert-layer;
     border-style: revert-layer;
@@ -47,7 +61,7 @@
     transition: revert-layer;
   }
 
-  button:where(.ds.button):is(
+  :is(a, button, label):where(.ds.button):is(
       :hover,
       :active,
       :focus,
@@ -61,20 +75,72 @@
     transition-duration: revert-layer;
   }
 
+  // Vanilla colours visited links, which would override the button text.
+  a:where(.ds.button):visited {
+    color: revert-layer;
+  }
+
+  // Theme fixes. Pragma's palette differs from MAAS's Vanilla theme, so adjust
+  // a few channels where Pragma's look clashes with the surrounding UI.
+  :is(a, button, label):where(.ds.button) {
+    // Pragma's highlighted (white) border is too stark against Vanilla's dark
+    // theme, so dark mode uses Pragma's standard grey border instead.
+    --button-color-border: light-dark(
+      var(--color-border-highlighted),
+      var(--color-border)
+    );
+  }
+
+  // Ghost buttons sit on Vanilla's page background, which doesn't match
+  // Pragma's ghost surface, so keep them transparent until hovered. Pragma's
+  // dark ghost hover/active surfaces match Vanilla's page background, making
+  // the hover invisible, so use Vanilla's hover/active backgrounds instead.
+  :is(a, button, label):where(.ds.button.secondary, .ds.button.tertiary) {
+    --modifier-surface: transparent;
+    --modifier-surface-disabled: transparent;
+    --modifier-surface-hover: var(--vf-color-background-hover);
+    --modifier-surface-active: var(--vf-color-background-active);
+  }
+
+  // Pragma wraps all children in a single `.label`, so recreate Vanilla's
+  // `has-icon` spacing for Vanilla icons, at the same specificity as Vanilla's.
+  .ds.button:where(.has-icon) [class*="p-icon"] {
+    margin-left: $sph--small;
+    margin-right: $sph--small;
+
+    &:first-child {
+      margin-left: -$sph--small;
+    }
+
+    &:last-child {
+      margin-right: -$sph--small;
+    }
+  }
+
   // The Button adapter marks disabled buttons with `aria-disabled` (as Vanilla
   // does) so they keep receiving hover/focus for tooltips. Pragma only styles
   // `:disabled`, so mirror its disabled tokens here.
-  button:where(.ds.button)[aria-disabled="true"] {
+  :is(a, button, label):where(.ds.button)[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :is(a, button, label):where(
+      .ds.button:not(.is-processing)
+    )[aria-disabled="true"] {
     background-color: var(
       --modifier-surface-disabled,
       var(--button-color-background-disabled)
     );
-    border-color: var(
-      --modifier-color-border-disabled,
-      var(--color-border-highlighted-disabled)
+    border-color: color-mix(
+      in srgb,
+      var(
+          --modifier-color-border-disabled,
+          var(--color-border-highlighted-disabled)
+        )
+        calc(var(--modifier-outline, 0) * 100%),
+      transparent
     );
     color: var(--modifier-color-text-disabled, var(--color-text-disabled));
-    cursor: not-allowed;
 
     > .icon {
       color: var(--modifier-color-icon-disabled, var(--color-icon-disabled));
@@ -86,9 +152,56 @@
     }
   }
 
+  // ActionButton disables itself while loading but, like Vanilla's
+  // `is-processing`, keeps its enabled colours and shows no hover.
+  :is(a, button, label):where(.ds.button.is-processing)[aria-disabled="true"] {
+    --modifier-surface-active: var(--modifier-surface);
+    --modifier-surface-hover: var(--modifier-surface);
+  }
+
   button:where(.ds.button.link)[aria-disabled="true"] {
     background-color: transparent;
     border-color: transparent;
+  }
+
+  // ActionButton uses a light (white) loading/success icon on green/red primary
+  // buttons to match their white text. Pragma's dark theme uses black text on
+  // these fills, so make the icon black there too.
+  .is-dark .ds.button.primary:is(.constructive, .destructive) .is-light {
+    filter: brightness(0);
+  }
+
+  // Link-variant buttons use MAAS's link colour so they match other links, and
+  // drop Vanilla's block padding so they keep their inline link height.
+  button:where(.ds.button.link) {
+    color: var(--vf-color-link-default);
+    padding-bottom: 0;
+    padding-top: 0;
+  }
+
+  // "Clear selection" sits on the toolbar row with Delete and Columns. Zero
+  // block padding lifts it above them, and the toolbar's baseline alignment
+  // leaves the label high in the button. Restore Vanilla's vertical padding
+  // and center the label. The `.main-toolbar` prefix matches the toolbar rule
+  // so this centering wins.
+  .main-toolbar .main-toolbar__controls > button:where(.ds.button.link) {
+    align-items: center;
+    padding-bottom: $input-vertical-padding;
+    padding-top: $input-vertical-padding;
+  }
+
+  // "Clear selection" keeps a Vanilla close icon inside Pragma's `.label`.
+  // `has-icon` would pull that icon outside the control: its negative end
+  // margin assumes horizontal padding, and link buttons have none. Centre the
+  // icon on the label instead, at the label's font size. The space in the
+  // markup is the gap.
+  button:where(.ds.button.link) .label:has(.p-icon--close-link) {
+    align-items: center;
+    display: inline-flex;
+  }
+
+  button:where(.ds.button.link) .p-icon--close-link {
+    @include vf-icon-size(1em);
   }
 
   // Link-variant buttons used as navigation items or table headers keep their

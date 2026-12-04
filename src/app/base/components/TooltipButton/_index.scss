@@ -11,6 +11,20 @@
   }
 }
 
+// Space the icon from any label as Vanilla's small `has-icon` did. Edge icons
+// get no margin, as the padding below already sizes the button around them.
+.ds.button.tooltip-button [class*="p-icon"] {
+  margin-inline: $sph--x-small;
+
+  &:first-child {
+    margin-left: 0;
+  }
+
+  &:last-child {
+    margin-right: 0;
+  }
+}
+
 // Make icon-only buttons square: match the block padding, plus half of any
 // extra height the line box adds over the 1rem icon (e.g. `u-match-h3`).
 .ds.button.tooltip-button--icon-only {

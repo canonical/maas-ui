@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 
 import {
-  ActionButton,
   Col,
   Notification as NotificationBanner,
   Row,
 } from "@canonical/react-components";
-import type { ActionButtonProps } from "@canonical/react-components";
 
+import ActionButton from "@/app/base/components/ActionButton";
+import type { ActionButtonProps } from "@/app/base/components/ActionButton";
 import Button from "@/app/base/components/Button";
 import { useSendAnalyticsWhen } from "@/app/base/hooks";
 import type { AnalyticsEvent } from "@/app/base/types";
