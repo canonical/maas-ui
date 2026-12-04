@@ -4,13 +4,15 @@
   border: 1px solid var(--vf-color-border-default);
   margin-bottom: 0.75rem;
 
-  .p-button {
+  .p-button,
+  .ds.button {
     .p-icon--delete {
       margin-right: 0.25rem;
     }
   }
 
   .p-button,
+  .ds.button,
   .p-switch {
     margin-bottom: 0;
     border: 0;
@@ -25,6 +27,7 @@
 
   .p-action-button--wrapper + .p-action-button--wrapper {
     .p-button,
+    .ds.button,
     .p-switch {
       border-left: 1px solid var(--vf-color-border-default);
       border-radius: 0;

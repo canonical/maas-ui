@@ -5,7 +5,9 @@
   // ring, and list spacing apply. These selectors outrank Vanilla's `a:hover`
   // and `nav ul`, and they come later in the stylesheet.
   .ds.tabs .tabs-list {
-    margin-bottom: revert-layer;
+    // Pragma tabs have no bottom margin. Keep Vanilla's tab spacing so content
+    // doesn't touch the tab strip. Use `u-no-margin--bottom` to opt out.
+    margin-bottom: $spv--x-large;
     margin-left: revert-layer;
     padding-left: revert-layer;
   }

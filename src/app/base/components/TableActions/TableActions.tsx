@@ -1,8 +1,8 @@
-import { Button as LinkButton, Tooltip } from "@canonical/react-components";
-import { Link } from "react-router";
+import { Tooltip } from "@canonical/react-components";
 
 import Button from "@/app/base/components/Button";
 import CopyButton from "@/app/base/components/CopyButton";
+import LinkButton from "@/app/base/components/LinkButton";
 
 type Props = {
   clearDisabled?: boolean;
@@ -37,43 +37,68 @@ const TableActions = ({
     {copyValue && <CopyButton value={copyValue} />}
     {(editPath || onEdit) && (
       <Tooltip message={editTooltip} position="left">
-        <LinkButton
-          appearance="base"
-          className="is-dense u-table-cell-padding-overlap"
-          data-testid="table-actions-edit"
-          disabled={editDisabled}
-          element={editPath ? Link : undefined}
-          hasIcon
-          onClick={() => {
-            if (onEdit) {
-              onEdit();
-            }
-          }}
-          to={editPath || ""}
-        >
-          <i className="p-icon--edit">Edit</i>
-        </LinkButton>
+        {editPath ? (
+          <LinkButton
+            appearance="base"
+            className="is-dense u-table-cell-padding-overlap"
+            data-testid="table-actions-edit"
+            disabled={editDisabled}
+            hasIcon
+            onClick={() => {
+              onEdit?.();
+            }}
+            to={editPath}
+          >
+            <i className="p-icon--edit">Edit</i>
+          </LinkButton>
+        ) : (
+          <Button
+            appearance="base"
+            className="is-dense u-table-cell-padding-overlap"
+            data-testid="table-actions-edit"
+            disabled={editDisabled}
+            hasIcon
+            onClick={() => {
+              onEdit?.();
+            }}
+            type="button"
+          >
+            <i className="p-icon--edit">Edit</i>
+          </Button>
+        )}
       </Tooltip>
     )}
     {(onDelete || deletePath) && (
       <Tooltip message={deleteTooltip} position="left">
-        <LinkButton
-          appearance="base"
-          className="is-dense u-table-cell-padding-overlap"
-          data-testid="table-actions-delete"
-          disabled={deleteDisabled}
-          element={deletePath ? Link : undefined}
-          hasIcon
-          onClick={() => {
-            if (onDelete) {
-              onDelete();
-            }
-          }}
-          to={deletePath || ""}
-          type={deletePath ? undefined : "button"}
-        >
-          <i className="p-icon--delete">Delete</i>
-        </LinkButton>
+        {deletePath ? (
+          <LinkButton
+            appearance="base"
+            className="is-dense u-table-cell-padding-overlap"
+            data-testid="table-actions-delete"
+            disabled={deleteDisabled}
+            hasIcon
+            onClick={() => {
+              onDelete?.();
+            }}
+            to={deletePath}
+          >
+            <i className="p-icon--delete">Delete</i>
+          </LinkButton>
+        ) : (
+          <Button
+            appearance="base"
+            className="is-dense u-table-cell-padding-overlap"
+            data-testid="table-actions-delete"
+            disabled={deleteDisabled}
+            hasIcon
+            onClick={() => {
+              onDelete?.();
+            }}
+            type="button"
+          >
+            <i className="p-icon--delete">Delete</i>
+          </Button>
+        )}
       </Tooltip>
     )}
     {onClear && (

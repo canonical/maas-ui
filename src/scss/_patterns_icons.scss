@@ -59,9 +59,16 @@
   $color-warning: #f99b11;
   $color-white: #ffffff;
 
+  // Match link text. The glyph is a background image, so dark mode needs its
+  // own fill; otherwise the X stays the light-theme blue (#06c) next to #69c text.
   .p-icon--close-link {
     @extend %icon;
-    @include vf-icon-close($color-link);
+    @include vf-icon-close($colors--light-theme--link-default);
+  }
+
+  .is-dark .p-icon--close-link,
+  [data-theme="dark"] .p-icon--close-link {
+    @include vf-icon-close($colors--dark-theme--link-default);
   }
 
   .p-icon--cluster {

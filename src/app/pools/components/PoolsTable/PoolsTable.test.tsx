@@ -128,14 +128,14 @@ describe("PoolsTable", () => {
       renderWithProviders(<PoolsTable />);
 
       await waitFor(() => {
-        expect(screen.getByRole("button", { name: "Edit" })).not.toHaveClass(
-          "is-disabled"
-        );
+        expect(
+          screen.getByRole("button", { name: "Edit" })
+        ).not.toBeAriaDisabled();
       });
       await waitFor(() => {
-        expect(screen.getByRole("button", { name: "Delete" })).not.toHaveClass(
-          "is-disabled"
-        );
+        expect(
+          screen.getByRole("button", { name: "Delete" })
+        ).not.toBeAriaDisabled();
       });
     });
 
@@ -149,15 +149,13 @@ describe("PoolsTable", () => {
       renderWithProviders(<PoolsTable />);
 
       await waitFor(() => {
-        expect(screen.getByRole("button", { name: "Edit" })).toHaveClass(
-          "is-disabled"
-        );
+        expect(screen.getByRole("button", { name: "Edit" })).toBeAriaDisabled();
       });
 
       await waitFor(() => {
-        expect(screen.getByRole("button", { name: "Delete" })).toHaveClass(
-          "is-disabled"
-        );
+        expect(
+          screen.getByRole("button", { name: "Delete" })
+        ).toBeAriaDisabled();
       });
     });
 
