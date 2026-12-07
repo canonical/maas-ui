@@ -45,7 +45,7 @@ const ResourceRecords = ({ id }: Props): React.ReactElement | null => {
   }
 
   return (
-    <Strip shallow>
+    <Strip className="u-no-padding--bottom" shallow>
       <Row>
         <Col size={12}>
           <MainToolbar>
