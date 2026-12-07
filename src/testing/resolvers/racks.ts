@@ -9,7 +9,7 @@ import type {
   UpdateRackError,
 } from "@/app/apiclient";
 import { rackFactory } from "@/testing/factories/racks";
-import { createResolver, notFound } from "@/testing/resolvers/createResolver";
+import { createResolver, notFound } from "@/testing/utils";
 
 const mockRacks = { items: rackFactory.buildList(15), total: 15 };
 

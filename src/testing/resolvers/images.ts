@@ -14,7 +14,7 @@ import {
   imageStatisticsFactory,
   imageStatusFactory,
 } from "@/testing/factories/image";
-import { createResolver } from "@/testing/resolvers/createResolver";
+import { createResolver } from "@/testing/utils";
 
 const mockSelections: ImageListResponse = {
   items: [

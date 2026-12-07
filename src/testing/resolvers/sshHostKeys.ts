@@ -5,7 +5,7 @@ import type {
   ListSshHostKeysResponse,
 } from "@/app/apiclient";
 import { sshHostKey as sshHostKeyFactory } from "@/testing/factories";
-import { createResolver } from "@/testing/resolvers/createResolver";
+import { createResolver } from "@/testing/utils";
 
 const mockSshHostKeys: ListSshHostKeysResponse = {
   items: [

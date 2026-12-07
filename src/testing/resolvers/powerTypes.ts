@@ -4,7 +4,7 @@ import type {
   ListPowerTypesError,
   ListPowerTypesResponse,
 } from "@/app/apiclient";
-import { createResolver } from "@/testing/resolvers/createResolver";
+import { createResolver } from "@/testing/utils";
 
 const mockPowerTypes: ListPowerTypesResponse = {
   items: [

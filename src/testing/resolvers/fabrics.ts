@@ -1,7 +1,7 @@
 import { fabricV3 } from "../factories/fabric";
 
 import type { ListFabricsError, ListFabricsResponse } from "@/app/apiclient";
-import { createResolver } from "@/testing/resolvers/createResolver";
+import { createResolver } from "@/testing/utils";
 
 const mockFabrics: ListFabricsResponse = {
   items: fabricV3.buildList(5),

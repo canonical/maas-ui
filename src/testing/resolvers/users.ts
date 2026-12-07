@@ -14,7 +14,7 @@ import {
   user as userFactory,
   userStatistics as userStatisticsFactory,
 } from "@/testing/factories";
-import { createResolver, notFound } from "@/testing/resolvers/createResolver";
+import { createResolver, notFound } from "@/testing/utils";
 
 const mockUsers: ListUsersResponse = {
   items: [

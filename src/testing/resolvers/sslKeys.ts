@@ -5,7 +5,7 @@ import type {
   GetUserSslkeysResponse,
 } from "@/app/apiclient";
 import { sslKey } from "@/testing/factories";
-import { createResolver } from "@/testing/resolvers/createResolver";
+import { createResolver } from "@/testing/utils";
 
 const mockSslKeys: GetUserSslkeysResponse = {
   items: [

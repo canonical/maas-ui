@@ -1,6 +1,6 @@
 import type { GetSystemInfoError, SystemInfoResponse } from "@/app/apiclient";
 import { systemInfo as systemInfoFactory } from "@/testing/factories";
-import { createResolver } from "@/testing/resolvers/createResolver";
+import { createResolver } from "@/testing/utils";
 
 const mockSystemInfo: SystemInfoResponse = systemInfoFactory();
 

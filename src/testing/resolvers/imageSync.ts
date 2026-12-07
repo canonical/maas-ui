@@ -1,5 +1,5 @@
 import type { SyncBootsourceBootsourceselectionError } from "@/app/apiclient";
-import { createResolver } from "@/testing/resolvers/createResolver";
+import { createResolver } from "@/testing/utils";
 
 const mockSyncError: SyncBootsourceBootsourceselectionError = {
   message: "Conflict",

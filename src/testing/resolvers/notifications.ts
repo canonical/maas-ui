@@ -7,7 +7,7 @@ import type {
   ListNotificationsResponse,
 } from "@/app/apiclient";
 import { notificationFactoryV3 } from "@/testing/factories";
-import { createResolver } from "@/testing/resolvers/createResolver";
+import { createResolver } from "@/testing/utils";
 
 const mockNotifications: ListNotificationsResponse = {
   items: [

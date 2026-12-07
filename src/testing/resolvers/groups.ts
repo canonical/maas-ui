@@ -17,7 +17,7 @@ import {
   groupEntitlements as groupEntitlementsFactory,
   groupMember as groupMemberFactory,
 } from "@/testing/factories/groups";
-import { createResolver, notFound } from "@/testing/resolvers/createResolver";
+import { createResolver, notFound } from "@/testing/utils";
 
 const mockGroups: ListGroupsResponse = {
   items: [

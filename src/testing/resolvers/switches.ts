@@ -9,7 +9,7 @@ import type {
   UpdateSwitchError,
 } from "@/app/apiclient";
 import { switchFactory } from "@/testing/factories/switches";
-import { createResolver, notFound } from "@/testing/resolvers/createResolver";
+import { createResolver, notFound } from "@/testing/utils";
 
 const mockSwitches = { items: switchFactory.buildList(3), total: 3 };
 

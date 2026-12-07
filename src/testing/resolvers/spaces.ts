@@ -1,7 +1,7 @@
 import { spaceV3 } from "../factories/space";
 
 import type { ListSpacesError, ListSpacesResponse } from "@/app/apiclient";
-import { createResolver } from "@/testing/resolvers/createResolver";
+import { createResolver } from "@/testing/utils";
 
 const mockSpaces: ListSpacesResponse = {
   items: spaceV3.buildList(5),

@@ -10,7 +10,7 @@ import type {
   UpdatePackageRepositoryError,
 } from "@/app/apiclient";
 import { packageRepository as packageRepositoryFactory } from "@/testing/factories";
-import { createResolver, notFound } from "@/testing/resolvers/createResolver";
+import { createResolver, notFound } from "@/testing/utils";
 
 const mockPackageRepositories: ListPackageRepositoriesResponse = {
   items: [

@@ -15,7 +15,7 @@ import {
   zone as zoneFactory,
   zoneWithStatistics as zoneStatsFactory,
 } from "@/testing/factories";
-import { createResolver, notFound } from "@/testing/resolvers/createResolver";
+import { createResolver, notFound } from "@/testing/utils";
 
 const mockZones: ListZonesResponse = {
   items: [

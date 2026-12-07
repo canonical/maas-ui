@@ -9,7 +9,7 @@ import type {
   ListBootsourcesError,
   UpdateBootsourceError,
 } from "@/app/apiclient";
-import { createResolver, notFound } from "@/testing/resolvers/createResolver";
+import { createResolver, notFound } from "@/testing/utils";
 
 const mockImageSources: BootSourcesListResponse = {
   items: [

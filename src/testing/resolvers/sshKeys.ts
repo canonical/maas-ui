@@ -6,7 +6,7 @@ import type {
   ListUserSshkeysResponse,
 } from "@/app/apiclient";
 import { sshKey as sshKeyFactory } from "@/testing/factories";
-import { createResolver } from "@/testing/resolvers/createResolver";
+import { createResolver } from "@/testing/utils";
 
 const mockSshKeys: ListUserSshkeysResponse = {
   items: [

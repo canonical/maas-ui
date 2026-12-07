@@ -5,7 +5,7 @@ import type {
   GetConfigurationsResponse,
 } from "@/app/apiclient";
 import { config as configFactory } from "@/testing/factories";
-import { createResolver } from "@/testing/resolvers/createResolver";
+import { createResolver } from "@/testing/utils";
 
 const mockConfigurations: GetConfigurationsResponse = {
   items: [configFactory()],

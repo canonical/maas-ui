@@ -4,7 +4,7 @@ import type {
   ListDiscoveriesResponse,
 } from "@/app/apiclient";
 import { discovery as discoveryFactory } from "@/testing/factories";
-import { createResolver } from "@/testing/resolvers/createResolver";
+import { createResolver } from "@/testing/utils";
 
 const mockNetworkDiscoveries: ListDiscoveriesResponse = {
   items: [discoveryFactory(), discoveryFactory(), discoveryFactory()],
