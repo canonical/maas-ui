@@ -189,7 +189,7 @@ Add an entry using the `WebSocketEndpointModel` value for the resource and the c
 
 ## Writing Mock Resolvers
 
-Mock resolvers use [MSW (Mock Service Worker)](https://mswjs.io/) to intercept HTTP requests during testing. Create a resolver file in `src/testing/resolvers/` for each resource and build every operation with `createResolver` from `src/testing/resolvers/createResolver.ts`.
+Mock resolvers use [MSW (Mock Service Worker)](https://mswjs.io/) to intercept HTTP requests during testing. Create a resolver file in `src/testing/resolvers/` for each resource and build every operation with `createResolver` from `@/testing/utils`. This local wrapper prepends `${BASE_URL}MAAS/a/v3/` before delegating to `@canonical/maas-react-components/testing`. Import `notFound` from `@/testing/utils` as well.
 
 ### Resolver Structure
 
