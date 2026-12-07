@@ -6,11 +6,14 @@ import { Profiler } from "react";
 
 import { SidePanel } from "@canonical/maas-react-components";
 import {
+  createResolver as upstreamCreateResolver,
   expectTooltipOnHover,
   mockIsPending,
   mockSidePanel,
+  notFound,
   renderHookWithProviders as upstreamRenderHookWithProviders,
   renderWithProviders as upstreamRenderWithProviders,
+  resetResolvers,
   setupMockServer as upstreamSetupMockServer,
   spyOnMutation,
   waitForLoading,
@@ -31,7 +34,6 @@ import ThemeContextProvider from "@/app/base/theme-context";
 import { WebSocketProvider } from "@/app/base/websocket-context";
 import type { RootState } from "@/app/store/root/types";
 import * as factory from "@/testing/factories";
-import { resetResolvers } from "@/testing/resolvers/createResolver";
 
 const getMockStore = (state = factory.rootState()) => {
   const mockStore = configureStore();
@@ -133,6 +135,24 @@ const setupMockServer = (...handlers: RequestHandler[]) => {
 
   return mockServer;
 };
+
+/**
+ * A function that constructs MSW resolvers for API-dependent unit tests.
+ *
+ * Delegates to the upstreamed `createResolver` from
+ * `@canonical/maas-react-components/testing`, prepending the project's base
+ * URL and `MAAS/a/v3/` API path.
+ *
+ * @param options Request matching and response options, with a path relative to `MAAS/a/v3/`
+ * @return Handler factories and shared request tracking
+ */
+const createResolver = <TData, TError extends { code?: number }>(
+  options: Parameters<typeof upstreamCreateResolver<TData, TError>>[0]
+) =>
+  upstreamCreateResolver({
+    ...options,
+    path: `${BASE_URL}MAAS/a/v3/${options.path}`,
+  });
 
 type MaasStore = MockStoreEnhanced<RootState | unknown>;
 
@@ -340,9 +360,11 @@ export {
 export { default as userEvent } from "@testing-library/user-event";
 
 export {
+  createResolver,
   expectTooltipOnHover,
   mockIsPending,
   mockSidePanel,
+  notFound,
   spyOnMutation,
   waitForLoading,
   BASE_URL,
