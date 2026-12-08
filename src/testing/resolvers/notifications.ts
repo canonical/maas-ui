@@ -3,6 +3,7 @@ import { http, HttpResponse } from "msw";
 import { BASE_URL } from "../utils";
 
 import type {
+  BulkDeleteNotificationsError,
   DeleteNotificationError,
   DismissNotificationError,
   ListNotificationsError,
@@ -53,6 +54,12 @@ const mockDismissNotificationError: DismissNotificationError = {
 };
 
 const mockDeleteNotificationError: DeleteNotificationError = {
+  message: "Not found",
+  code: 404,
+  kind: "Error",
+};
+
+const mockBulkDeleteNotificationsError: BulkDeleteNotificationsError = {
   message: "Not found",
   code: 404,
   kind: "Error",
@@ -118,6 +125,22 @@ const notificationResolvers = {
     error: (error: DeleteNotificationError = mockDeleteNotificationError) =>
       http.delete(`${BASE_URL}MAAS/a/v3/notifications/:notification_id`, () => {
         notificationResolvers.deleteNotification.resolved = true;
+        return HttpResponse.json(error, { status: error.code });
+      }),
+  },
+  bulkDeleteNotifications: {
+    resolved: false,
+    handler: () => {
+      return http.delete(`${BASE_URL}MAAS/a/v3/notifications`, () => {
+        notificationResolvers.bulkDeleteNotifications.resolved = true;
+        return new HttpResponse(null, { status: 204 });
+      });
+    },
+    error: (
+      error: BulkDeleteNotificationsError = mockBulkDeleteNotificationsError
+    ) =>
+      http.delete(`${BASE_URL}MAAS/a/v3/notifications`, () => {
+        notificationResolvers.bulkDeleteNotifications.resolved = true;
         return HttpResponse.json(error, { status: error.code });
       }),
   },
