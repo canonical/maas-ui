@@ -20,12 +20,6 @@ const mockServer = setupMockServer(
 const { mockClose } = await mockModal();
 
 describe("ResetSingleSignOn", () => {
-  beforeEach(() => {
-    authResolvers.updateOauthProvider.resolved = false;
-    authResolvers.deleteOauthProvider.resolved = false;
-    authResolvers.getActiveOauthProvider.resolved = false;
-  });
-
   it("displays a spinner while loading", () => {
     mockIsPending();
 
@@ -81,10 +75,12 @@ describe("ResetSingleSignOn", () => {
       screen.getByRole("button", { name: "Reset single sign-on configuration" })
     );
 
+    await waitFor(() => {
+      expect(mockClose).toHaveBeenCalled();
+    });
+
     expect(authResolvers.updateOauthProvider.resolved).toBe(true);
     expect(authResolvers.deleteOauthProvider.resolved).toBe(true);
-
-    expect(mockClose).toHaveBeenCalled();
   });
 
   it("shows number of users associated with the provider during deletion", async () => {

@@ -55,7 +55,7 @@ const NodeNetworkTab = ({
   return (
     <div {...props}>
       {actions?.(expanded, setExpanded)}
-      <Strip shallow>
+      <Strip className="u-no-padding--bottom" shallow>
         {interfaceTable(expanded, setExpanded)}
         {addInterface && expanded?.content === ExpandedState.ADD_PHYSICAL
           ? addInterface(expanded, setExpanded)
