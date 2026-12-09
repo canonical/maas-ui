@@ -80,28 +80,27 @@ const notificationResolvers = {
         items: notifications.items.slice((page - 1) * size, page * size),
       });
     },
-    error: (error: DeleteNotificationError = mockDeleteNotificationError) =>
-      http.delete(`${BASE_URL}MAAS/a/v3/notifications/:notification_id`, () => {
-        notificationResolvers.deleteNotification.resolved = true;
-        return HttpResponse.json(error, { status: error.code });
-      }),
-  },
-  bulkDeleteNotifications: {
-    resolved: false,
-    handler: () => {
-      return http.delete(`${BASE_URL}MAAS/a/v3/notifications`, () => {
-        notificationResolvers.bulkDeleteNotifications.resolved = true;
-        return new HttpResponse(null, { status: 204 });
-      });
-    },
-    error: (
-      error: BulkDeleteNotificationsError = mockBulkDeleteNotificationsError
-    ) =>
-      http.delete(`${BASE_URL}MAAS/a/v3/notifications`, () => {
-        notificationResolvers.bulkDeleteNotifications.resolved = true;
-        return HttpResponse.json(error, { status: error.code });
-      }),
-  },
+  }),
+  dismissNotification: createResolver({
+    method: "post",
+    path: "notifications/:notification_id:dismiss",
+    data: {},
+    error: mockDismissNotificationError,
+  }),
+  deleteNotification: createResolver({
+    method: "delete",
+    path: "notifications/:notification_id",
+    data: {},
+    status: 204,
+    error: mockDeleteNotificationError,
+  }),
+  bulkDeleteNotifications: createResolver({
+    method: "delete",
+    path: "notifications",
+    data: {},
+    status: 204,
+    error: mockBulkDeleteNotificationsError,
+  }),
 };
 
 export { notificationResolvers, mockNotifications };
