@@ -17,7 +17,7 @@ module.exports = async function (context, commands) {
   await commands.navigate(constructURL(context, "/"));
   await commands.wait.bySelector("input[name='username']", TIMEOUT);
   await commands.addText.byName("admin", "username");
-  await commands.click.bySelector("button.p-button--positive");
+  await commands.click.bySelector("button.p-action-button");
   await commands.wait.bySelector(
     "input[name='password']:not([hidden])",
     TIMEOUT
@@ -25,9 +25,9 @@ module.exports = async function (context, commands) {
   await commands.addText.byName("test", "password");
   // Wait for the login button to be enabled before clicking it
   await commands.wait.byCondition(
-    `document.querySelector("button.p-button--positive")?.textContent?.trim() === "Login"`,
+    `document.querySelector("button.p-action-button")?.textContent?.trim() === "Login"`,
     TIMEOUT
   );
-  await commands.click.bySelector("button.p-button--positive");
+  await commands.click.bySelector("button.p-action-button");
   await commands.wait.byXpath("//a//span[text()='admin']", TIMEOUT);
 };
