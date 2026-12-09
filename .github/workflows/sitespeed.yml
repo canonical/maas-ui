@@ -32,10 +32,25 @@ jobs:
       - name: Build production UI
         run: yarn build
       - name: Setup MAAS
+        id: setup-maas
         uses: canonical/setup-maas@main
+        continue-on-error: ${{ !inputs.build-from-source }}
         with:
           branch: ${{ contains(env.TARGET_BRANCH, 'sitespeed') && 'main' || env.TARGET_BRANCH }}
           build-from-source: ${{ inputs.build-from-source || false }}
+          maas-url: ${{ env.MAAS_URL }}/MAAS
+          use-maasdb-dump: true
+          maasdb-dump-url: https://github.com/canonical/maas-ui-testing/raw/main/db/maasdb-${{ (env.TARGET_BRANCH == '3.6' || env.TARGET_BRANCH == '3.7') && '24.04' || '26.04' }}-master-1000.dump
+      - name: Clean up failed snap MAAS setup
+        if: ${{ !inputs.build-from-source && steps.setup-maas.outcome == 'failure' }}
+        shell: bash
+        run: lxc delete --force maas-backend || true
+      - name: Setup MAAS from source (fallback)
+        if: ${{ !inputs.build-from-source && steps.setup-maas.outcome == 'failure' }}
+        uses: canonical/setup-maas@main
+        with:
+          branch: ${{ contains(env.TARGET_BRANCH, 'sitespeed') && 'main' || env.TARGET_BRANCH }}
+          build-from-source: true
           maas-url: ${{ env.MAAS_URL }}/MAAS
           use-maasdb-dump: true
           maasdb-dump-url: https://github.com/canonical/maas-ui-testing/raw/main/db/maasdb-${{ (env.TARGET_BRANCH == '3.6' || env.TARGET_BRANCH == '3.7') && '24.04' || '26.04' }}-master-1000.dump

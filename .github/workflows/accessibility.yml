@@ -26,10 +26,23 @@ jobs:
         with:
           ref: ${{ inputs.version && format('refs/heads/{0}', inputs.version) || github.sha }}
       - name: Setup MAAS
+        id: setup-maas
         uses: canonical/setup-maas@main
+        continue-on-error: ${{ !inputs.build-from-source }}
         with:
           branch: ${{ contains(env.TARGET_BRANCH, 'a11y') && 'main' || env.TARGET_BRANCH }}
           build-from-source: ${{ inputs.build-from-source || false }}
+          maas-url: ${{env.MAAS_URL}}/MAAS
+      - name: Clean up failed snap MAAS setup
+        if: ${{ !inputs.build-from-source && steps.setup-maas.outcome == 'failure' }}
+        shell: bash
+        run: lxc delete --force maas-backend || true
+      - name: Setup MAAS from source (fallback)
+        if: ${{ !inputs.build-from-source && steps.setup-maas.outcome == 'failure' }}
+        uses: canonical/setup-maas@main
+        with:
+          branch: ${{ contains(env.TARGET_BRANCH, 'a11y') && 'main' || env.TARGET_BRANCH }}
+          build-from-source: true
           maas-url: ${{env.MAAS_URL}}/MAAS
       - name: Use Node.js from .nvmrc
         uses: actions/setup-node@v6
