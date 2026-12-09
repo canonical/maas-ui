@@ -71,7 +71,7 @@ describe("GlobalSideNav", () => {
   });
 
   it("can handle a logged out user", () => {
-    mockServer.use(authResolvers.getCurrentUser.error({}));
+    mockServer.use(authResolvers.getCurrentUser.error({ code: 403 }));
     renderWithProviders(<AppSideNavigation />, {
       initialEntries: ["/"],
       state,
