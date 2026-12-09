@@ -1,6 +1,7 @@
 import { HttpResponse } from "msw";
 
 import type {
+  BulkDeleteNotificationsError,
   DeleteNotificationError,
   DismissNotificationError,
   ListNotificationsError,
@@ -57,6 +58,12 @@ const mockDeleteNotificationError: DeleteNotificationError = {
   kind: "Error",
 };
 
+const mockBulkDeleteNotificationsError: BulkDeleteNotificationsError = {
+  message: "Not found",
+  code: 404,
+  kind: "Error",
+};
+
 const notificationResolvers = {
   listNotifications: createResolver({
     method: "get",
@@ -76,15 +83,23 @@ const notificationResolvers = {
   }),
   dismissNotification: createResolver({
     method: "post",
-    path: "notifications/:id:dismiss",
+    path: "notifications/:notification_id:dismiss",
     data: {},
     error: mockDismissNotificationError,
   }),
   deleteNotification: createResolver({
     method: "delete",
-    path: "notifications/:id",
+    path: "notifications/:notification_id",
     data: {},
+    status: 204,
     error: mockDeleteNotificationError,
+  }),
+  bulkDeleteNotifications: createResolver({
+    method: "delete",
+    path: "notifications",
+    data: {},
+    status: 204,
+    error: mockBulkDeleteNotificationsError,
   }),
 };
 

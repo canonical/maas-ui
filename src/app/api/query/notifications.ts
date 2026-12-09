@@ -12,6 +12,9 @@ import {
   queryOptionsWithHeaders,
 } from "@/app/api/utils";
 import type {
+  BulkDeleteNotificationsData,
+  BulkDeleteNotificationsErrors,
+  BulkDeleteNotificationsResponses,
   DeleteNotificationData,
   DeleteNotificationErrors,
   DeleteNotificationResponses,
@@ -27,6 +30,7 @@ import type {
   Options,
 } from "@/app/apiclient";
 import {
+  bulkDeleteNotifications,
   deleteNotification,
   dismissNotification,
   listNotifications,
@@ -216,6 +220,24 @@ export const useDeleteNotification = (
       DeleteNotificationErrors,
       DeleteNotificationData
     >(mutationOptions, deleteNotification),
+    onSuccess: () => {
+      return queryClient.invalidateQueries({
+        queryKey: listNotificationsQueryKey(),
+      });
+    },
+  });
+};
+
+export const useBulkDeleteNotifications = (
+  mutationOptions?: Options<BulkDeleteNotificationsData>
+) => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    ...mutationOptionsWithHeaders<
+      BulkDeleteNotificationsResponses,
+      BulkDeleteNotificationsErrors,
+      BulkDeleteNotificationsData
+    >(mutationOptions, bulkDeleteNotifications),
     onSuccess: () => {
       return queryClient.invalidateQueries({
         queryKey: listNotificationsQueryKey(),
