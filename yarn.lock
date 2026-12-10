@@ -2121,8 +2121,7 @@
     "@types/node" "*"
     jest-regex-util "30.5.0"
 
-"@jest/react-is-18@npm:react-is@^18.3.1", react-is@^18.2.0, react-is@^18.3.1:
-  name "@jest/react-is-18"
+"@jest/react-is-18@npm:react-is@^18.3.1":
   version "18.3.1"
   resolved "https://registry.yarnpkg.com/react-is/-/react-is-18.3.1.tgz#e83557dc12eae63a99e003a46388b1dcbb44db7e"
   integrity sha512-/LLMVyas0ljjAtoYiPqYiL8VWXzUUdThrmU5+n20DZv+a+ClRoevUzw5JxU+Ieh5/c87ytoTBV9G1FiKfNJdmg==
@@ -2351,6 +2350,78 @@
     outvariant "^1.4.3"
     rettime "^0.11.12"
 
+"@napi-rs/canvas-android-arm64@0.1.100":
+  version "0.1.100"
+  resolved "https://registry.yarnpkg.com/@napi-rs/canvas-android-arm64/-/canvas-android-arm64-0.1.100.tgz#b7c68b91d57702a5fc523fa82de72ea741e6766e"
+  integrity sha512-hjhCKhntPv9+t4ckHymdx0phYNcVW+GKQR6Lzw2zE+pOVjOplSmtx9nNNknTjbEDLcuLZqA1y8ufKg1XfgftzQ==
+
+"@napi-rs/canvas-darwin-arm64@0.1.100":
+  version "0.1.100"
+  resolved "https://registry.yarnpkg.com/@napi-rs/canvas-darwin-arm64/-/canvas-darwin-arm64-0.1.100.tgz#d1686fa6ca699b07640efa5f45425db0a4e725e2"
+  integrity sha512-2PcswRaC7Ly645DGt88///zuFDhJxJYdKAs1uU3mfk1atYkXufgcgLfBpk6Tm12nCQBaNt1wpybuPZ4qOhTo8A==
+
+"@napi-rs/canvas-darwin-x64@0.1.100":
+  version "0.1.100"
+  resolved "https://registry.yarnpkg.com/@napi-rs/canvas-darwin-x64/-/canvas-darwin-x64-0.1.100.tgz#92978fd7eca21f7f1b59bd13ba3ce7c0e7c879a1"
+  integrity sha512-ePNZtj7pNIva/siZMg+HmbeozkIjqUIYdoymH8HaA3qK7LfzFN4WMBM8G6HQ9ZC+H3+Dnn5pqtiXpgLykaPOhw==
+
+"@napi-rs/canvas-linux-arm-gnueabihf@0.1.100":
+  version "0.1.100"
+  resolved "https://registry.yarnpkg.com/@napi-rs/canvas-linux-arm-gnueabihf/-/canvas-linux-arm-gnueabihf-0.1.100.tgz#95f9892e1d5a8274871d8ee406374e9ef692bd9f"
+  integrity sha512-d5cDB48oWFGU8/XPhUOFAlySgb/VAu7D+s8fi55K1Pcfg8aPplHWqMgibhVLU8ky7Pyg/fuiVLz4Nf3JrSTuUA==
+
+"@napi-rs/canvas-linux-arm64-gnu@0.1.100":
+  version "0.1.100"
+  resolved "https://registry.yarnpkg.com/@napi-rs/canvas-linux-arm64-gnu/-/canvas-linux-arm64-gnu-0.1.100.tgz#6b2b7c4bb016b8f5308115ac9ae909df4967a94b"
+  integrity sha512-rDxgxRu69RvDlX/bh9o22DxLsGr8EqsNgotL9+RwQE1S0b0cqeatqsw6aW45mukm0B42DIAaAacKaYQ8cqS1nw==
+
+"@napi-rs/canvas-linux-arm64-musl@0.1.100":
+  version "0.1.100"
+  resolved "https://registry.yarnpkg.com/@napi-rs/canvas-linux-arm64-musl/-/canvas-linux-arm64-musl-0.1.100.tgz#48cf6342543e4f87cf1f8e9b1aaa19ad85bcc178"
+  integrity sha512-K3mDW66N+xT2/V439u1alFANiBUjdEx2gLiNYnCmUsva5jZMxWTjafBYwTzYK+EMFMHrUoabuU+T1BIP5CgbYQ==
+
+"@napi-rs/canvas-linux-riscv64-gnu@0.1.100":
+  version "0.1.100"
+  resolved "https://registry.yarnpkg.com/@napi-rs/canvas-linux-riscv64-gnu/-/canvas-linux-riscv64-gnu-0.1.100.tgz#71b011007b03755c834a961735302c5837b041da"
+  integrity sha512-mooqUBTIsccZpnoQC4NgrC1v6C1vof39etLNMnBwCY+p0gajWJvAHLGQ6g/gGyS5YrpDW+GefSN4+Cvcr08UWw==
+
+"@napi-rs/canvas-linux-x64-gnu@0.1.100":
+  version "0.1.100"
+  resolved "https://registry.yarnpkg.com/@napi-rs/canvas-linux-x64-gnu/-/canvas-linux-x64-gnu-0.1.100.tgz#3f479d3b8b8c4658e5dec1b943ad7d2eefd2811f"
+  integrity sha512-1eCvkDCazm7FFhsT7DfGOdSaHgZVK3bt/dSBl5EWHOWmnz+I7j8tPseJqqD81NF+MH21jKUK4wQSDjN0mdhnTg==
+
+"@napi-rs/canvas-linux-x64-musl@0.1.100":
+  version "0.1.100"
+  resolved "https://registry.yarnpkg.com/@napi-rs/canvas-linux-x64-musl/-/canvas-linux-x64-musl-0.1.100.tgz#1beaca22c1fe97709a9c287115cb3c90194ddec6"
+  integrity sha512-20arT6lnI19S68qNlii73TSEDbECNgzMz2EpldC1V3mZFuRkeujXkcebRk0LRJe9SEUAooYiLokfMViY8IX7yA==
+
+"@napi-rs/canvas-win32-arm64-msvc@0.1.100":
+  version "0.1.100"
+  resolved "https://registry.yarnpkg.com/@napi-rs/canvas-win32-arm64-msvc/-/canvas-win32-arm64-msvc-0.1.100.tgz#8a1728b455dd17965f95c0bfdf6753be8c5851c0"
+  integrity sha512-DZFFT1wIAg37LJw37yhMRFfjATd3vTQzjZ1Yki8u2vhO6Hi5VE6BVaGQ1aaDu7xb4iMErz+9EOwjpS7xcxFeBw==
+
+"@napi-rs/canvas-win32-x64-msvc@0.1.100":
+  version "0.1.100"
+  resolved "https://registry.yarnpkg.com/@napi-rs/canvas-win32-x64-msvc/-/canvas-win32-x64-msvc-0.1.100.tgz#1e52883f8784ffdbe52dc2d47b05a0886aa6e9cf"
+  integrity sha512-MyT1j3mHC2+Lu4pBi9mKyMJhtP6U7k7EldY7sj/uS5gJA65gTXt8MefJQXLJo5d/vZbuWmfxzkEUNc/urV3pHA==
+
+"@napi-rs/canvas@^0.1.65":
+  version "0.1.100"
+  resolved "https://registry.yarnpkg.com/@napi-rs/canvas/-/canvas-0.1.100.tgz#2c89a15c28a62e1372be23fd474762ae1a8b16b7"
+  integrity sha512-xglYA6q3XO5P3BNJYxVZ1IV7DLVjp1Py6nwag88YntrS+3vKHyYcMqXVS4ZztJmwz2uGvz1FWhI/4LgbR5uQDA==
+  optionalDependencies:
+    "@napi-rs/canvas-android-arm64" "0.1.100"
+    "@napi-rs/canvas-darwin-arm64" "0.1.100"
+    "@napi-rs/canvas-darwin-x64" "0.1.100"
+    "@napi-rs/canvas-linux-arm-gnueabihf" "0.1.100"
+    "@napi-rs/canvas-linux-arm64-gnu" "0.1.100"
+    "@napi-rs/canvas-linux-arm64-musl" "0.1.100"
+    "@napi-rs/canvas-linux-riscv64-gnu" "0.1.100"
+    "@napi-rs/canvas-linux-x64-gnu" "0.1.100"
+    "@napi-rs/canvas-linux-x64-musl" "0.1.100"
+    "@napi-rs/canvas-win32-arm64-msvc" "0.1.100"
+    "@napi-rs/canvas-win32-x64-msvc" "0.1.100"
+
 "@napi-rs/wasm-runtime@1.2.6":
   version "1.2.6"
   resolved "https://registry.yarnpkg.com/@napi-rs/wasm-runtime/-/wasm-runtime-1.2.6.tgz#bc856c4ab60cd9c6c8e4432b5d6f50ceba0ca8f4"
@@ -2491,146 +2562,147 @@
     "@parcel/watcher-win32-arm64" "2.6.0"
     "@parcel/watcher-win32-x64" "2.6.0"
 
-"@percy/cli-app@1.32.12":
-  version "1.32.12"
-  resolved "https://registry.yarnpkg.com/@percy/cli-app/-/cli-app-1.32.12.tgz#055896041720d8c6bb64975ba22aba0d380fb451"
-  integrity sha512-cK8rUduoxw3uxB35eyCivg8lWI2K1ZK9YBNAu1NmE5iA0ihdmoVlxGNnGdVzz8xlDzpCB50np2EsGoxlVF0F1w==
+"@percy/cli-app@1.33.2":
+  version "1.33.2"
+  resolved "https://registry.yarnpkg.com/@percy/cli-app/-/cli-app-1.33.2.tgz#52b6f6d596038d578a199b0eb8d93ec9778d8af3"
+  integrity sha512-5Z+2sdsilQjkvI7DpJHm+cDK4dWMcXM42zBVXFDnDI3Wo40x5Ph0k5T7sYG1wpEWIDkzvjJG21GDtTBwGKmD7A==
   dependencies:
-    "@percy/cli-command" "1.32.12"
-    "@percy/cli-exec" "1.32.12"
+    "@percy/cli-command" "1.33.2"
+    "@percy/cli-exec" "1.33.2"
 
-"@percy/cli-build@1.32.12":
-  version "1.32.12"
-  resolved "https://registry.yarnpkg.com/@percy/cli-build/-/cli-build-1.32.12.tgz#f108bd53cb1708a527f3abff1d4c5c3a01ef0098"
-  integrity sha512-1ibCp/dn875d2hPtEXqPizXUbibAbzIW828A/GglfQl0ICogfaSSYbYW1WLXcyb7RhBv1l+0I/P3RCWRjQ9IFA==
+"@percy/cli-build@1.33.2":
+  version "1.33.2"
+  resolved "https://registry.yarnpkg.com/@percy/cli-build/-/cli-build-1.33.2.tgz#6236babf96a855ac8933e572c05a325317502a9b"
+  integrity sha512-pSGI+1g0UkmKzbUQTdnGZw5uI13lI4cApjf8DSOhG9CiGXCpbBX/KTjypo20MyMHCW2nCwWmFTTGivJq/WC4CA==
   dependencies:
-    "@percy/cli-command" "1.32.12"
+    "@percy/cli-command" "1.33.2"
 
-"@percy/cli-command@1.32.12":
-  version "1.32.12"
-  resolved "https://registry.yarnpkg.com/@percy/cli-command/-/cli-command-1.32.12.tgz#1bc85b81ce9a94608de1a2558bebb59c59e3584c"
-  integrity sha512-6ELBm2pxXtBTIa6PoDWSZ7tPCAxudWn/bUwl4vF0YejrcdtFWNznbGxWTYb6fe27HGJY+KOpfxqeFkaAuZkbsw==
+"@percy/cli-command@1.33.2":
+  version "1.33.2"
+  resolved "https://registry.yarnpkg.com/@percy/cli-command/-/cli-command-1.33.2.tgz#53ab235aa76b5bda39187c3db6ae0a6300e8226c"
+  integrity sha512-vKikC0YN6sp3/ck87aPoAPx+7Dq+XDp7e7FqlTr+4s3r+TMXTu2zRV66FBQZzp0t71FLmrpeNCzm7AAHdbgXJQ==
   dependencies:
-    "@percy/config" "1.32.12"
-    "@percy/core" "1.32.12"
-    "@percy/logger" "1.32.12"
+    "@percy/config" "1.33.2"
+    "@percy/core" "1.33.2"
+    "@percy/logger" "1.33.2"
     glob-to-regexp "^0.4.1"
   optionalDependencies:
     snyk-nodejs-lockfile-parser "2.10.4"
 
-"@percy/cli-config@1.32.12":
-  version "1.32.12"
-  resolved "https://registry.yarnpkg.com/@percy/cli-config/-/cli-config-1.32.12.tgz#0db418e00d7d6986ccd3198a73207672c6a8f784"
-  integrity sha512-Gemq5raNyc+D/OAPLRUZZWQWpg0947p9ehS9v4qQsNtG2HWtuUogVVpNAdjvAobvniMM7UU3VyeAJKlCYIlytQ==
+"@percy/cli-config@1.33.2":
+  version "1.33.2"
+  resolved "https://registry.yarnpkg.com/@percy/cli-config/-/cli-config-1.33.2.tgz#94168793f8b57818fd2a69b87a3bec604ccb06dd"
+  integrity sha512-lbX0idHWc8GukLLKORxBhitqziNnWoOeNkV2xDkbZWEnl/0fDqGPGqaXhyd+B49oqiu6CJLbpL0oQMf4IMVsYw==
   dependencies:
-    "@percy/cli-command" "1.32.12"
+    "@percy/cli-command" "1.33.2"
 
-"@percy/cli-doctor@1.32.12":
-  version "1.32.12"
-  resolved "https://registry.yarnpkg.com/@percy/cli-doctor/-/cli-doctor-1.32.12.tgz#8bec8eadfb605ed864370bffdf0a9b5d4e6c9380"
-  integrity sha512-Bq6sbz+4ZxiDxg1qjKPxURy3diqgd6ATfcZ8mOTIzd+hauTBF6dUhGjGecEZrUggsmscwH/SPjw/ThnlrKAOag==
+"@percy/cli-doctor@1.33.2":
+  version "1.33.2"
+  resolved "https://registry.yarnpkg.com/@percy/cli-doctor/-/cli-doctor-1.33.2.tgz#5999f271ff86496d874ada16a8fe892849fd144c"
+  integrity sha512-BbLLKGfogirMqSyWQ+ybv+YZlLGuLUv+A1w2vPSPMTGouwiuvUgB5IkofWgL6bhzKOCU6RKkgtblLjDIdRc8fQ==
   dependencies:
-    "@percy/cli-command" "1.32.12"
-    "@percy/client" "1.32.12"
-    "@percy/config" "1.32.12"
-    "@percy/core" "1.32.12"
-    "@percy/env" "1.32.12"
-    "@percy/logger" "1.32.12"
-    "@percy/monitoring" "1.32.12"
-    minimatch "^9.0.0"
+    "@percy/cli-command" "1.33.2"
+    "@percy/client" "1.33.2"
+    "@percy/config" "1.33.2"
+    "@percy/core" "1.33.2"
+    "@percy/env" "1.33.2"
+    "@percy/logger" "1.33.2"
+    "@percy/monitoring" "1.33.2"
+    minimatch "^5.1.9"
     ws "^8.17.1"
 
-"@percy/cli-exec@1.32.12":
-  version "1.32.12"
-  resolved "https://registry.yarnpkg.com/@percy/cli-exec/-/cli-exec-1.32.12.tgz#dff2063218e287cd7140455932974ae5e5f5086f"
-  integrity sha512-gi9fYh3DoirN2GqRviyUggeE4jHajkqRIJlka9Aqdk5LGXIi9HNGH46JM5IeEiq8G9N04Ub32hJIyY+qvAqaVg==
+"@percy/cli-exec@1.33.2":
+  version "1.33.2"
+  resolved "https://registry.yarnpkg.com/@percy/cli-exec/-/cli-exec-1.33.2.tgz#3cc63f9217f1b76c8e5881ea3342600b46d65f76"
+  integrity sha512-PwVbNvLScMSVb6tFv0wp6G51TZTF6sbdrPaRPKFYVr3tbxmHKDvb3WPaO5EjJ6Q2nqN+1dKmKTr4BzDbvBgcnw==
   dependencies:
-    "@percy/cli-command" "1.32.12"
-    "@percy/logger" "1.32.12"
+    "@percy/cli-command" "1.33.2"
+    "@percy/logger" "1.33.2"
     cross-spawn "^7.0.3"
     which "^2.0.2"
 
-"@percy/cli-pdf@1.32.12":
-  version "1.32.12"
-  resolved "https://registry.yarnpkg.com/@percy/cli-pdf/-/cli-pdf-1.32.12.tgz#e34e4798d48e15661c72a6219309e5dd49116f7e"
-  integrity sha512-25UmAAppOV1ILJSiQZS6gznQZiSDiauOhrQV/4B5cdbCfXcwxCp73USnkPpdEnO8ZMfYZa9ykV3Lq+anPz9vRg==
+"@percy/cli-pdf@1.33.2":
+  version "1.33.2"
+  resolved "https://registry.yarnpkg.com/@percy/cli-pdf/-/cli-pdf-1.33.2.tgz#1f4650f20e56d2b3f28b299d62874d8d8f592264"
+  integrity sha512-ROjvGkI+8olNamiy9ndzDnPPELgtfCf1eq2zXzfqE5QjCwELBEuhT3PdQxvH5usILl8Swz3MKaUlvSU0qfn/Kg==
   dependencies:
-    "@percy/logger" "1.32.12"
-    pdfjs-dist "^2.16.105"
+    "@percy/logger" "1.33.2"
+  optionalDependencies:
+    pdfjs-dist "^4.2.67"
 
-"@percy/cli-snapshot@1.32.12":
-  version "1.32.12"
-  resolved "https://registry.yarnpkg.com/@percy/cli-snapshot/-/cli-snapshot-1.32.12.tgz#732a43331fc0edbdae5f1079acacf996e6514ea8"
-  integrity sha512-ppq1E8zCsILAdWniFYm6oa2uFFoSzl/hBrUfTBeqa38xLLme6fqjoE+6WnEBy8NWiKyF/mVtlbm/rtyT8fnP6A==
+"@percy/cli-snapshot@1.33.2":
+  version "1.33.2"
+  resolved "https://registry.yarnpkg.com/@percy/cli-snapshot/-/cli-snapshot-1.33.2.tgz#6c555626fdcaafd2ad4f6ce7d60f89a9c029c45f"
+  integrity sha512-lrDFoWPqlbca/aqN+HwWK6orxY+KJ2iWc0G3Rv3vuGQE2YIz0h7IXfsdtJcOHerwX+IdeNcjZ0EcZX731S95tg==
   dependencies:
-    "@percy/cli-command" "1.32.12"
+    "@percy/cli-command" "1.33.2"
     yaml "^2.0.0"
 
-"@percy/cli-upload@1.32.12":
-  version "1.32.12"
-  resolved "https://registry.yarnpkg.com/@percy/cli-upload/-/cli-upload-1.32.12.tgz#3ff632e4fff9e9fc65f5b20a070761cc615fb114"
-  integrity sha512-nzwrWuLESpmtcdw9at4TXQmjW7rMcfZOveSJA+XNMV/fXJMnyuzVceY0QkfA8eG7R+735DVr5HpciiyphhWSfQ==
+"@percy/cli-upload@1.33.2":
+  version "1.33.2"
+  resolved "https://registry.yarnpkg.com/@percy/cli-upload/-/cli-upload-1.33.2.tgz#640cb29384d670e40118db204baecf6b53a15bf6"
+  integrity sha512-xyuWhs3K3oPwI1tbHfY+UXeIk7bQdQMk00KCrQ1awAXkrk1gsUsnL9qSO0nwQcp1TRXNDuXBxXnHtUmt4RjdCQ==
   dependencies:
-    "@percy/cli-command" "1.32.12"
+    "@percy/cli-command" "1.33.2"
     fast-glob "^3.2.11"
     probe-image-size "^7.3.0"
 
-"@percy/cli@1.32.12":
-  version "1.32.12"
-  resolved "https://registry.yarnpkg.com/@percy/cli/-/cli-1.32.12.tgz#605900cdb3c633d6fe72bffd1555122e3dadb352"
-  integrity sha512-0YMBD13fecEnOp191PjTvkCJOIY7SGSdXf/o3W6+5Lj3urfqo+q2AXysgxn4dSfxWtbnUOLy95Md/3R6GTUnHA==
+"@percy/cli@1.33.2":
+  version "1.33.2"
+  resolved "https://registry.yarnpkg.com/@percy/cli/-/cli-1.33.2.tgz#7654d60490070f037155d8da9e37f47d030897ad"
+  integrity sha512-mVyArwvV053wcXI68CQQz3oijy4JPlxvxTsgVt5bUw9PCaXVekX8ELCpR3LYu/dEvrEDBXsm3Rnkr7XbA95XEA==
   dependencies:
-    "@percy/cli-app" "1.32.12"
-    "@percy/cli-build" "1.32.12"
-    "@percy/cli-command" "1.32.12"
-    "@percy/cli-config" "1.32.12"
-    "@percy/cli-doctor" "1.32.12"
-    "@percy/cli-exec" "1.32.12"
-    "@percy/cli-snapshot" "1.32.12"
-    "@percy/cli-upload" "1.32.12"
-    "@percy/client" "1.32.12"
-    "@percy/logger" "1.32.12"
+    "@percy/cli-app" "1.33.2"
+    "@percy/cli-build" "1.33.2"
+    "@percy/cli-command" "1.33.2"
+    "@percy/cli-config" "1.33.2"
+    "@percy/cli-doctor" "1.33.2"
+    "@percy/cli-exec" "1.33.2"
+    "@percy/cli-snapshot" "1.33.2"
+    "@percy/cli-upload" "1.33.2"
+    "@percy/client" "1.33.2"
+    "@percy/logger" "1.33.2"
 
-"@percy/client@1.32.12":
-  version "1.32.12"
-  resolved "https://registry.yarnpkg.com/@percy/client/-/client-1.32.12.tgz#c1bef7f2f1a02dc811d40a08d176fd3fbe2fc3b3"
-  integrity sha512-+AJV29SYYwMv8PoJ5cKgKScPTOkBeENlpqovJqV8zJOg81pXGvnkdG2sL4/FUPceLXsR5VQPYoRRXsxXf7UuSQ==
+"@percy/client@1.33.2":
+  version "1.33.2"
+  resolved "https://registry.yarnpkg.com/@percy/client/-/client-1.33.2.tgz#95dd16a736b3a21479a32589568774a49fd54967"
+  integrity sha512-F04G0JRgYz/4kSYLt9Ck9iT+R3+x7fBQLyTG7h+Or7HgxL/8Ln1j2YwBNSTUgRtimhJRiC4GyU8TeSNuCH1HJw==
   dependencies:
-    "@percy/config" "1.32.12"
-    "@percy/env" "1.32.12"
-    "@percy/logger" "1.32.12"
+    "@percy/config" "1.33.2"
+    "@percy/env" "1.33.2"
+    "@percy/logger" "1.33.2"
     pac-proxy-agent "^7.0.2"
     pako "^2.1.0"
 
-"@percy/config@1.32.12":
-  version "1.32.12"
-  resolved "https://registry.yarnpkg.com/@percy/config/-/config-1.32.12.tgz#4fd6dc6127c181e32fd50b0cf618ebd46a3ba258"
-  integrity sha512-qdCgPM5s2YibK0MpdR51Os0NusXBliyDeJCzq+MohzluSgKdNa8Upki0jLTB0FV8P8GiudeHAfKVrfCJCWQJSA==
+"@percy/config@1.33.2":
+  version "1.33.2"
+  resolved "https://registry.yarnpkg.com/@percy/config/-/config-1.33.2.tgz#fe13ac955e210f302efede35329eed2c0ca246ad"
+  integrity sha512-7TFCK/sTRhP13uBAQVk3NoP9qVNZuSBU8OTuW4hc7f2o60rOPNKr1CXMOhLsyNw2VxaeA7YQlhRgfj/0TtTCtA==
   dependencies:
-    "@percy/logger" "1.32.12"
+    "@percy/logger" "1.33.2"
     ajv "^8.6.2"
     cosmiconfig "^8.0.0"
     yaml "^2.0.0"
 
-"@percy/core@1.32.12":
-  version "1.32.12"
-  resolved "https://registry.yarnpkg.com/@percy/core/-/core-1.32.12.tgz#3cc81f8348fb7f612b14af2a4f804e3214bdb996"
-  integrity sha512-/la9BIUYMtCD5hk/EHxAGFrvNLAo4l6XreE/dkIuTzg41z1oQqYInoeehQzDjLtIlkdEYp4h935TAuWJkXa36g==
+"@percy/core@1.33.2":
+  version "1.33.2"
+  resolved "https://registry.yarnpkg.com/@percy/core/-/core-1.33.2.tgz#4a6a040cef9f406e225f62b80567c97dcca06763"
+  integrity sha512-/on9VcpfuFbBjFzImk+0e6SadzfcriRSEOM7AAdo4C/5nUYjk2BabaBvH63HZe0ahJQC8DAbJrugDpYl9fNr1g==
   dependencies:
     "@grpc/grpc-js" "^1.14.3"
     "@grpc/proto-loader" "^0.8.0"
-    "@percy/client" "1.32.12"
-    "@percy/config" "1.32.12"
-    "@percy/dom" "1.32.12"
-    "@percy/logger" "1.32.12"
-    "@percy/monitoring" "1.32.12"
-    "@percy/webdriver-utils" "1.32.12"
+    "@percy/client" "1.33.2"
+    "@percy/config" "1.33.2"
+    "@percy/dom" "1.33.2"
+    "@percy/logger" "1.33.2"
+    "@percy/monitoring" "1.33.2"
+    "@percy/webdriver-utils" "1.33.2"
     adm-zip "^0.6.0"
     busboy "^1.6.0"
     content-disposition "^0.5.4"
     cross-spawn "^7.0.3"
     fast-glob "^3.2.11"
-    fast-xml-parser "^4.4.1"
+    fast-xml-parser "^4.5.7"
     micromatch "^4.0.8"
     mime-types "^2.1.34"
     pako "^2.1.0"
@@ -2639,8 +2711,8 @@
     ws "^8.17.1"
     yaml "^2.4.1"
   optionalDependencies:
-    "@percy/cli-doctor" "1.32.12"
-    "@percy/cli-pdf" "1.32.12"
+    "@percy/cli-doctor" "1.33.2"
+    "@percy/cli-pdf" "1.33.2"
 
 "@percy/cypress@3.1.9":
   version "3.1.9"
@@ -2649,39 +2721,32 @@
   dependencies:
     "@percy/sdk-utils" "1.32.3-beta.1"
 
-"@percy/dom@1.32.12":
-  version "1.32.12"
-  resolved "https://registry.yarnpkg.com/@percy/dom/-/dom-1.32.12.tgz#fe874232c1c53006834efd8e68a22923f872ffba"
-  integrity sha512-NCuRKiRJ1co4DuVOTiZK0pFkGOTFetQI5lpRa0e6oXHTEiAlQLvujAPb5Z+0d72ALae97adWZgQSgepm8DxwLQ==
+"@percy/dom@1.33.2":
+  version "1.33.2"
+  resolved "https://registry.yarnpkg.com/@percy/dom/-/dom-1.33.2.tgz#2f4c0b0d5902e8c98f6a35372ed8178b4e7b1a8e"
+  integrity sha512-s8soIRoRqDzHcT2+Dq5D8QhyApdeceTXnXvEfet9BJCMtZxAps7JNXijnUvL4Q5sKVgkauXv93bDk6kJfztVLQ==
 
-"@percy/env@1.32.12":
-  version "1.32.12"
-  resolved "https://registry.yarnpkg.com/@percy/env/-/env-1.32.12.tgz#d90ec55cfbe54802162890fafe0c6b5e910a4190"
-  integrity sha512-wZY6gHbExXdR08i4TfOAuyo/0p8Cfl9V+W+eWteHJ3RQoXpOd7FAGj/VCcJDOMJz5sTYDZscMwUHxvWe7T+KqA==
+"@percy/env@1.33.2":
+  version "1.33.2"
+  resolved "https://registry.yarnpkg.com/@percy/env/-/env-1.33.2.tgz#23151f66bcc2a2baaf0ca31d34df52003c099fa6"
+  integrity sha512-cNdqeEpbKNf7AJRo+ofXD1h9csD0wS6sdawPgeND3b1o2r0YHj0k68K409H+oV24dtAddLpI9LGJZNbtNHLSmQ==
   dependencies:
-    "@percy/logger" "1.32.12"
+    "@percy/logger" "1.33.2"
 
-"@percy/logger@1.32.12":
-  version "1.32.12"
-  resolved "https://registry.yarnpkg.com/@percy/logger/-/logger-1.32.12.tgz#5d46f968902eefce99f1f5addae8ee9e4f5385d8"
-  integrity sha512-vWPPxs0/BMulyQdt3cTrKinrPvFQujfcLO0oCzSWjmoBXPl9FI+ymf2UoO/1X7IrU5zU3lod27GB6uG7uo9gNQ==
+"@percy/logger@1.33.2":
+  version "1.33.2"
+  resolved "https://registry.yarnpkg.com/@percy/logger/-/logger-1.33.2.tgz#72b3e9a7bc2267f30da7dd95b84587737c2bf416"
+  integrity sha512-APIjTMzORYrPz94WockJTq5d3JTXkHX6kQOTZ9sKd1g7pdrGcjXX9zBa4QH/2vAXnFSVlrjn/htWktYwgfCVRA==
 
-"@percy/monitoring@1.32.12":
-  version "1.32.12"
-  resolved "https://registry.yarnpkg.com/@percy/monitoring/-/monitoring-1.32.12.tgz#be5e91756fb38c37b60aaeccba4ed1705a18ae1f"
-  integrity sha512-6wlpBE8hWqzUgtKsA5UORBp9/JhpKdHtct11jVLen+Xjnt2E/NR2Nwhkem3EBQPn33uKae0/rc0nRBQ7JIpaAA==
+"@percy/monitoring@1.33.2":
+  version "1.33.2"
+  resolved "https://registry.yarnpkg.com/@percy/monitoring/-/monitoring-1.33.2.tgz#74d58d90cb8a3e94cf52282e4f89a8b6c7f5998b"
+  integrity sha512-kshN0e6rbUKp33A0sYXHLay6NvHiV84JLCKcwuO5AqQL4N75KhP6FdYmXvMFVikI1jDYiCji1EKN78SnwrDbsg==
   dependencies:
-    "@percy/config" "1.32.12"
-    "@percy/logger" "1.32.12"
-    "@percy/sdk-utils" "1.32.12"
-    systeminformation "^5.25.11"
-
-"@percy/sdk-utils@1.32.12":
-  version "1.32.12"
-  resolved "https://registry.yarnpkg.com/@percy/sdk-utils/-/sdk-utils-1.32.12.tgz#85f2584e0dc2327b66bd40ab36de97ca69ea2424"
-  integrity sha512-UhbFtLe+xs6k+FnQO6w4JCBgr7rY8U8suxzKqfZ9fnXizQXfSVQqxkm+F/4oWjSAMN9arDWTVCh5D3PNe5Impw==
-  dependencies:
-    pac-proxy-agent "^7.0.2"
+    "@percy/config" "1.33.2"
+    "@percy/logger" "1.33.2"
+    "@percy/sdk-utils" "1.33.2"
+    systeminformation "^5.31.6"
 
 "@percy/sdk-utils@1.32.3-beta.1":
   version "1.32.3-beta.1"
@@ -2690,13 +2755,20 @@
   dependencies:
     pac-proxy-agent "^7.0.2"
 
-"@percy/webdriver-utils@1.32.12":
-  version "1.32.12"
-  resolved "https://registry.yarnpkg.com/@percy/webdriver-utils/-/webdriver-utils-1.32.12.tgz#fffad71561d7397bec4b4005548594b9552411b6"
-  integrity sha512-wEuOx2bMEdvKXJq7eApAiKbLuBA3pgWh1rWp1NkeAeTdl3V9wMOYGlkkdstEYqvoLlDi3RxFWAUb5syMJvKvvQ==
+"@percy/sdk-utils@1.33.2":
+  version "1.33.2"
+  resolved "https://registry.yarnpkg.com/@percy/sdk-utils/-/sdk-utils-1.33.2.tgz#92b870071ffe01e02109b813de2eda19c4005910"
+  integrity sha512-8p9heEWBLwe+RLyV9/fsAnh60eZL5HwP34lGoXlQ6hDjuFlEjI9Mvct+nzwHbIGLhu2+iS+zt9mne3gswJFzoQ==
   dependencies:
-    "@percy/config" "1.32.12"
-    "@percy/sdk-utils" "1.32.12"
+    pac-proxy-agent "^7.0.2"
+
+"@percy/webdriver-utils@1.33.2":
+  version "1.33.2"
+  resolved "https://registry.yarnpkg.com/@percy/webdriver-utils/-/webdriver-utils-1.33.2.tgz#6e30f4401aee36e5876f295035c13d9742f9b141"
+  integrity sha512-Begyl0xigNXvOmsME7QyDi3yVVPKlNdhQnuGhDwqkWeohZaLC76K+BPnG4S7Vg3wwcXVR2iFDL0TsA1rcclhog==
+  dependencies:
+    "@percy/config" "1.33.2"
+    "@percy/sdk-utils" "1.33.2"
 
 "@pkgjs/parseargs@^0.11.0":
   version "0.11.0"
@@ -4775,10 +4847,10 @@
   dependencies:
     "@babel/runtime" "^7.12.5"
 
-"@testing-library/user-event@14.6.8":
-  version "14.6.8"
-  resolved "https://registry.yarnpkg.com/@testing-library/user-event/-/user-event-14.6.8.tgz#9433b5008d8aff4cdf60c177f5789ce32062b763"
-  integrity sha512-vgSSqnANMnkcYR/vUNDbwS7aM3OErRLNUG8vCVVlj4oc6cKffUrccX7UAS5AmJQQNZTSibi9z5GvvRZ0aYgUCQ==
+"@testing-library/user-event@14.6.15":
+  version "14.6.15"
+  resolved "https://registry.yarnpkg.com/@testing-library/user-event/-/user-event-14.6.15.tgz#a8bdf255c6bc47ad626573718fdcf9a1aed325ea"
+  integrity sha512-f4UV7aw+F+5JjUPQ+sGeNmh6DH5N0Op2RpGkNfkJszC/sWLOIwCNaicdzR0xz5cb1GXbQwz/cWPm8XBmALkcHQ==
 
 "@tootallnate/quickjs-emscripten@^0.23.0":
   version "0.23.0"
@@ -7204,10 +7276,10 @@ cypress-wait-until@3.0.2:
   resolved "https://registry.yarnpkg.com/cypress-wait-until/-/cypress-wait-until-3.0.2.tgz#c90dddfa4c46a2c422f5b91d486531c560bae46e"
   integrity sha512-iemies796dD5CgjG5kV0MnpEmKSH+s7O83ZoJLVzuVbZmm4lheMsZqAVT73hlMx4QlkwhxbyUzhOBUOZwoOe0w==
 
-cypress@16.3.0:
-  version "16.3.0"
-  resolved "https://registry.yarnpkg.com/cypress/-/cypress-16.3.0.tgz#c1335704442ea67effe0643bf1ee098e1f690eda"
-  integrity sha512-h5qq6G9wgNEMWEUFejeBwj7fzwJljrO54n3wAa7yW2Q/8ORnkq4tQBqUhY4g9UM5uOazKmr4ay8YcKi+SJJ1ng==
+cypress@16.5.1:
+  version "16.5.1"
+  resolved "https://registry.yarnpkg.com/cypress/-/cypress-16.5.1.tgz#29f5da3706176d025f6d3e74ccba2c70ba68f932"
+  integrity sha512-zKJQmgiF8ADn6i9kzgv2RaJqUr26JIEWNk/MwcPXE9Wnv1Ekq43oTvT/FGnrcEBCgez5Y+GGDzmvdUpZWiJ2xg==
   dependencies:
     "@cypress/request" "^4.0.0"
     "@cypress/xvfb" "^1.2.4"
@@ -7231,7 +7303,6 @@ cypress@16.3.0:
     execa "4.1.0"
     executable "^4.1.1"
     fs-extra "^9.1.0"
-    hasha "5.2.2"
     is-installed-globally "~0.4.0"
     listr2 "^9.0.5"
     lodash "^4.17.23"
@@ -7597,11 +7668,6 @@ domhandler@^4.0.0, domhandler@^4.2.0, domhandler@^4.3.1:
   integrity sha512-GrwoxYN+uWlzO8uhUXRl0P+kHE4GtVPfYzVLcUxPL7KNdHKj66vvlhiweIHqYYXWlw+T8iLMp42Lm67ghw4WMQ==
   dependencies:
     domelementtype "^2.2.0"
-
-dommatrix@^1.0.3:
-  version "1.0.3"
-  resolved "https://registry.yarnpkg.com/dommatrix/-/dommatrix-1.0.3.tgz#e7c18e8d6f3abdd1fef3dd4aa74c4d2e620a0525"
-  integrity sha512-l32Xp/TLgWb8ReqbVJAFIvXmY7go4nTxxlWiAFyhoQw9RKEOHBZNnyGvJWqDVSPmq3Y9HlM4npqF/T6VMOXhww==
 
 domutils@^2.5.2, domutils@^2.8.0:
   version "2.8.0"
@@ -8534,7 +8600,7 @@ fast-wrap-ansi@^0.2.0:
   dependencies:
     fast-string-width "^3.0.2"
 
-fast-xml-parser@^4.4.1:
+fast-xml-parser@^4.5.7:
   version "4.5.7"
   resolved "https://registry.yarnpkg.com/fast-xml-parser/-/fast-xml-parser-4.5.7.tgz#ba3479a1eca8abf2cc3e54af254fae6f1f115021"
   integrity sha512-a6Qh1RMCNbSrU1+sAyAAZH3rTe+OaWJbNZIq0S+ifZciUUOQtlVxBJwoTUE2bYhysmG/RYyI5WJFIKdBahJdrQ==
@@ -9248,14 +9314,6 @@ has-tostringtag@^1.0.2:
   integrity sha512-NqADB8VjPFLM2V0VvHUewwwsw0ZWBaIdgo+ieHtK3hasLz4qeCRjYcqfB6AQrBggRKppKF8L52/VqdVsO47Dlw==
   dependencies:
     has-symbols "^1.0.3"
-
-hasha@5.2.2:
-  version "5.2.2"
-  resolved "https://registry.yarnpkg.com/hasha/-/hasha-5.2.2.tgz#a48477989b3b327aea3c04f53096d816d97522a1"
-  integrity sha512-Hrp5vIK/xr5SkeN2onO32H0MgNZ0f17HRNH39WfL0SYUNOTZ5Lz1TJ8Pajo/87dYGEFlLMm7mIc/k/s6Bvz9HQ==
-  dependencies:
-    is-stream "^2.0.0"
-    type-fest "^0.8.0"
 
 hasown@^2.0.2, hasown@^2.0.4:
   version "2.0.4"
@@ -11150,14 +11208,14 @@ minimatch@^3.0.2, minimatch@^3.0.4, minimatch@^3.1.1, minimatch@^3.1.2, minimatc
   dependencies:
     brace-expansion "^1.1.7"
 
-minimatch@^5.0.1:
+minimatch@^5.0.1, minimatch@^5.1.9:
   version "5.1.9"
   resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-5.1.9.tgz#1293ef15db0098b394540e8f9f744f9fda8dee4b"
   integrity sha512-7o1wEA2RyMP7Iu7GNba9vc0RWWGACJOCZBJX2GJWip0ikV+wcOsgVuY9uE8CPiyQhkGFSlhuSkZPavN7u1c2Fw==
   dependencies:
     brace-expansion "^2.0.1"
 
-minimatch@^9.0.0, minimatch@^9.0.4:
+minimatch@^9.0.4:
   version "9.0.9"
   resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-9.0.9.tgz#9b0cb9fcb78087f6fd7eababe2511c4d3d60574e"
   integrity sha512-OBwBN9AL4dqmETlpS2zasx+vTeWclWzkblfZk7KTA5j3jeOONz/tRCnZomUyvNg83wL5Zv9Ss6HMJXAgL8R2Yg==
@@ -11964,13 +12022,12 @@ pathe@^2.0.1, pathe@^2.0.3:
   resolved "https://registry.yarnpkg.com/pathe/-/pathe-2.0.3.tgz#3ecbec55421685b70a9da872b2cff3e1cbed1716"
   integrity sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w==
 
-pdfjs-dist@^2.16.105:
-  version "2.16.105"
-  resolved "https://registry.yarnpkg.com/pdfjs-dist/-/pdfjs-dist-2.16.105.tgz#937b9c4a918f03f3979c88209d84c1ce90122c2a"
-  integrity sha512-J4dn41spsAwUxCpEoVf6GVoz908IAA3mYiLmNxg8J9kfRXc2jxpbUepcP0ocp0alVNLFthTAM8DZ1RaHh8sU0A==
-  dependencies:
-    dommatrix "^1.0.3"
-    web-streams-polyfill "^3.2.1"
+pdfjs-dist@^4.2.67:
+  version "4.10.38"
+  resolved "https://registry.yarnpkg.com/pdfjs-dist/-/pdfjs-dist-4.10.38.tgz#3ee698003790dc266cc8b55c0e662ccb9ae18f53"
+  integrity sha512-/Y3fcFrXEAsMjJXeL9J8+ZG9U01LbuWaYypvDW2ycW1jL269L3js3DVBjDJ0Up9Np1uqDXsDrRihHANhZOlwdQ==
+  optionalDependencies:
+    "@napi-rs/canvas" "^0.1.65"
 
 peek-stream@^1.1.0:
   version "1.1.3"
@@ -12545,6 +12602,11 @@ react-is@^17.0.1:
   version "17.0.2"
   resolved "https://registry.yarnpkg.com/react-is/-/react-is-17.0.2.tgz#e691d4a8e9c789365655539ab372762b0efb54f0"
   integrity sha512-w2GsyukL62IJnlaff/nRegPQR94C/XXamvMWmSHRJ4y7Ts/4ocGRmTHvOs8PSE6pB3dWOrD/nueuU5sduBsQ4w==
+
+react-is@^18.2.0, react-is@^18.3.1:
+  version "18.3.1"
+  resolved "https://registry.yarnpkg.com/react-is/-/react-is-18.3.1.tgz#e83557dc12eae63a99e003a46388b1dcbb44db7e"
+  integrity sha512-/LLMVyas0ljjAtoYiPqYiL8VWXzUUdThrmU5+n20DZv+a+ClRoevUzw5JxU+Ieh5/c87ytoTBV9G1FiKfNJdmg==
 
 react-reconciler@^0.34.0:
   version "0.34.0"
@@ -13690,7 +13752,16 @@ string-argv@0.3.2:
   resolved "https://registry.yarnpkg.com/string-argv/-/string-argv-0.3.2.tgz#2b6d0ef24b656274d957d54e0a4bbf6153dc02b6"
   integrity sha512-aqD2Q0144Z+/RqG52NeHEkZauTAUWJO8c6yTftGJKO3Tja5tUgIfmIl6kExvhtxSDP7fXB6DvzkfMpCd/F3G+Q==
 
-"string-width-cjs@npm:string-width@^4.2.0", string-width@4.2.3, string-width@^4.1.0, string-width@^4.2.0, string-width@^4.2.3, string-width@^5.0.1, string-width@^5.1.2, string-width@^7.0.0, string-width@^7.2.0, string-width@^8.1.0, string-width@^8.2.0, string-width@^8.2.1, string-width@^8.3.0:
+"string-width-cjs@npm:string-width@^4.2.0":
+  version "4.2.3"
+  resolved "https://registry.yarnpkg.com/string-width/-/string-width-4.2.3.tgz#269c7117d27b05ad2e536830a8ec895ef9c6d010"
+  integrity sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==
+  dependencies:
+    emoji-regex "^8.0.0"
+    is-fullwidth-code-point "^3.0.0"
+    strip-ansi "^6.0.1"
+
+string-width@4.2.3, string-width@^4.1.0, string-width@^4.2.0, string-width@^4.2.3, string-width@^5.0.1, string-width@^5.1.2, string-width@^7.0.0, string-width@^7.2.0, string-width@^8.1.0, string-width@^8.2.0, string-width@^8.2.1, string-width@^8.3.0:
   version "4.2.3"
   resolved "https://registry.yarnpkg.com/string-width/-/string-width-4.2.3.tgz#269c7117d27b05ad2e536830a8ec895ef9c6d010"
   integrity sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==
@@ -13773,7 +13844,14 @@ string_decoder@~1.1.1:
   dependencies:
     safe-buffer "~5.1.0"
 
-"strip-ansi-cjs@npm:strip-ansi@^6.0.1", strip-ansi@^6.0.0, strip-ansi@^6.0.1:
+"strip-ansi-cjs@npm:strip-ansi@^6.0.1":
+  version "6.0.1"
+  resolved "https://registry.yarnpkg.com/strip-ansi/-/strip-ansi-6.0.1.tgz#9e26c63d30f53443e9489495b2105d37b67a85d9"
+  integrity sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==
+  dependencies:
+    ansi-regex "^5.0.1"
+
+strip-ansi@^6.0.0, strip-ansi@^6.0.1:
   version "6.0.1"
   resolved "https://registry.yarnpkg.com/strip-ansi/-/strip-ansi-6.0.1.tgz#9e26c63d30f53443e9489495b2105d37b67a85d9"
   integrity sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==
@@ -13927,7 +14005,12 @@ synckit@^0.12.3:
     "@dual-bundle/import-meta-resolve" "^4.2.1"
     "@pkgr/core" "^0.3.6"
 
-systeminformation@^5.25.11, systeminformation@^5.33.16:
+systeminformation@^5.31.6:
+  version "5.33.33"
+  resolved "https://registry.yarnpkg.com/systeminformation/-/systeminformation-5.33.33.tgz#3a90b8bbb8c2b6522e9f44c6a719d439e3cc7949"
+  integrity sha512-vr2BnFiUWaCFAo01wOjWuH51xCtZamN8otLtGEKhyUQ0BQEZCtu+vm+TI0wRt9rMELTUO9WT2HgQ+v2/lL8z4g==
+
+systeminformation@^5.33.16:
   version "5.33.32"
   resolved "https://registry.yarnpkg.com/systeminformation/-/systeminformation-5.33.32.tgz#7372662d1751f57fa149516222c20706421a91b9"
   integrity sha512-TNTTTJ7tXTdxtXxmOieiZgQ7wzrSkgBLNNWhVcckNSQ3wqKP58Nq7xBAi3LBAXkonYkY/av8690i8QVO7GYWcw==
@@ -14318,7 +14401,7 @@ type-fest@^0.6.0:
   resolved "https://registry.yarnpkg.com/type-fest/-/type-fest-0.6.0.tgz#8d2a2370d3df886eb5c90ada1c5bf6188acf838b"
   integrity sha512-q+MB8nYR1KDLrgr4G5yemftpMC7/QLqVndBmEEdqzmNj5dcFOO4Oo8qlwZE3ULT3+Zim1F8Kq4cBnikNhlCMlg==
 
-type-fest@^0.8.0, type-fest@^0.8.1:
+type-fest@^0.8.1:
   version "0.8.1"
   resolved "https://registry.yarnpkg.com/type-fest/-/type-fest-0.8.1.tgz#09e249ebde851d3b1e48d27c105444667f17b83d"
   integrity sha512-4dbzIzqvjtgiM5rw1k5rEHtBANKmdudhGyBEajN01fEyhaAIhsoKNy6y7+IN93IfpFtwY9iqi7kD+xwKhQsNJA==
@@ -14822,11 +14905,6 @@ wcwidth@^1.0.1:
   dependencies:
     defaults "^1.0.3"
 
-web-streams-polyfill@^3.2.1:
-  version "3.3.3"
-  resolved "https://registry.yarnpkg.com/web-streams-polyfill/-/web-streams-polyfill-3.3.3.tgz#2073b91a2fdb1fbfbd401e7de0ac9f8214cecb4b"
-  integrity sha512-d2JWLCivmZYTSIoge9MsgFCZrt571BikcWGYkjC1khllbTeDlGqZ2D8vD8E/lJa8WGWbb7Plm8/XJYV7IJHZZw==
-
 webidl-conversions@^3.0.0:
   version "3.0.1"
   resolved "https://registry.yarnpkg.com/webidl-conversions/-/webidl-conversions-3.0.1.tgz#24534275e2a7bc6be7bc86611cc16ae0a5654871"
@@ -15032,7 +15110,7 @@ workerpool@^10.0.0:
   resolved "https://registry.yarnpkg.com/workerpool/-/workerpool-10.0.3.tgz#e9914112d0169a974fc1b4c2fda00388bbd70b61"
   integrity sha512-6z2Iis68Wqth93/G/wJP9u+R3O+d2XTlgWChGCwuT1qLbBsOYueGRZuJ++v3mtDP5KjYdy+WzvWC+VWETSVXJA==
 
-"wrap-ansi-cjs@npm:wrap-ansi@^7.0.0", wrap-ansi@^7.0.0:
+"wrap-ansi-cjs@npm:wrap-ansi@^7.0.0":
   version "7.0.0"
   resolved "https://registry.yarnpkg.com/wrap-ansi/-/wrap-ansi-7.0.0.tgz#67e145cff510a6a6984bdf1152911d69d2eb9e43"
   integrity sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==
@@ -15048,6 +15126,15 @@ wrap-ansi@^10.0.2:
   dependencies:
     ansi-styles "^6.2.3"
     string-width "^8.2.0"
+
+wrap-ansi@^7.0.0:
+  version "7.0.0"
+  resolved "https://registry.yarnpkg.com/wrap-ansi/-/wrap-ansi-7.0.0.tgz#67e145cff510a6a6984bdf1152911d69d2eb9e43"
+  integrity sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==
+  dependencies:
+    ansi-styles "^4.0.0"
+    string-width "^4.1.0"
+    strip-ansi "^6.0.0"
 
 wrap-ansi@^8.1.0:
   version "8.1.0"
