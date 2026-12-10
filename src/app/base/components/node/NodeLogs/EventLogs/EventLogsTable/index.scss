@@ -1,5 +1,6 @@
 .p-generic-table.event-logs-table {
-  th, td {
+  th,
+  td {
     &.time {
       width: 30%;
     }
@@ -7,5 +8,7 @@
     &.event {
       text-align: left !important;
     }
+
+    background-color: var(--vf-color-background-default);
   }
 }
