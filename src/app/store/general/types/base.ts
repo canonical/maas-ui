@@ -215,37 +215,11 @@ export type PowerTypesState = {
   loading: boolean;
 };
 
-export type TLSCertificate = CertificateMetadata &
-  Omit<CertificateData, "private_key">;
-
-export type TLSCertificateState = {
-  errors: APIError;
-  data: TLSCertificate | null;
-  loaded: boolean;
-  loading: boolean;
-};
-
-export type VaultEnabledState = {
-  errors: APIError;
-  data: boolean;
-  loaded: boolean;
-  loading: boolean;
-};
-
 export type Version = string;
 
 export type VersionState = {
   errors: APIError;
   data: Version;
-  loaded: boolean;
-  loading: boolean;
-};
-
-export type MAASURLType = string;
-
-export type MAASURLState = {
-  errors: APIError;
-  data: MAASURLType;
   loaded: boolean;
   loading: boolean;
 };
@@ -259,12 +233,9 @@ export type GeneralState = {
   hweKernels: HWEKernelsState;
   knownArchitectures: KnownArchitecturesState;
   knownBootArchitectures: KnownBootArchitecturesState;
-  maasURL: MAASURLState;
   machineActions: MachineActionsState;
   osInfo: OSInfoState;
   pocketsToDisable: PocketsToDisableState;
   powerTypes: PowerTypesState;
-  tlsCertificate: TLSCertificateState;
-  vaultEnabled: VaultEnabledState;
   version: VersionState;
 };

@@ -7,6 +7,7 @@ import { Entitlement } from "../../../UserManagement/views/Groups/constants";
 import TLSEnabledFields from "./TLSEnabledFields";
 
 import { useConfigurations } from "@/app/api/query/configurations";
+import { useSystemInfo } from "@/app/api/query/system";
 import type { PublicConfigName } from "@/app/apiclient";
 import CertificateMetadata from "@/app/base/components/CertificateMetadata";
 import FormikForm from "@/app/base/components/FormikForm";
@@ -19,7 +20,7 @@ import {
   ConfigNames,
   TLSExpiryNotificationInterval,
 } from "@/app/store/config/types";
-import { tlsCertificate as tlsCertificateSelectors } from "@/app/store/general/selectors";
+import { formatIsoDatetimeInUtc } from "@/app/utils/time";
 
 export type TLSEnabledValues = {
   notificationEnabled: boolean;
@@ -63,15 +64,15 @@ const TLSEnabled = (): React.ReactElement | null => {
     tls_cert_expiration_notification_enabled: notificationEnabled,
     tls_cert_expiration_notification_interval: notificationInterval,
   } = getConfigsFromResponse(data?.items || [], tlsConfigNames);
-  const tlsCertificateLoading = useSelector(tlsCertificateSelectors.loading);
-  const tlsCertificate = useSelector(tlsCertificateSelectors.get);
+  const systemInfo = useSystemInfo();
+  const tlsCertificate = systemInfo.data?.tls_certificate;
   const saved = useSelector(configSelectors.saved);
   const saving = useSelector(configSelectors.saving);
   const { allowed: canEdit } = useHasEntitlements([
     Entitlement.CAN_EDIT_CONFIGURATIONS,
   ]);
 
-  if (isPending || tlsCertificateLoading) {
+  if (isPending || systemInfo.isPending) {
     return <Spinner aria-label={Labels.Loading} />;
   }
 
@@ -87,8 +88,8 @@ const TLSEnabled = (): React.ReactElement | null => {
       </p>
       <CertificateMetadata
         metadata={{
-          CN: tlsCertificate.CN,
-          expiration: tlsCertificate.expiration,
+          CN: tlsCertificate.cn,
+          expiration: formatIsoDatetimeInUtc(tlsCertificate.expiration),
           fingerprint: tlsCertificate.fingerprint,
         }}
       />

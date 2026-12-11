@@ -38,13 +38,10 @@ import type {
   HWEKernelsState,
   KnownArchitecturesState,
   KnownBootArchitecturesState,
-  MAASURLState,
   MachineActionsState,
   OSInfoState,
   PocketsToDisableState,
   PowerTypesState,
-  TLSCertificateState,
-  VaultEnabledState,
   VersionState,
 } from "@/app/store/general/types";
 import type { IPRangeState } from "@/app/store/iprange/types";
@@ -203,11 +200,6 @@ export const machineStateListGroup = define<MachineStateListGroup>({
 });
 
 export const fetchedAt = define<number>(Date.now());
-
-export const maasURLState = define<MAASURLState>({
-  ...defaultGeneralState,
-  data: "http://example.com/maas",
-});
 
 export const machineStateList = define<MachineStateList>({
   count: null,
@@ -392,16 +384,6 @@ export const powerTypesState = define<PowerTypesState>({
   ...defaultGeneralState,
 });
 
-export const tlsCertificateState = define<TLSCertificateState>({
-  ...defaultGeneralState,
-  data: null,
-});
-
-export const vaultEnabledState = define<VaultEnabledState>({
-  ...defaultGeneralState,
-  data: false,
-});
-
 export const versionState = define<VersionState>({
   ...defaultGeneralState,
   data: "",
@@ -416,13 +398,10 @@ export const generalState = define<GeneralState>({
   hweKernels: hweKernelsState,
   knownArchitectures: knownArchitecturesState,
   knownBootArchitectures: knownBootArchitecturesState,
-  maasURL: maasURLState,
   machineActions: machineActionsState,
   osInfo: osInfoState,
   pocketsToDisable: pocketsToDisableState,
   powerTypes: powerTypesState,
-  tlsCertificate: tlsCertificateState,
-  vaultEnabled: vaultEnabledState,
   version: versionState,
 });
 

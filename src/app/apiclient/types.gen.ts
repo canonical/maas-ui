@@ -4400,6 +4400,37 @@ export type SystemInfoResponse = {
    * Version
    */
   version: string;
+  /**
+   * Maas Url
+   */
+  maas_url: string;
+  /**
+   * Vault Enabled
+   */
+  vault_enabled: boolean;
+  tls_certificate?: TlsCertificateResponse;
+};
+
+/**
+ * TLSCertificateResponse
+ */
+export type TlsCertificateResponse = {
+  /**
+   * Cn
+   */
+  cn: string;
+  /**
+   * Certificate
+   */
+  certificate: string;
+  /**
+   * Expiration
+   */
+  expiration?: string;
+  /**
+   * Fingerprint
+   */
+  fingerprint: string;
 };
 
 /**

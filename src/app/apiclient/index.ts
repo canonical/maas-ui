@@ -1316,6 +1316,7 @@ export type {
   TagRequest,
   TagResponse,
   TagsListResponse,
+  TlsCertificateResponse,
   TokenResponse,
   TxtRecord,
   TxtRecordResponse,

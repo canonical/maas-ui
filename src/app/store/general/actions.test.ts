@@ -133,30 +133,6 @@ describe("general actions", () => {
     });
   });
 
-  it("should handle fetching TLS certificate", () => {
-    expect(generalActions.fetchTlsCertificate()).toEqual({
-      type: "general/fetchTlsCertificate",
-      meta: {
-        cache: true,
-        model: "general",
-        method: "tls_certificate",
-      },
-      payload: null,
-    });
-  });
-
-  it("should handle fetching Vault enabled status", () => {
-    expect(generalActions.fetchVaultEnabled()).toEqual({
-      type: "general/fetchVaultEnabled",
-      meta: {
-        cache: true,
-        model: "general",
-        method: "vault_enabled",
-      },
-      payload: null,
-    });
-  });
-
   it("should handle fetching version", () => {
     expect(generalActions.fetchVersion()).toEqual({
       type: "general/fetchVersion",

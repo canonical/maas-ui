@@ -1,31 +1,29 @@
 import SecretStorage from "./SecretStorage";
 
 import * as factory from "@/testing/factories";
-import { screen, renderWithProviders } from "@/testing/utils";
+import { systemResolvers } from "@/testing/resolvers/system";
+import {
+  mockIsPending,
+  renderWithProviders,
+  screen,
+  setupMockServer,
+} from "@/testing/utils";
 
-it("displays loading text if Vault Status has not loaded", () => {
-  const state = factory.rootState({
-    general: factory.generalState({
-      vaultEnabled: factory.vaultEnabledState({
-        data: false,
-        loaded: false,
-        loading: true,
-      }),
-    }),
-  });
-  renderWithProviders(<SecretStorage />, { state });
+const mockServer = setupMockServer(
+  systemResolvers.getSystemInfo.handler(
+    factory.systemInfo({ vault_enabled: false })
+  )
+);
+
+it("displays loading text if Vault status has not loaded", () => {
+  mockIsPending();
+  renderWithProviders(<SecretStorage />);
 
   expect(screen.getByText(/Loading.../)).toBeInTheDocument();
 });
 
-it("renders the Vault section", () => {
+it("renders the Vault section", async () => {
   const state = factory.rootState({
-    general: factory.generalState({
-      vaultEnabled: factory.vaultEnabledState({
-        data: false,
-        loaded: true,
-      }),
-    }),
     controller: factory.controllerState({
       loaded: true,
       items: [factory.controller({ vault_configured: false })],
@@ -34,5 +32,15 @@ it("renders the Vault section", () => {
 
   renderWithProviders(<SecretStorage />, { state });
 
-  expect(screen.getByText(/Integrate with Vault/)).toBeInTheDocument();
+  expect(await screen.findByText(/Integrate with Vault/)).toBeInTheDocument();
+});
+
+it("renders an error if system information fails to load", async () => {
+  mockServer.use(systemResolvers.getSystemInfo.error());
+  renderWithProviders(<SecretStorage />);
+
+  expect(
+    await screen.findByText("Error while fetching system information")
+  ).toBeInTheDocument();
+  expect(screen.queryByText(/Integrate with Vault/)).not.toBeInTheDocument();
 });

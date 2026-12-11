@@ -2,6 +2,7 @@ import { ExternalLink } from "@canonical/maas-react-components";
 import { Icon } from "@canonical/react-components";
 import { useSelector } from "react-redux";
 
+import { useSystemInfo } from "@/app/api/query/system";
 import CodeBlock from "@/app/base/components/CodeBlock";
 import Spinner from "@/app/base/components/Spinner";
 import docsUrls from "@/app/base/docsUrls";
@@ -9,8 +10,6 @@ import { useFetchActions } from "@/app/base/hooks";
 import { useId } from "@/app/base/hooks/base";
 import { controllerActions } from "@/app/store/controller";
 import controllerSelectors from "@/app/store/controller/selectors";
-import { generalActions } from "@/app/store/general";
-import { vaultEnabled as vaultEnabledSelectors } from "@/app/store/general/selectors";
 import type { RootState } from "@/app/store/root/types";
 
 export enum Labels {
@@ -23,10 +22,8 @@ export enum Labels {
 
 const VaultSettings = (): React.ReactElement => {
   const controllersLoading = useSelector(controllerSelectors.loading);
-  const vaultEnabledLoading = useSelector(vaultEnabledSelectors.loading);
-  const vaultEnabled = useSelector((state: RootState) =>
-    vaultEnabledSelectors.get(state)
-  );
+  const systemInfo = useSystemInfo();
+  const vaultEnabled = systemInfo.data?.vault_enabled;
   const id = useId();
 
   const { unconfiguredControllers, configuredControllers } = useSelector(
@@ -34,9 +31,9 @@ const VaultSettings = (): React.ReactElement => {
       controllerSelectors.getVaultConfiguredControllers(state)
   );
 
-  useFetchActions([controllerActions.fetch, generalActions.fetchVaultEnabled]);
+  useFetchActions([controllerActions.fetch]);
 
-  if (controllersLoading || vaultEnabledLoading)
+  if (controllersLoading || systemInfo.isPending)
     return <Spinner aria-label={Labels.Loading} text={Labels.Loading} />;
 
   if (vaultEnabled) {

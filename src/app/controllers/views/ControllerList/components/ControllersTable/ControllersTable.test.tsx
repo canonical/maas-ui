@@ -5,13 +5,22 @@ import type { Controller } from "@/app/store/controller/types";
 import type { RootState } from "@/app/store/root/types";
 import { NodeType } from "@/app/store/types/node";
 import * as factory from "@/testing/factories";
+import { systemResolvers } from "@/testing/resolvers/system";
 import {
   renderWithProviders,
   screen,
+  setupMockServer,
   userEvent,
+  waitFor,
   waitForLoading,
   within,
 } from "@/testing/utils";
+
+const mockServer = setupMockServer(
+  systemResolvers.getSystemInfo.handler(
+    factory.systemInfo({ vault_enabled: false })
+  )
+);
 
 describe("ControllersTable", () => {
   let controller: Controller;
@@ -214,12 +223,11 @@ describe("ControllersTable", () => {
         }),
       ];
       state.controller.items = controllers;
-      state.general = factory.generalState({
-        vaultEnabled: factory.vaultEnabledState({
-          data: true,
-          loaded: true,
-        }),
-      });
+      mockServer.use(
+        systemResolvers.getSystemInfo.handler(
+          factory.systemInfo({ vault_enabled: true })
+        )
+      );
 
       renderWithProviders(
         <ControllersTable
@@ -232,6 +240,11 @@ describe("ControllersTable", () => {
       );
 
       const rows = screen.getAllByRole("row");
+      await waitFor(() => {
+        expect(within(rows[1]).getByTestId("vault-icon")).toHaveClass(
+          "p-icon--security-tick"
+        );
+      });
       await userEvent.click(
         screen.getAllByRole("button", { name: /security/i })[0]
       );
@@ -248,7 +261,7 @@ describe("ControllersTable", () => {
       );
     });
 
-    it("does not show vault icons on rack controllers", () => {
+    it("does not show vault icons on rack controllers", async () => {
       const controllers = [
         factory.controller({
           system_id: "abc123",
@@ -267,12 +280,11 @@ describe("ControllersTable", () => {
         }),
       ];
       state.controller.items = controllers;
-      state.general = factory.generalState({
-        vaultEnabled: factory.vaultEnabledState({
-          data: true,
-          loaded: true,
-        }),
-      });
+      mockServer.use(
+        systemResolvers.getSystemInfo.handler(
+          factory.systemInfo({ vault_enabled: true })
+        )
+      );
 
       renderWithProviders(
         <ControllersTable
@@ -285,9 +297,11 @@ describe("ControllersTable", () => {
       );
 
       const rows = screen.getAllByRole("row");
-      expect(within(rows[1]).getByTestId("vault-icon")).toHaveClass(
-        "p-icon--security-tick"
-      );
+      await waitFor(() => {
+        expect(within(rows[1]).getByTestId("vault-icon")).toHaveClass(
+          "p-icon--security-tick"
+        );
+      });
 
       expect(within(rows[2]).getByTestId("vault-icon")).toHaveClass(
         "p-icon--security-tick"
