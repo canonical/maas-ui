@@ -24,7 +24,6 @@ export type {
   KnownArchitecturesState,
   KnownBootArchitecture,
   KnownBootArchitecturesState,
-  MAASURLState,
   MachineAction,
   MachineActionsState,
   OSInfo,
@@ -39,9 +38,6 @@ export type {
   PowerField,
   PowerType,
   PowerTypesState,
-  TLSCertificate,
-  TLSCertificateState,
-  VaultEnabledState,
   Version,
   VersionState,
 } from "./base";

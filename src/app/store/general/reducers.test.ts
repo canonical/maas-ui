@@ -53,12 +53,6 @@ describe("general reducer", () => {
         loaded: false,
         loading: false,
       },
-      maasURL: {
-        data: "",
-        errors: null,
-        loaded: false,
-        loading: false,
-      },
       machineActions: {
         data: [],
         errors: null,
@@ -79,18 +73,6 @@ describe("general reducer", () => {
       },
       powerTypes: {
         data: [],
-        errors: null,
-        loaded: false,
-        loading: false,
-      },
-      tlsCertificate: {
-        data: null,
-        errors: null,
-        loaded: false,
-        loading: false,
-      },
-      vaultEnabled: {
-        data: null,
         errors: null,
         loaded: false,
         loading: false,
@@ -158,65 +140,6 @@ describe("general reducer", () => {
       factory.generalState({
         bondOptions: factory.bondOptionsState({
           errors: "Could not fetch bond options",
-          loaded: false,
-          loading: false,
-        }),
-      })
-    );
-  });
-
-  it("reduces fetchTlsCertificateStart", () => {
-    const initialState = factory.generalState({
-      tlsCertificate: factory.tlsCertificateState({ loading: false }),
-    });
-    expect(reducers(initialState, actions.fetchTlsCertificateStart())).toEqual(
-      factory.generalState({
-        tlsCertificate: factory.tlsCertificateState({ loading: true }),
-      })
-    );
-  });
-
-  it("reduces fetchTlsCertificateSuccess", () => {
-    const initialState = factory.generalState({
-      tlsCertificate: factory.tlsCertificateState({
-        data: null,
-        loading: true,
-        loaded: false,
-      }),
-    });
-    const fetchedTlsCertificate = factory.tlsCertificate();
-    expect(
-      reducers(
-        initialState,
-        actions.fetchTlsCertificateSuccess(fetchedTlsCertificate)
-      )
-    ).toEqual(
-      factory.generalState({
-        tlsCertificate: factory.tlsCertificateState({
-          data: fetchedTlsCertificate,
-          loading: false,
-          loaded: true,
-        }),
-      })
-    );
-  });
-
-  it("reduces fetchTlsCertificateError", () => {
-    const initialState = factory.generalState({
-      tlsCertificate: factory.tlsCertificateState({
-        errors: null,
-        loaded: false,
-        loading: true,
-      }),
-    });
-    const error = "Could not fetch TLS certificate";
-
-    expect(
-      reducers(initialState, actions.fetchTlsCertificateError(error))
-    ).toEqual(
-      factory.generalState({
-        tlsCertificate: factory.tlsCertificateState({
-          errors: error,
           loaded: false,
           loading: false,
         }),

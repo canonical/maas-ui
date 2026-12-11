@@ -13,7 +13,6 @@ import VaultNotification from "@/app/base/components/VaultNotification";
 import { useFetchActions, useWindowTitle } from "@/app/base/hooks";
 import type { SortDirection } from "@/app/base/types";
 import { controllerActions } from "@/app/store/controller";
-import { generalActions } from "@/app/store/general";
 import { machineActions } from "@/app/store/machine";
 import machineSelectors from "@/app/store/machine/selectors";
 import type { FetchGroupKey } from "@/app/store/machine/types";
@@ -76,8 +75,8 @@ const MachineList = ({
     [dispatch]
   );
 
-  // Fetch vault enabled status and controllers on page load
-  useFetchActions([controllerActions.fetch, generalActions.fetchVaultEnabled]);
+  // Fetch controllers on page load for the Vault notification
+  useFetchActions([controllerActions.fetch]);
 
   return (
     <>

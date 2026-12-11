@@ -4,7 +4,19 @@ import type { Controller } from "@/app/store/controller/types";
 import type { RootState } from "@/app/store/root/types";
 import { NodeType } from "@/app/store/types/node";
 import * as factory from "@/testing/factories";
-import { screen, renderWithProviders } from "@/testing/utils";
+import { systemResolvers } from "@/testing/resolvers/system";
+import {
+  mockIsPending,
+  renderWithProviders,
+  screen,
+  setupMockServer,
+} from "@/testing/utils";
+
+const mockServer = setupMockServer(
+  systemResolvers.getSystemInfo.handler(
+    factory.systemInfo({ vault_enabled: false })
+  )
+);
 
 describe("VaultSettings", () => {
   let controllers: Controller[];
@@ -30,44 +42,36 @@ describe("VaultSettings", () => {
         loading: false,
         items: controllers,
       }),
-      general: factory.generalState({
-        vaultEnabled: factory.vaultEnabledState({
-          data: false,
-          loaded: true,
-        }),
-      }),
     });
   });
 
   it("displays a spinner while loading", () => {
-    state.controller.loaded = false;
-    state.controller.loading = true;
-    state.general.vaultEnabled.loaded = false;
+    mockIsPending();
 
     renderWithProviders(<VaultSettings />, { state });
 
     expect(screen.getByText(VaultSettingsLabels.Loading)).toBeInTheDocument();
   });
 
-  it("displays the vault setup instructions if Vault is not configured on any controllers", () => {
+  it("displays the vault setup instructions if Vault is not configured on any controllers", async () => {
     renderWithProviders(<VaultSettings />, { state });
 
     expect(
-      screen.getByText(VaultSettingsLabels.IntegrateWithVault)
+      await screen.findByText(VaultSettingsLabels.IntegrateWithVault)
     ).toBeInTheDocument();
     expect(
       screen.getByLabelText(VaultSettingsLabels.IntegrateWithVault)
     ).toBeInTheDocument();
   });
 
-  it("displays the vault setup instructions a warning if vault is not configured on all controllers", () => {
+  it("displays the vault setup instructions a warning if vault is not configured on all controllers", async () => {
     controllers[0].vault_configured = true;
     state.controller.items = controllers;
 
     renderWithProviders(<VaultSettings />, { state });
 
     expect(
-      screen.getByText(
+      await screen.findByText(
         /Incomplete Vault integration, configure 1 other controller with Vault to complete this operation./
       )
     );
@@ -78,7 +82,7 @@ describe("VaultSettings", () => {
     ).toBeInTheDocument();
   });
 
-  it("displays only the secret migration instruction if all controllers are set up but secrets are not migrated", () => {
+  it("displays only the secret migration instruction if all controllers are set up but secrets are not migrated", async () => {
     controllers[0].vault_configured = true;
     controllers[1].vault_configured = true;
     state.controller.items = controllers;
@@ -86,7 +90,7 @@ describe("VaultSettings", () => {
     renderWithProviders(<VaultSettings />, { state });
 
     expect(
-      screen.getByText(VaultSettingsLabels.SecretMigrationInstructions)
+      await screen.findByText(VaultSettingsLabels.SecretMigrationInstructions)
     ).toBeInTheDocument();
     expect(
       screen.getByLabelText(VaultSettingsLabels.SecretMigrationInstructions)
@@ -96,16 +100,20 @@ describe("VaultSettings", () => {
     ).toBeInTheDocument();
   });
 
-  it("displays 'Vault enabled' and hides setup instructions if Vault is configured on all controllers", () => {
+  it("displays 'Vault enabled' and hides setup instructions if Vault is configured on all controllers", async () => {
     controllers[0].vault_configured = true;
     controllers[1].vault_configured = true;
     state.controller.items = controllers;
-    state.general.vaultEnabled.data = true;
+    mockServer.use(
+      systemResolvers.getSystemInfo.handler(
+        factory.systemInfo({ vault_enabled: true })
+      )
+    );
 
     renderWithProviders(<VaultSettings />, { state });
 
     expect(
-      screen.getByText(VaultSettingsLabels.VaultEnabled)
+      await screen.findByText(VaultSettingsLabels.VaultEnabled)
     ).toBeInTheDocument();
     expect(
       screen.queryByLabelText(VaultSettingsLabels.SetupInstructions)

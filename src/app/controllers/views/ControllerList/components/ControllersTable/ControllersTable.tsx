@@ -7,10 +7,10 @@ import { useDispatch, useSelector } from "react-redux";
 
 import useControllersTableColumns from "./useControllersTableColumns/useControllersTableColumns";
 
+import { useSystemInfo } from "@/app/api/query/system";
 import { controllerActions } from "@/app/store/controller";
 import controllerSelectors from "@/app/store/controller/selectors";
 import type { Controller } from "@/app/store/controller/types";
-import { vaultEnabled as vaultEnabledSelectors } from "@/app/store/general/selectors";
 import type { RootState } from "@/app/store/root/types";
 
 type ControllersTableProps = {
@@ -36,10 +36,10 @@ const ControllersTable = ({
     controllerSelectors.getVaultConfiguredControllers(state)
   );
 
-  const vaultEnabled = useSelector(vaultEnabledSelectors.get);
+  const systemInfo = useSystemInfo();
 
   const columns = useControllersTableColumns({
-    vaultEnabled,
+    vaultEnabled: !!systemInfo.data?.vault_enabled,
     configuredControllers: configuredControllers.length,
   });
 

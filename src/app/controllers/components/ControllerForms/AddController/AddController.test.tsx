@@ -3,13 +3,22 @@ import AddController from "./AddController";
 import { ConfigNames } from "@/app/store/config/types";
 import type { RootState } from "@/app/store/root/types";
 import * as factory from "@/testing/factories";
+import { systemResolvers } from "@/testing/resolvers/system";
 import {
+  mockIsPending,
   mockSidePanel,
   renderWithProviders,
   screen,
+  setupMockServer,
   userEvent,
   within,
 } from "@/testing/utils";
+
+const mockServer = setupMockServer(
+  systemResolvers.getSystemInfo.handler(
+    factory.systemInfo({ maas_url: "http://1.2.3.4/MAAS" })
+  )
+);
 
 const { mockClose } = await mockSidePanel();
 
@@ -20,7 +29,6 @@ describe("AddController", () => {
     state = factory.rootState({
       config: factory.configState({
         items: [
-          { name: ConfigNames.MAAS_URL, value: "http://1.2.3.4/MAAS" },
           { name: ConfigNames.RPC_SHARED_SECRET, value: "veryverysecret" },
         ],
       }),
@@ -30,11 +38,11 @@ describe("AddController", () => {
     });
   });
 
-  it("includes the config in the instructions", () => {
+  it("includes the config in the instructions", async () => {
     renderWithProviders(<AddController />, {
       state,
     });
-    const instructions = screen.getByTestId("register-snippet");
+    const instructions = await screen.findByTestId("register-snippet");
     expect(
       within(instructions).getByText(new RegExp("http://1.2.3.4/MAAS"))
     ).toBeInTheDocument();
@@ -55,7 +63,7 @@ describe("AddController", () => {
     renderWithProviders(<AddController />, {
       state,
     });
-    const register = screen.getByTestId("register-snippet");
+    const register = await screen.findByTestId("register-snippet");
     expect(
       screen.getByText(/sudo snap install maas --channel=3.2/)
     ).toBeInTheDocument();
@@ -79,5 +87,26 @@ describe("AddController", () => {
     expect(register).toHaveTextContent(
       "sudo maas-rack register --url http://1.2.3.4/MAAS --secret veryverysecret"
     );
+  });
+
+  it("displays a spinner while loading system information", () => {
+    mockIsPending();
+    renderWithProviders(<AddController />, {
+      state,
+    });
+
+    expect(screen.getByText("Loading...")).toBeInTheDocument();
+  });
+
+  it("displays an error if system information fails to load", async () => {
+    mockServer.use(systemResolvers.getSystemInfo.error());
+    renderWithProviders(<AddController />, {
+      state,
+    });
+
+    expect(
+      await screen.findByText("Error while fetching system information")
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/--secret/)).not.toBeInTheDocument();
   });
 });

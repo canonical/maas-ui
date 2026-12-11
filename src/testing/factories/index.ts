@@ -23,7 +23,6 @@ export {
   powerFieldChoice,
   powerType,
   timestamp,
-  tlsCertificate,
   version,
 } from "./general";
 export {
@@ -144,9 +143,7 @@ export {
   subnetStatus,
   subnetStatuses,
   tagState,
-  tlsCertificateState,
   tokenState,
-  vaultEnabledState,
   versionState,
   vlanEventError,
   vlanState,
@@ -167,7 +164,7 @@ export {
   subnetStatistics,
   subnetStatisticsRange,
 } from "./subnet";
-export { systemInfo } from "./system";
+export { systemInfo, systemTlsCertificate } from "./system";
 export { tag } from "./tag";
 export { token } from "./token";
 export { entitlement, user, userEntitlements, userStatistics } from "./user";
