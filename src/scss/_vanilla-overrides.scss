@@ -53,13 +53,13 @@ body {
 // Dark mode fixes
 
 body.is-dark {
-  
-  .p-button--link.p-button--table-header, .p-button--link.p-button--column-header {
-    color: var(--vf-color-text-default)
+  .p-button--link.p-button--table-header,
+  .p-button--link.p-button--column-header {
+    color: var(--vf-color-text-default);
   }
 
   a.p-link__chevron {
-    color: var(--vf-color-link-default)
+    color: var(--vf-color-link-default);
   }
 }
 
@@ -67,6 +67,13 @@ body.is-dark {
   background-color: var(--vf-color-background-default);
 }
 
-.multi-select__select-button[aria-expanded=true] {
+.multi-select__select-button[aria-expanded="true"] {
   background-color: var(--vf-color-background-default) !important;
+}
+
+.p-generic-table {
+  th,
+  td {
+    background-color: var(--vf-color-background-default);
+  }
 }
