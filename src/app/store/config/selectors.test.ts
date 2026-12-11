@@ -545,22 +545,6 @@ describe("config selectors", () => {
     });
   });
 
-  describe("maasUrl", () => {
-    it("returns MAAS config for MAAS URL", () => {
-      const state = factory.rootState({
-        config: factory.configState({
-          items: [
-            factory.config({
-              name: ConfigNames.MAAS_URL,
-              value: "http://1.2.3.4/MAAS",
-            }),
-          ],
-        }),
-      });
-      expect(config.maasUrl(state)).toBe("http://1.2.3.4/MAAS");
-    });
-  });
-
   describe("rpcSharedSecret", () => {
     it("returns MAAS config for RPC shared secret", () => {
       const state = factory.rootState({

@@ -1,21 +1,18 @@
 import { ContentSection } from "@canonical/maas-react-components";
-import { useSelector } from "react-redux";
+import { Notification } from "@canonical/react-components";
 
 import VaultSettings from "./VaultSettings";
 
+import { useSystemInfo } from "@/app/api/query/system";
 import PageContent from "@/app/base/components/PageContent";
 import Spinner from "@/app/base/components/Spinner";
-import { useFetchActions, useWindowTitle } from "@/app/base/hooks";
-import { generalActions } from "@/app/store/general";
-import { vaultEnabled as vaultEnabledSelectors } from "@/app/store/general/selectors";
+import { useWindowTitle } from "@/app/base/hooks";
 
 const SecretStorage = (): React.ReactElement => {
-  const vaultEnabledLoaded = useSelector(vaultEnabledSelectors.loaded);
+  const systemInfo = useSystemInfo();
   useWindowTitle("Secret storage");
 
-  useFetchActions([generalActions.fetchVaultEnabled]);
-
-  if (!vaultEnabledLoaded) {
+  if (systemInfo.isPending) {
     return <Spinner text="Loading..." />;
   }
 
@@ -26,7 +23,16 @@ const SecretStorage = (): React.ReactElement => {
           Secret storage
         </ContentSection.Title>
         <ContentSection.Content>
-          <VaultSettings />
+          {systemInfo.isError ? (
+            <Notification
+              severity="negative"
+              title="Error while fetching system information"
+            >
+              {systemInfo.error.message}
+            </Notification>
+          ) : (
+            <VaultSettings />
+          )}
         </ContentSection.Content>
       </ContentSection>
     </PageContent>

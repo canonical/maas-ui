@@ -3,10 +3,10 @@ import TLSEnabled, { Labels } from "./TLSEnabled";
 import { Entitlement } from "@/app/settings/views/UserManagement/views/Groups/constants";
 import { configActions } from "@/app/store/config";
 import { ConfigNames } from "@/app/store/config/types";
-import type { RootState } from "@/app/store/root/types";
 import * as factory from "@/testing/factories";
 import { authResolvers } from "@/testing/resolvers/auth";
 import { configurationsResolvers } from "@/testing/resolvers/configurations";
+import { systemResolvers } from "@/testing/resolvers/system";
 import {
   userEvent,
   fireEvent,
@@ -17,23 +17,18 @@ import {
   renderWithProviders,
 } from "@/testing/utils";
 
+const tlsCertificate = factory.systemTlsCertificate({
+  expiration: "2027-05-04T12:30:15+00:00",
+});
+
 const mockServer = setupMockServer(
   authResolvers.getCurrentUser.handler(),
   authResolvers.getMeEntitlements.handler(),
-  configurationsResolvers.listConfigurations.handler()
+  configurationsResolvers.listConfigurations.handler(),
+  systemResolvers.getSystemInfo.handler(
+    factory.systemInfo({ tls_certificate: tlsCertificate })
+  )
 );
-
-const tlsCertificate = factory.tlsCertificate();
-
-const certificateState = (): RootState =>
-  factory.rootState({
-    general: factory.generalState({
-      tlsCertificate: factory.tlsCertificateState({
-        data: tlsCertificate,
-        loaded: true,
-      }),
-    }),
-  });
 
 const mockConfigs = (enabled: boolean, interval: number) => {
   mockServer.use(
@@ -52,37 +47,46 @@ const mockConfigs = (enabled: boolean, interval: number) => {
   );
 };
 
-it("displays a spinner while loading config", () => {
+it("displays a spinner while loading", () => {
   mockIsPending();
-  renderWithProviders(<TLSEnabled />, { state: certificateState() });
-
-  expect(screen.getByLabelText(Labels.Loading)).toBeInTheDocument();
-});
-
-it("displays a spinner while loading the certificate", () => {
-  const state = factory.rootState({
-    general: factory.generalState({
-      tlsCertificate: factory.tlsCertificateState({
-        loading: true,
-      }),
-    }),
-  });
-  renderWithProviders(<TLSEnabled />, { state });
+  renderWithProviders(<TLSEnabled />);
 
   expect(screen.getByLabelText(Labels.Loading)).toBeInTheDocument();
 });
 
 it("renders certificate content", async () => {
-  renderWithProviders(<TLSEnabled />, { state: certificateState() });
+  renderWithProviders(<TLSEnabled />);
 
   expect(
     await screen.findByRole("textbox", { name: Labels.Textarea })
   ).toHaveValue(tlsCertificate.certificate);
 });
 
+it("renders the certificate metadata with the expiration date in UTC", async () => {
+  renderWithProviders(<TLSEnabled />);
+
+  expect(await screen.findByText(tlsCertificate.cn)).toBeInTheDocument();
+  expect(screen.getByText("Tue, 04 May. 2027 12:30:15")).toBeInTheDocument();
+  expect(screen.getByText(tlsCertificate.fingerprint)).toBeInTheDocument();
+});
+
+it("renders nothing if there is no TLS certificate", async () => {
+  mockServer.use(
+    systemResolvers.getSystemInfo.handler(
+      factory.systemInfo({ tls_certificate: undefined })
+    )
+  );
+  renderWithProviders(<TLSEnabled />);
+
+  await waitFor(() => {
+    expect(screen.queryByLabelText(Labels.Loading)).not.toBeInTheDocument();
+  });
+  expect(screen.queryByText("TLS enabled")).not.toBeInTheDocument();
+});
+
 it("disables the interval field if notification is not enabled", async () => {
   mockConfigs(false, 45);
-  renderWithProviders(<TLSEnabled />, { state: certificateState() });
+  renderWithProviders(<TLSEnabled />);
 
   const slider = await screen.findByRole("slider", { name: Labels.Interval });
   expect(slider).toBeDisabled();
@@ -103,7 +107,7 @@ it("disables the interval field if notification is not enabled", async () => {
 
 it("shows an error if TLS notification is enabled but interval is invalid", async () => {
   mockConfigs(true, 45);
-  renderWithProviders(<TLSEnabled />, { state: certificateState() });
+  renderWithProviders(<TLSEnabled />);
 
   const intervalInput = await screen.findByRole("spinbutton", {
     name: Labels.Interval,
@@ -124,9 +128,7 @@ it("shows an error if TLS notification is enabled but interval is invalid", asyn
 
 it("dispatches an action to update TLS notification config with notification enabled", async () => {
   mockConfigs(false, 60);
-  const { store } = renderWithProviders(<TLSEnabled />, {
-    state: certificateState(),
-  });
+  const { store } = renderWithProviders(<TLSEnabled />);
 
   await waitFor(() => {
     expect(
@@ -155,9 +157,7 @@ it("dispatches an action to update TLS notification config with notification ena
 
 it("dispatches an action to update TLS notification config with notification disabled", async () => {
   mockConfigs(true, 45);
-  const { store } = renderWithProviders(<TLSEnabled />, {
-    state: certificateState(),
-  });
+  const { store } = renderWithProviders(<TLSEnabled />);
 
   const intervalInput = await screen.findByRole("spinbutton", {
     name: Labels.Interval,
@@ -195,7 +195,7 @@ it("disables fields without edit permissions", async () => {
       }),
     ])
   );
-  renderWithProviders(<TLSEnabled />, { state: certificateState() });
+  renderWithProviders(<TLSEnabled />);
 
   await waitFor(() => {
     expect(
@@ -212,7 +212,7 @@ it("enables fields with the configurations edit entitlement", async () => {
       }),
     ])
   );
-  renderWithProviders(<TLSEnabled />, { state: certificateState() });
+  renderWithProviders(<TLSEnabled />);
 
   await waitFor(() => {
     expect(

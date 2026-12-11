@@ -1,20 +1,17 @@
 import { ContentSection } from "@canonical/maas-react-components";
-import { useSelector } from "react-redux";
+import { Notification } from "@canonical/react-components";
 
 import TLSDisabled from "./TLSDisabled";
 import TLSEnabled from "./TLSEnabled";
 
+import { useSystemInfo } from "@/app/api/query/system";
 import PageContent from "@/app/base/components/PageContent";
 import Spinner from "@/app/base/components/Spinner";
-import { useFetchActions, useWindowTitle } from "@/app/base/hooks";
-import { generalActions } from "@/app/store/general";
-import { tlsCertificate as tlsCertificateSelectors } from "@/app/store/general/selectors";
+import { useWindowTitle } from "@/app/base/hooks";
 
 const SecurityProtocols = (): React.ReactElement => {
-  const tlsCertificate = useSelector(tlsCertificateSelectors.get);
-  const tlsCertificateLoaded = useSelector(tlsCertificateSelectors.loaded);
+  const systemInfo = useSystemInfo();
   useWindowTitle("Security protocols");
-  useFetchActions([generalActions.fetchTlsCertificate]);
 
   return (
     <PageContent>
@@ -23,9 +20,16 @@ const SecurityProtocols = (): React.ReactElement => {
           Security protocols
         </ContentSection.Title>
         <ContentSection.Content>
-          {!tlsCertificateLoaded ? (
+          {systemInfo.isError ? (
+            <Notification
+              severity="negative"
+              title="Error while fetching system information"
+            >
+              {systemInfo.error.message}
+            </Notification>
+          ) : systemInfo.isPending ? (
             <Spinner text="Loading..." />
-          ) : tlsCertificate ? (
+          ) : systemInfo.data?.tls_certificate ? (
             <TLSEnabled />
           ) : (
             <TLSDisabled />

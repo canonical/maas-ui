@@ -16,6 +16,7 @@ import {
 } from "@/app/store/types/node";
 import * as factory from "@/testing/factories";
 import { poolsResolvers } from "@/testing/resolvers/pools";
+import { systemResolvers } from "@/testing/resolvers/system";
 import { usersResolvers } from "@/testing/resolvers/users";
 import {
   renderWithProviders,
@@ -28,7 +29,8 @@ import {
 
 setupMockServer(
   poolsResolvers.listPools.handler(),
-  usersResolvers.listUsers.handler()
+  usersResolvers.listUsers.handler(),
+  systemResolvers.getSystemInfo.handler()
 );
 vi.mock("@reduxjs/toolkit", async () => {
   const actual: object = await vi.importActual("@reduxjs/toolkit");
@@ -191,7 +193,6 @@ describe("Machines", () => {
           loaded: false,
           loading: false,
         },
-        vaultEnabled: factory.vaultEnabledState({ data: false, loaded: true }),
         osInfo: {
           data: factory.osInfo({
             osystems: [["ubuntu", "Ubuntu"]],
