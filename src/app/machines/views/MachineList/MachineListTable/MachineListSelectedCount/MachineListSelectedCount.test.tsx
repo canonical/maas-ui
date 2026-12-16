@@ -57,6 +57,33 @@ describe("MachineListSelectedCount", () => {
     expect(screen.getByRole("button")).toHaveTextContent("Clear selection");
   });
 
+  it("uses the singular when the only machine is selected", () => {
+    renderWithProviders(
+      <MachineListSelectedCount
+        filter={""}
+        machineCount={1}
+        selectedCount={1}
+      />
+    );
+
+    expect(screen.getByText(/Selected 1 machine\./i)).toBeInTheDocument();
+    expect(screen.queryByText(/machines/i)).not.toBeInTheDocument();
+  });
+
+  it("uses the singular when the only filtered machine is selected", () => {
+    renderWithProviders(
+      <MachineListSelectedCount
+        filter={"filter"}
+        machineCount={1}
+        selectedCount={1}
+      />
+    );
+
+    expect(
+      screen.getByText(/Selected 1 filtered machine\./i)
+    ).toBeInTheDocument();
+  });
+
   it("dispatches an action to select all machines", async () => {
     const { store } = renderWithProviders(
       <MachineListSelectedCount
