@@ -1,18 +1,6 @@
 import { generalActions } from "./";
 
 describe("general actions", () => {
-  it("should handle fetching architectures", () => {
-    expect(generalActions.fetchArchitectures()).toEqual({
-      type: "general/fetchArchitectures",
-      meta: {
-        cache: true,
-        model: "general",
-        method: "architectures",
-      },
-      payload: null,
-    });
-  });
-
   it("should handle fetching bond options", () => {
     expect(generalActions.fetchBondOptions()).toEqual({
       type: "general/fetchBondOptions",

@@ -4,6 +4,7 @@ import { Labels } from "@/app/base/components/EditableSection";
 import { Entitlement } from "@/app/settings/views/UserManagement/views/Groups/constants";
 import { machineActions } from "@/app/store/machine";
 import * as factory from "@/testing/factories";
+import { architecturesResolvers } from "@/testing/resolvers/architectures";
 import { authResolvers } from "@/testing/resolvers/auth";
 import {
   userEvent,
@@ -14,6 +15,7 @@ import {
 } from "@/testing/utils";
 
 const mockServer = setupMockServer(
+  architecturesResolvers.listArchitectures.handler({ items: ["amd64"] }),
   authResolvers.getCurrentUser.handler(),
   authResolvers.getMeEntitlements.handler()
 );
@@ -23,11 +25,6 @@ describe("MachineForm", () => {
 
   beforeEach(() => {
     state = factory.rootState({
-      general: factory.generalState({
-        architectures: factory.architecturesState({
-          data: ["amd64"],
-        }),
-      }),
       machine: factory.machineState({
         items: [
           factory.machineDetails({

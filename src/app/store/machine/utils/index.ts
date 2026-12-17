@@ -14,7 +14,6 @@ export {
   useCanEditStorage,
   useFetchedCount,
   useFormattedOS,
-  useHasInvalidArchitecture,
   useIsLimitedEditingAllowed,
   useFetchMachine,
 } from "./hooks";

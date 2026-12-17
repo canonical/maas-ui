@@ -25,10 +25,7 @@ import type {
 import ErrorDetails from "@/app/machines/components/ErrorDetails";
 import type { MachineActionFormProps } from "@/app/machines/types";
 import { generalActions } from "@/app/store/general";
-import {
-  architectures as architecturesSelectors,
-  osInfo as osInfoSelectors,
-} from "@/app/store/general/selectors";
+import { osInfo as osInfoSelectors } from "@/app/store/general/selectors";
 import { machineActions } from "@/app/store/machine";
 import machineSelectors from "@/app/store/machine/selectors";
 import type {
@@ -764,27 +761,6 @@ export const useFormattedOS = (
       : machineRelease.label;
   }
   return `${node.osystem}/${node.distro_series}`;
-};
-
-/**
- * Check if a machine has an invalid architecture.
- * @param machine - A machine object.
- * @returns Whether the machine has an invalid architecture.
- */
-export const useHasInvalidArchitecture = (
-  machine?: Machine | null
-): boolean => {
-  const architectures = useSelector(architecturesSelectors.get);
-
-  useFetchActions([generalActions.fetchArchitectures]);
-
-  if (!machine) {
-    return false;
-  }
-
-  return (
-    machine.architecture === "" || !architectures.includes(machine.architecture)
-  );
 };
 
 /**

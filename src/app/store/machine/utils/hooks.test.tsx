@@ -17,7 +17,6 @@ import {
   useCanAddVLAN,
   useCanEditStorage,
   useFormattedOS,
-  useHasInvalidArchitecture,
   useIsLimitedEditingAllowed,
   useFetchMachine,
   useFetchMachines,
@@ -62,9 +61,6 @@ describe("machine hook utils", () => {
     });
     state = factory.rootState({
       general: factory.generalState({
-        architectures: factory.architecturesState({
-          data: ["amd64"],
-        }),
         osInfo: factory.osInfoState({
           data: factory.osInfo(),
         }),
@@ -1018,34 +1014,6 @@ describe("machine hook utils", () => {
       });
 
       expect(result.current).toBe("CentOS 7");
-    });
-  });
-
-  describe("useHasInvalidArchitecture", () => {
-    it("can return a valid result", () => {
-      const store = mockStore(state);
-      const { result } = renderHook(() => useHasInvalidArchitecture(machine), {
-        wrapper: generateWrapper(store),
-      });
-      expect(result.current).toBe(false);
-    });
-
-    it("handles a machine that has no architecture", () => {
-      state.machine.items[0].architecture = "";
-      const store = mockStore(state);
-      const { result } = renderHook(() => useHasInvalidArchitecture(machine), {
-        wrapper: generateWrapper(store),
-      });
-      expect(result.current).toBe(true);
-    });
-
-    it("handles an architecture with no match", () => {
-      state.machine.items[0].architecture = "unknown";
-      const store = mockStore(state);
-      const { result } = renderHook(() => useHasInvalidArchitecture(machine), {
-        wrapper: generateWrapper(store),
-      });
-      expect(result.current).toBe(true);
     });
   });
 

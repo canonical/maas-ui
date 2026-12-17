@@ -15,15 +15,6 @@ import type {
 import type { APIError } from "@/app/base/types";
 import type { MachineActions } from "@/app/store/machine/types";
 
-export type Architecture = string;
-
-export type ArchitecturesState = {
-  errors: APIError;
-  data: Architecture[];
-  loaded: boolean;
-  loading: boolean;
-};
-
 export type BondModeOptions = [
   [BondMode.BALANCE_RR, BondMode.BALANCE_RR],
   [BondMode.ACTIVE_BACKUP, BondMode.ACTIVE_BACKUP],
@@ -225,7 +216,6 @@ export type VersionState = {
 };
 
 export type GeneralState = {
-  architectures: ArchitecturesState;
   bondOptions: BondOptionsState;
   componentsToDisable: ComponentsToDisableState;
   defaultMinHweKernel: DefaultMinHweKernelState;

@@ -54,7 +54,6 @@ const generateSuccessReducer =
 const generalSlice = createSlice({
   name: GeneralMeta.MODEL,
   initialState: {
-    architectures: generateInitialState([]),
     bondOptions: generateInitialState(null),
     componentsToDisable: generateInitialState([]),
     defaultMinHweKernel: generateInitialState(""),
@@ -78,10 +77,6 @@ const generalSlice = createSlice({
       state.generatedCertificate.loaded = false;
       state.generatedCertificate.loading = false;
     },
-    fetchArchitectures: generatePrepareReducer("architectures"),
-    fetchArchitecturesStart: generateStartReducer("architectures"),
-    fetchArchitecturesError: generateErrorReducer("architectures"),
-    fetchArchitecturesSuccess: generateSuccessReducer("architectures"),
     fetchBondOptions: generatePrepareReducer("bond_options"),
     fetchBondOptionsStart: generateStartReducer("bondOptions"),
     fetchBondOptionsError: generateErrorReducer("bondOptions"),

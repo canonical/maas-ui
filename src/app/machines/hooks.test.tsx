@@ -6,10 +6,21 @@ import { Provider } from "react-redux";
 import configureStore from "redux-mock-store";
 import type { MockStoreEnhanced } from "redux-mock-store";
 
-import { useMachineDetailsForm } from "./hooks";
+import { useHasInvalidArchitecture, useMachineDetailsForm } from "./hooks";
 
+import { useArchitectures } from "@/app/api/query/architectures";
 import type { RootState } from "@/app/store/root/types";
 import * as factory from "@/testing/factories";
+import { architecturesResolvers } from "@/testing/resolvers/architectures";
+import {
+  renderHookWithProviders,
+  setupMockServer,
+  waitFor,
+} from "@/testing/utils";
+
+setupMockServer(
+  architecturesResolvers.listArchitectures.handler({ items: ["amd64"] })
+);
 
 const mockStore = configureStore();
 
@@ -179,5 +190,48 @@ describe("machine utils", () => {
       );
       expect(onSaved).not.toHaveBeenCalled();
     });
+  });
+});
+
+describe("useHasInvalidArchitecture", () => {
+  it("can return a valid result", async () => {
+    const machine = factory.machine({ architecture: "amd64" });
+    const { result } = renderHookWithProviders(() =>
+      useHasInvalidArchitecture(machine)
+    );
+    await waitFor(() => {
+      expect(result.current).toBe(false);
+    });
+  });
+
+  it("handles a machine that has no architecture", async () => {
+    const machine = factory.machine({ architecture: "" });
+    const { result } = renderHookWithProviders(() => ({
+      architectures: useArchitectures(),
+      hasInvalidArchitecture: useHasInvalidArchitecture(machine),
+    }));
+    await waitFor(() => {
+      expect(result.current.architectures.isSuccess).toBe(true);
+    });
+    expect(result.current.hasInvalidArchitecture).toBe(true);
+  });
+
+  it("handles an architecture with no match", async () => {
+    const machine = factory.machine({ architecture: "unknown" });
+    const { result } = renderHookWithProviders(() => ({
+      architectures: useArchitectures(),
+      hasInvalidArchitecture: useHasInvalidArchitecture(machine),
+    }));
+    await waitFor(() => {
+      expect(result.current.architectures.isSuccess).toBe(true);
+    });
+    expect(result.current.hasInvalidArchitecture).toBe(true);
+  });
+
+  it("handles no machine", () => {
+    const { result } = renderHookWithProviders(() =>
+      useHasInvalidArchitecture(null)
+    );
+    expect(result.current).toBe(false);
   });
 });

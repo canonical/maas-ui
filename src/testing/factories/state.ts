@@ -29,7 +29,6 @@ import type { DomainState } from "@/app/store/domain/types";
 import type { EventState } from "@/app/store/event/types";
 import type { FabricState } from "@/app/store/fabric/types";
 import type {
-  ArchitecturesState,
   BondOptionsState,
   ComponentsToDisableState,
   DefaultMinHweKernelState,
@@ -331,10 +330,6 @@ export const msmState = define<MsmState>({
   errors: null,
 });
 
-export const architecturesState = define<ArchitecturesState>({
-  ...defaultGeneralState,
-});
-
 export const bondOptionsState = define<BondOptionsState>({
   ...defaultGeneralState,
   data: () => bondOptions(),
@@ -390,7 +385,6 @@ export const versionState = define<VersionState>({
 });
 
 export const generalState = define<GeneralState>({
-  architectures: architecturesState,
   bondOptions: bondOptionsState,
   componentsToDisable: componentsToDisableState,
   defaultMinHweKernel: defaultMinHweKernelState,
