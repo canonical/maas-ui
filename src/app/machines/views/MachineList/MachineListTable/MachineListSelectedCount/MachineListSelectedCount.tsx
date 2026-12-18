@@ -45,8 +45,8 @@ export const MachineListSelectedCount = ({
         </>
       ) : (
         <>
-          Selected all {machineCount}
-          {filter ? " filtered" : ""} machines.{" "}
+          {machineCount === 1 ? "Selected" : "Selected all"} {machineCount}
+          {filter ? " filtered" : ""} {pluralize("machine", machineCount ?? 0)}.{" "}
           <Button
             appearance="link"
             onClick={() => {
