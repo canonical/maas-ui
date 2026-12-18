@@ -5681,6 +5681,77 @@ export type ZonesWithStatisticsListResponse = {
   kind?: string;
 };
 
+/**
+ * BondLacpRate
+ */
+export type BondLacpRate = "fast" | "slow";
+
+/**
+ * BondMode
+ */
+export type BondMode =
+  | "802.3ad"
+  | "active-backup"
+  | "balance-alb"
+  | "balance-rr"
+  | "balance-tlb"
+  | "balance-xor"
+  | "broadcast";
+
+/**
+ * BondXmitHashPolicy
+ */
+export type BondXmitHashPolicy =
+  "encap2+3" | "encap3+4" | "layer2" | "layer2+3" | "layer3+4";
+
+/**
+ * BondOptions
+ *
+ * Bond option values and labels.
+ */
+export type BondOptions = {
+  /**
+   * Modes
+   */
+  modes: [BondMode, BondMode][];
+  /**
+   * Lacp Rates
+   */
+  lacp_rates: [BondLacpRate, BondLacpRate][];
+  /**
+   * Xmit Hash Policies
+   */
+  xmit_hash_policies: [BondXmitHashPolicy, BondXmitHashPolicy][];
+};
+
+/**
+ * KnownBootArchitecture
+ *
+ * A network boot method and its architecture metadata.
+ */
+export type KnownBootArchitecture = {
+  /**
+   * Name
+   */
+  name: string;
+  /**
+   * Bios Boot Method
+   */
+  bios_boot_method: string;
+  /**
+   * Bootloader Arches
+   */
+  bootloader_arches: string;
+  /**
+   * Arch Octet
+   */
+  arch_octet: string[] | string | null;
+  /**
+   * Protocol
+   */
+  protocol: "http" | "tftp";
+};
+
 export type ListArchitecturesData = {
   body?: never;
   path?: never;
