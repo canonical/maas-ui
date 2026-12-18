@@ -19,7 +19,9 @@ import {
 } from "@/testing/utils";
 
 setupMockServer(
-  architecturesResolvers.listArchitectures.handler({ items: ["amd64"] })
+  architecturesResolvers.listArchitectures.handler(
+    factory.architecturesFactory.build({ items: ["amd64"] })
+  )
 );
 
 const mockStore = configureStore();

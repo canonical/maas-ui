@@ -15,7 +15,9 @@ import {
 } from "@/testing/utils";
 
 const mockServer = setupMockServer(
-  architecturesResolvers.listArchitectures.handler({ items: ["amd64"] }),
+  architecturesResolvers.listArchitectures.handler(
+    factory.architecturesFactory.build({ items: ["amd64"] })
+  ),
   authResolvers.getCurrentUser.handler(),
   authResolvers.getMeEntitlements.handler()
 );

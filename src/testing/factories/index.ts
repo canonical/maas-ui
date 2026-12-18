@@ -1,3 +1,4 @@
+export { architecturesFactory } from "./architectures";
 export { config } from "./config";
 export { discovery } from "./discovery";
 export { domain, domainDetails, domainResource } from "./domain";

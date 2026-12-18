@@ -15,7 +15,9 @@ import {
 } from "@/testing/utils";
 
 const mockServer = setupMockServer(
-  architecturesResolvers.listArchitectures.handler({ items: ["amd64"] })
+  architecturesResolvers.listArchitectures.handler(
+    factory.architecturesFactory.build({ items: ["amd64"] })
+  )
 );
 
 const machineRoutePattern = `${urls.machines.machine.index(null)}/*`;
@@ -108,7 +110,9 @@ describe("SummaryNotifications", () => {
 
   it("can display a boot images error", async () => {
     mockServer.use(
-      architecturesResolvers.listArchitectures.handler({ items: [] })
+      architecturesResolvers.listArchitectures.handler(
+        factory.architecturesFactory.build({ items: [] })
+      )
     );
 
     renderWithProviders(<SummaryNotifications />, {

@@ -2,11 +2,11 @@ import type {
   ListArchitecturesError,
   ListArchitecturesResponse,
 } from "@/app/apiclient";
+import { architecturesFactory } from "@/testing/factories";
 import { createResolver } from "@/testing/utils";
 
-const mockArchitectures: ListArchitecturesResponse = {
-  items: ["amd64/generic", "arm64/generic"],
-};
+const mockArchitectures: ListArchitecturesResponse =
+  architecturesFactory.build();
 
 const mockListArchitecturesError: ListArchitecturesError = {
   message: "Unauthorized",
