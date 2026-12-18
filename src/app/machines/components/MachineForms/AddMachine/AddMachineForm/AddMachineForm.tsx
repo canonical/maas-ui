@@ -12,6 +12,7 @@ import * as Yup from "yup";
 import AddMachineFormFields from "../AddMachineFormFields";
 import type { AddMachineValues } from "../types";
 
+import { useArchitectures } from "@/app/api/query/architectures";
 import { usePools } from "@/app/api/query/pools";
 import { useZones } from "@/app/api/query/zones";
 import FormikForm from "@/app/base/components/FormikForm";
@@ -23,7 +24,6 @@ import domainSelectors from "@/app/store/domain/selectors";
 import { generalActions } from "@/app/store/general";
 import { PowerTypeNames } from "@/app/store/general/constants";
 import {
-  architectures as architecturesSelectors,
   defaultMinHweKernel as defaultMinHweKernelSelectors,
   hweKernels as hweKernelsSelectors,
   powerTypes as powerTypesSelectors,
@@ -40,8 +40,7 @@ import machineSelectors from "@/app/store/machine/selectors";
 export const AddMachineForm = (): ReactElement => {
   const dispatch = useDispatch();
   const { closeSidePanel } = useSidePanel();
-  const architectures = useSelector(architecturesSelectors.get);
-  const architecturesLoaded = useSelector(architecturesSelectors.loaded);
+  const architectures = useArchitectures();
   const defaultMinHweKernel = useSelector(defaultMinHweKernelSelectors.get);
   const defaultMinHweKernelLoaded = useSelector(
     defaultMinHweKernelSelectors.loaded
@@ -63,7 +62,6 @@ export const AddMachineForm = (): ReactElement => {
   // Fetch all data required for the form.
   useFetchActions([
     domainActions.fetch,
-    generalActions.fetchArchitectures,
     generalActions.fetchDefaultMinHweKernel,
     generalActions.fetchHweKernels,
     generalActions.fetchPowerTypes,
@@ -94,7 +92,7 @@ export const AddMachineForm = (): ReactElement => {
     zone: Yup.string().required("Zone required"),
   });
   const allLoaded =
-    architecturesLoaded &&
+    !architectures.isPending &&
     defaultMinHweKernelLoaded &&
     domainsLoaded &&
     hweKernelsLoaded &&
@@ -119,7 +117,7 @@ export const AddMachineForm = (): ReactElement => {
           cleanup={machineActions.cleanup}
           errors={machineErrors}
           initialValues={{
-            architecture: (architectures.length && architectures[0]) || "",
+            architecture: architectures.data?.items[0] ?? "",
             domain: (domains.length && domains[0].name) || "",
             extra_macs: [],
             hostname: "",

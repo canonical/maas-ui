@@ -69,7 +69,6 @@ const WebSocketEndpoints = {
   event: ["clear", "list"],
   fabric: ["create", "delete", "get", "list", "set_active", "update"],
   general: [
-    "architectures",
     "bond_options",
     "components_to_disable",
     "default_min_hwe_kernel",

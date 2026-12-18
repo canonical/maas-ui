@@ -1,8 +1,6 @@
 export type { GenerateCertificateParams } from "./actions";
 
 export type {
-  Architecture,
-  ArchitecturesState,
   BondLacpRateOptions,
   BondModeOptions,
   BondOptions,

@@ -5,12 +5,6 @@ import * as factory from "@/testing/factories";
 describe("general reducer", () => {
   it("should return the initial state", () => {
     expect(reducers(undefined, { type: "" })).toEqual({
-      architectures: {
-        data: [],
-        errors: null,
-        loaded: false,
-        loading: false,
-      },
       bondOptions: {
         data: null,
         errors: null,

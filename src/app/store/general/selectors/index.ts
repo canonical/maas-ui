@@ -1,4 +1,3 @@
-export { default as architectures } from "./architectures";
 export { default as bondOptions } from "./bondOptions";
 export { default as componentsToDisable } from "./componentsToDisable";
 export { default as defaultMinHweKernel } from "./defaultMinHweKernel";

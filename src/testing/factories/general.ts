@@ -2,7 +2,6 @@ import { array, define } from "cooky-cutter";
 
 import { PowerTypeNames } from "@/app/store/general/constants";
 import type {
-  Architecture,
   BondOptions,
   CertificateData,
   CertificateMetadata,
@@ -30,8 +29,6 @@ import {
 } from "@/app/store/general/types";
 import type { UtcDatetime } from "@/app/store/types/model";
 import { NodeActions } from "@/app/store/types/node";
-
-export const architecture = define<Architecture>("amd64");
 
 export const bondOptions = define<BondOptions>({
   lacp_rates: () => [],

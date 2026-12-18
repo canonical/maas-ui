@@ -26,9 +26,6 @@ describe("node hooks", () => {
     beforeEach(() => {
       state = factory.rootState({
         general: factory.generalState({
-          architectures: factory.architecturesState({
-            data: ["amd64"],
-          }),
           osInfo: factory.osInfoState({
             data: factory.osInfo(),
           }),
@@ -74,9 +71,6 @@ describe("node hooks", () => {
       });
       state = factory.rootState({
         general: factory.generalState({
-          architectures: factory.architecturesState({
-            data: ["amd64"],
-          }),
           osInfo: factory.osInfoState({
             data: factory.osInfo(),
           }),

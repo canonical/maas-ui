@@ -1,22 +1,15 @@
 import { useSelector } from "react-redux";
 import { Link } from "react-router";
 
-import {
-  useFetchActions,
-  useCanEdit,
-  useIsRackControllerConnected,
-} from "@/app/base/hooks";
+import { useArchitectures } from "@/app/api/query/architectures";
+import { useCanEdit, useIsRackControllerConnected } from "@/app/base/hooks";
 import { useGetURLId } from "@/app/base/hooks/urls";
 import urls from "@/app/base/urls";
+import { useHasInvalidArchitecture } from "@/app/machines/hooks";
 import MachineNotifications from "@/app/machines/views/MachineDetails/MachineNotifications";
-import { generalActions } from "@/app/store/general";
-import { architectures as architecturesSelectors } from "@/app/store/general/selectors";
 import machineSelectors from "@/app/store/machine/selectors";
 import { MachineMeta } from "@/app/store/machine/types";
-import {
-  isMachineDetails,
-  useHasInvalidArchitecture,
-} from "@/app/store/machine/utils";
+import { isMachineDetails } from "@/app/store/machine/utils";
 import {
   getHasSyncFailed,
   isDeployedWithHardwareSync,
@@ -45,21 +38,21 @@ const SummaryNotifications = (): React.ReactElement | null => {
   const machine = useSelector((state: RootState) =>
     machineSelectors.getById(state, id)
   );
-  const architectures = useSelector(architecturesSelectors.get);
-  const architecturesLoaded = useSelector(architecturesSelectors.loaded);
-  const hasUsableArchitectures = architectures.length > 0;
+  const architectures = useArchitectures();
+  const hasUsableArchitectures = (architectures.data?.items.length ?? 0) > 0;
   const canEdit = useCanEdit(machine, true);
   const isRackControllerConnected = useIsRackControllerConnected();
-  const hasInvalidArchitecture = useHasInvalidArchitecture(machine);
+  // Only flag an invalid architecture once the list has loaded successfully,
+  // otherwise a failed request would make every architecture look invalid.
+  const hasInvalidArchitecture =
+    useHasInvalidArchitecture(machine) && architectures.isSuccess;
   const hasSyncFailed =
     isDeployedWithHardwareSync(machine) && getHasSyncFailed(machine);
-
-  useFetchActions([generalActions.fetchArchitectures]);
 
   // Confirm that the full machine details have been fetched. This also allows
   // TypeScript know we're using the right union type (otherwise it will
   // complain that events don't exist on the base machine type).
-  if (!isMachineDetails(machine) || !architecturesLoaded || !isId(id)) {
+  if (!isMachineDetails(machine) || architectures.isPending || !isId(id)) {
     return null;
   }
 

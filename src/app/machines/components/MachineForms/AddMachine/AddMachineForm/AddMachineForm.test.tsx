@@ -4,6 +4,7 @@ import { PowerFieldType } from "@/app/store/general/types";
 import { machineActions } from "@/app/store/machine";
 import type { RootState } from "@/app/store/root/types";
 import * as factory from "@/testing/factories";
+import { architecturesResolvers } from "@/testing/resolvers/architectures";
 import { poolsResolvers } from "@/testing/resolvers/pools";
 import { powerTypesResolvers } from "@/testing/resolvers/powerTypes";
 import { systemResolvers } from "@/testing/resolvers/system";
@@ -17,6 +18,7 @@ import {
 } from "@/testing/utils";
 
 setupMockServer(
+  architecturesResolvers.listArchitectures.handler(),
   poolsResolvers.listPools.handler(),
   powerTypesResolvers.listPowerTypes.handler(),
   systemResolvers.getSystemInfo.handler(),
@@ -33,10 +35,6 @@ describe("AddMachineForm", () => {
         loaded: true,
       }),
       general: factory.generalState({
-        architectures: factory.architecturesState({
-          data: ["amd64/generic"],
-          loaded: true,
-        }),
         defaultMinHweKernel: factory.defaultMinHweKernelState({
           data: "ga-16.04",
           loaded: true,
@@ -90,7 +88,6 @@ describe("AddMachineForm", () => {
     });
     const expectedActions = [
       "FETCH_DOMAIN",
-      "general/fetchArchitectures",
       "general/fetchDefaultMinHweKernel",
       "general/fetchHweKernels",
       "general/fetchPowerTypes",

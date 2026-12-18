@@ -1,10 +1,10 @@
+export { architecturesFactory } from "./architectures";
 export { config } from "./config";
 export { discovery } from "./discovery";
 export { domain, domainDetails, domainResource } from "./domain";
 export { eventRecord, eventType } from "./event";
 export { fabric } from "./fabric";
 export {
-  architecture,
   bondOptions,
   certificateData,
   certificateMetadata,
@@ -81,7 +81,6 @@ export { sshHostKey } from "./sshHostKey";
 export { sshKey } from "./sshkey";
 export { sslKey } from "./sslkey";
 export {
-  architecturesState,
   bondOptionsState,
   componentsToDisableState,
   configState,

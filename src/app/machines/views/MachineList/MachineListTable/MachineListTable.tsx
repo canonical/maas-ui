@@ -89,7 +89,6 @@ export const MachineListTable = ({
   const [showMAC, setShowMAC] = useState(false);
   const [showFullName, setShowFullName] = useState(false);
   useFetchActions([
-    generalActions.fetchArchitectures,
     generalActions.fetchDefaultMinHweKernel,
     generalActions.fetchHweKernels,
     generalActions.fetchMachineActions,

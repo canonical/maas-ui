@@ -3,6 +3,7 @@ import { useCallback, useEffect } from "react";
 import { usePrevious } from "@canonical/react-components/dist/hooks";
 import { useSelector } from "react-redux";
 
+import { useArchitectures } from "@/app/api/query/architectures";
 import machineSelectors from "@/app/store/machine/selectors";
 import type {
   Machine,
@@ -67,4 +68,24 @@ export const useMachineDetailsForm = (
   }, [onSaved, saved]);
 
   return { errors: errors[0]?.error, saved, saving };
+};
+
+/**
+ * Check if a machine has an invalid architecture.
+ * @param machine - A machine object.
+ * @returns Whether the machine has an invalid architecture.
+ */
+export const useHasInvalidArchitecture = (
+  machine?: Machine | null
+): boolean => {
+  const { data } = useArchitectures();
+  const architectures = data?.items ?? [];
+
+  if (!machine) {
+    return false;
+  }
+
+  return (
+    machine.architecture === "" || !architectures.includes(machine.architecture)
+  );
 };

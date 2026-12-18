@@ -13,10 +13,6 @@ describe("NetworkNotifications", () => {
   beforeEach(() => {
     state = factory.rootState({
       general: factory.generalState({
-        architectures: factory.architecturesState({
-          data: ["amd64"],
-          loaded: true,
-        }),
         powerTypes: factory.powerTypesState({
           data: [factory.powerType()],
         }),
