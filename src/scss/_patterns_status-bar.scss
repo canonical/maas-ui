@@ -16,6 +16,16 @@
      gap: $sph--x-small;
      padding: 0 $sph--small !important;
      background: none;
+     flex-shrink: 0;
+     white-space: nowrap;
+
+     // Pragma's Button wraps its children in a `.label` span, so lay out the
+     // severity icons, count and chevron on a single row inside it.
+     > .label {
+       align-items: center;
+       display: inline-flex;
+       gap: $sph--x-small;
+     }
 
      .total-count {
        margin-left: 0.2rem;
