@@ -2,6 +2,7 @@ import MockDate from "mockdate";
 import { register, unregister } from "timezone-mock";
 
 import {
+  formatIsoDatetimeInUtc,
   formatUtcDatetime,
   getTimeDistanceString,
   parseUtcDatetime,
@@ -71,5 +72,21 @@ describe("parseUtcDatetime", () => {
     const expectedDate = new Date(Date.UTC(2016, 1, 29, 12, 0, 0)); // Mon, 29 Feb. 2016 12:00:00
     const result = parseUtcDatetime(utcTimeString);
     expect(result).toEqual(expectedDate);
+  });
+});
+
+describe("formatIsoDatetimeInUtc", () => {
+  it("formats an ISO date time in UTC regardless of the local time zone", () => {
+    expect(formatIsoDatetimeInUtc("2027-05-04T12:30:15+00:00")).toEqual(
+      "Tue, 04 May. 2027 12:30:15"
+    );
+    expect(formatIsoDatetimeInUtc("2027-05-04T14:30:15+02:00")).toEqual(
+      "Tue, 04 May. 2027 12:30:15"
+    );
+  });
+
+  it("returns 'Never' for missing or invalid values", () => {
+    expect(formatIsoDatetimeInUtc(undefined)).toEqual("Never");
+    expect(formatIsoDatetimeInUtc("not a date")).toEqual("Never");
   });
 });

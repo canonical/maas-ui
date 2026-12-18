@@ -2,9 +2,9 @@ import SingleSignOn from "./SingleSignOn";
 import ResetSingleSignOn from "./components/ResetSingleSignOn";
 
 import { Entitlement } from "@/app/settings/views/UserManagement/views/Groups/constants";
-import type { RootState } from "@/app/store/root/types";
 import * as factory from "@/testing/factories";
 import { authResolvers, mockOauthProvider } from "@/testing/resolvers/auth";
+import { systemResolvers } from "@/testing/resolvers/system";
 import {
   mockIsPending,
   mockModal,
@@ -18,36 +18,25 @@ import {
 const mockServer = setupMockServer(
   authResolvers.getActiveOauthProvider.handler(),
   authResolvers.getCurrentUser.handler(),
-  authResolvers.getMeEntitlements.handler()
+  authResolvers.getMeEntitlements.handler(),
+  systemResolvers.getSystemInfo.handler(
+    factory.systemInfo({ maas_url: "http://example.com/maas" })
+  )
 );
 
 const { mockOpen } = await mockModal();
 
 describe("Single sign-on", () => {
-  let state: RootState;
-  beforeEach(() => {
-    state = factory.rootState({
-      general: factory.generalState({
-        maasURL: {
-          data: "http://example.com/maas",
-          errors: null,
-          loaded: true,
-          loading: false,
-        },
-      }),
-    });
-  });
-
   it("displays a spinner while loading provider information", async () => {
     mockIsPending();
 
-    renderWithProviders(<SingleSignOn />, { state });
+    renderWithProviders(<SingleSignOn />);
 
     expect(screen.getByText("Loading...")).toBeInTheDocument();
   });
 
   it("displays a pre-filled form when provider data loads", async () => {
-    renderWithProviders(<SingleSignOn />, { state });
+    renderWithProviders(<SingleSignOn />);
 
     await waitFor(() => {
       expect(
@@ -69,7 +58,7 @@ describe("Single sign-on", () => {
       })
     );
 
-    renderWithProviders(<SingleSignOn />, { state });
+    renderWithProviders(<SingleSignOn />);
 
     await waitFor(() => {
       expect(
@@ -80,6 +69,9 @@ describe("Single sign-on", () => {
     expect(screen.queryByText(/Error/)).not.toBeInTheDocument();
 
     expect(screen.getByRole("textbox", { name: /Name/i })).toHaveValue("");
+    expect(screen.getByRole("textbox", { name: /Redirect URI/i })).toHaveValue(
+      "http://example.com/maas/r/login/oidc/callback"
+    );
   });
 
   it("displays an error message for other kinds of errors", async () => {
@@ -91,7 +83,7 @@ describe("Single sign-on", () => {
       })
     );
 
-    renderWithProviders(<SingleSignOn />, { state });
+    renderWithProviders(<SingleSignOn />);
 
     await waitFor(() => {
       expect(
@@ -111,7 +103,7 @@ describe("Single sign-on", () => {
       })
     );
 
-    renderWithProviders(<SingleSignOn />, { state });
+    renderWithProviders(<SingleSignOn />);
 
     await waitFor(() => {
       expect(
@@ -133,7 +125,7 @@ describe("Single sign-on", () => {
   });
 
   it("enables the 'Reset' button and does not show a tooltip when OIDC is configured", async () => {
-    renderWithProviders(<SingleSignOn />, { state });
+    renderWithProviders(<SingleSignOn />);
 
     await waitFor(() => {
       expect(
@@ -153,7 +145,7 @@ describe("Single sign-on", () => {
   });
 
   it("opens the modal when 'Reset' is clicked", async () => {
-    renderWithProviders(<SingleSignOn />, { state });
+    renderWithProviders(<SingleSignOn />);
 
     await waitFor(() => {
       expect(
@@ -181,7 +173,7 @@ describe("Single sign-on", () => {
       ])
     );
 
-    renderWithProviders(<SingleSignOn />, { state });
+    renderWithProviders(<SingleSignOn />);
 
     await waitFor(() => {
       expect(
@@ -202,7 +194,7 @@ describe("Single sign-on", () => {
       ])
     );
 
-    renderWithProviders(<SingleSignOn />, { state });
+    renderWithProviders(<SingleSignOn />);
 
     await waitFor(() => {
       expect(
@@ -214,5 +206,18 @@ describe("Single sign-on", () => {
     expect(
       screen.getByRole("button", { name: /Reset/i })
     ).not.toBeAriaDisabled();
+  });
+
+  it("displays an error if system information fails to load", async () => {
+    mockServer.use(systemResolvers.getSystemInfo.error());
+
+    renderWithProviders(<SingleSignOn />);
+
+    expect(
+      await screen.findByText("Error while fetching system information")
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("form", { name: "Single sign-on form" })
+    ).not.toBeInTheDocument();
   });
 });

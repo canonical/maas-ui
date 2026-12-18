@@ -2,8 +2,8 @@ import { Notification as NotificationBanner } from "@canonical/react-components"
 import { useSelector } from "react-redux";
 import { Link } from "react-router";
 
+import { useSystemInfo } from "@/app/api/query/system";
 import controllerSelectors from "@/app/store/controller/selectors";
-import { vaultEnabled as vaultEnabledSelectors } from "@/app/store/general/selectors";
 import type { RootState } from "@/app/store/root/types";
 
 const VaultNotification = (): React.ReactElement | null => {
@@ -11,11 +11,14 @@ const VaultNotification = (): React.ReactElement | null => {
     (state: RootState) =>
       controllerSelectors.getVaultConfiguredControllers(state)
   );
-  const vaultEnabled = useSelector(vaultEnabledSelectors.get);
-  const vaultEnabledLoaded = useSelector(vaultEnabledSelectors.loaded);
+  const systemInfo = useSystemInfo();
   const controllersLoaded = useSelector(controllerSelectors.loaded);
 
-  if (vaultEnabled || !vaultEnabledLoaded || !controllersLoaded) {
+  if (
+    !systemInfo.isSuccess ||
+    systemInfo.data.vault_enabled ||
+    !controllersLoaded
+  ) {
     return null;
   }
 

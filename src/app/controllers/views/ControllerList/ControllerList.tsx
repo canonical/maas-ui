@@ -7,6 +7,7 @@ import { useLocation, useNavigate } from "react-router";
 import ControllerListHeader from "./ControllerListHeader";
 import ControllersTable from "./components/ControllersTable";
 
+import { useSystemInfo } from "@/app/api/query/system";
 import PageContent from "@/app/base/components/PageContent/PageContent";
 import VaultNotification from "@/app/base/components/VaultNotification";
 import { useFetchActions, useWindowTitle } from "@/app/base/hooks";
@@ -14,8 +15,6 @@ import type { SyncNavigateFunction } from "@/app/base/types";
 import { controllerActions } from "@/app/store/controller";
 import controllerSelectors from "@/app/store/controller/selectors";
 import { FilterControllers } from "@/app/store/controller/utils";
-import { generalActions } from "@/app/store/general";
-import { vaultEnabled as vaultEnabledSelectors } from "@/app/store/general/selectors";
 import type { RootState } from "@/app/store/root/types";
 import { tagActions } from "@/app/store/tag";
 
@@ -37,14 +36,10 @@ const ControllerList = (): React.ReactElement => {
     controllerSelectors.search(state, searchFilter || null, selectedIDs)
   );
   const controllersLoading = useSelector(controllerSelectors.loading);
-  const vaultEnabledLoading = useSelector(vaultEnabledSelectors.loading);
+  const systemInfo = useSystemInfo();
   useWindowTitle("Controllers");
 
-  useFetchActions([
-    controllerActions.fetch,
-    tagActions.fetch,
-    generalActions.fetchVaultEnabled,
-  ]);
+  useFetchActions([controllerActions.fetch, tagActions.fetch]);
 
   // Update the URL when filters are changed.
   const setSearchFilter = useCallback(
@@ -71,7 +66,7 @@ const ControllerList = (): React.ReactElement => {
       <VaultNotification />
       <ControllersTable
         controllers={filteredControllers}
-        isPending={controllersLoading || vaultEnabledLoading}
+        isPending={controllersLoading || systemInfo.isPending}
         rowSelection={rowSelection}
         setRowSelection={setRowSelection}
       />

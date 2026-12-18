@@ -14,7 +14,20 @@ import {
   TestStatusStatus,
 } from "@/app/store/types/node";
 import * as factory from "@/testing/factories";
-import { fireEvent, renderWithProviders, screen } from "@/testing/utils";
+import { systemResolvers } from "@/testing/resolvers/system";
+import {
+  fireEvent,
+  renderWithProviders,
+  screen,
+  setupMockServer,
+  waitFor,
+} from "@/testing/utils";
+
+const mockServer = setupMockServer(
+  systemResolvers.getSystemInfo.handler(
+    factory.systemInfo({ vault_enabled: false })
+  )
+);
 
 vi.mock("@reduxjs/toolkit", async () => {
   const actual: object = await vi.importActual("@reduxjs/toolkit");
@@ -157,7 +170,6 @@ describe("MachineList", () => {
           loaded: false,
           loading: false,
         },
-        vaultEnabled: factory.vaultEnabledState({ data: false, loaded: true }),
         osInfo: {
           data: factory.osInfo({
             osystems: [["ubuntu", "Ubuntu"]],
@@ -423,126 +435,142 @@ describe("MachineList", () => {
     expect(fetches[fetches.length - 1].payload.params.page_number).toBe(2);
   });
 
-  it("shows a warning notification if not all controllers are configured with Vault", async () => {
-    state.controller.items = [
-      factory.controller({
-        system_id: "abc123",
-        vault_configured: true,
-        node_type: NodeType.REGION_CONTROLLER,
-      }),
-      factory.controller({
-        system_id: "def456",
-        vault_configured: false,
-        node_type: NodeType.REGION_AND_RACK_CONTROLLER,
-      }),
-    ];
-
-    renderWithProviders(
-      <MachineList
-        grouping={null}
-        hiddenColumns={[]}
-        hiddenGroups={[]}
-        searchFilter=""
-        setHiddenGroups={vi.fn()}
-      />,
-      { state }
-    );
-
-    expect(screen.getByTestId("vault-notification")).toHaveTextContent(
-      "Configure 1 other controller with Vault to complete integration with Vault."
-    );
-  });
-
-  it("shows a warning notification if  all controllers are configured with Vault but secrets are not migrated", async () => {
-    state.controller.items = [
-      factory.controller({
-        system_id: "abc123",
-        vault_configured: true,
-        node_type: NodeType.REGION_CONTROLLER,
-      }),
-      factory.controller({
-        system_id: "def456",
-        vault_configured: true,
-        node_type: NodeType.REGION_AND_RACK_CONTROLLER,
-      }),
-    ];
-
-    renderWithProviders(
-      <MachineList
-        grouping={null}
-        hiddenColumns={[]}
-        hiddenGroups={[]}
-        searchFilter=""
-        setHiddenGroups={vi.fn()}
-      />,
-      { state }
-    );
-
-    expect(screen.getByTestId("vault-notification")).toHaveTextContent(
-      "Migrate your secrets to Vault to complete integration with Vault."
-    );
-  });
-
-  it("doesn't show a warning notification if Vault setup has not been started", async () => {
-    state.controller.items = [
-      factory.controller({
-        system_id: "abc123",
-        vault_configured: false,
-        node_type: NodeType.REGION_CONTROLLER,
-      }),
-      factory.controller({
-        system_id: "def456",
-        vault_configured: false,
-        node_type: NodeType.REGION_AND_RACK_CONTROLLER,
-      }),
-    ];
-
-    renderWithProviders(
-      <MachineList
-        grouping={null}
-        hiddenColumns={[]}
-        hiddenGroups={[]}
-        searchFilter=""
-        setHiddenGroups={vi.fn()}
-      />,
-      { state }
-    );
-
-    expect(screen.queryByTestId("vault-notification")).not.toBeInTheDocument();
-  });
-
-  it("doesn't show a warning notification if Vault is fully configured", async () => {
-    state.controller.items = [
-      factory.controller({
-        system_id: "abc123",
-        vault_configured: true,
-        node_type: NodeType.REGION_CONTROLLER,
-      }),
-      factory.controller({
-        system_id: "def456",
-        vault_configured: true,
-        node_type: NodeType.REGION_AND_RACK_CONTROLLER,
-      }),
-    ];
-    state.general = factory.generalState({
-      vaultEnabled: factory.vaultEnabledState({
-        data: true,
-        loaded: true,
-      }),
+  describe("Vault notification", () => {
+    beforeEach(() => {
+      // Real timers are needed for the system info request to resolve
+      vi.useRealTimers();
     });
 
-    renderWithProviders(
-      <MachineList
-        grouping={null}
-        hiddenColumns={[]}
-        hiddenGroups={[]}
-        searchFilter=""
-        setHiddenGroups={vi.fn()}
-      />,
-      { state }
-    );
+    it("shows a warning notification if not all controllers are configured with Vault", async () => {
+      state.controller.items = [
+        factory.controller({
+          system_id: "abc123",
+          vault_configured: true,
+          node_type: NodeType.REGION_CONTROLLER,
+        }),
+        factory.controller({
+          system_id: "def456",
+          vault_configured: false,
+          node_type: NodeType.REGION_AND_RACK_CONTROLLER,
+        }),
+      ];
 
-    expect(screen.queryByTestId("vault-notification")).not.toBeInTheDocument();
+      renderWithProviders(
+        <MachineList
+          grouping={null}
+          hiddenColumns={[]}
+          hiddenGroups={[]}
+          searchFilter=""
+          setHiddenGroups={vi.fn()}
+        />,
+        { state }
+      );
+
+      expect(await screen.findByTestId("vault-notification")).toHaveTextContent(
+        "Configure 1 other controller with Vault to complete integration with Vault."
+      );
+    });
+
+    it("shows a warning notification if  all controllers are configured with Vault but secrets are not migrated", async () => {
+      state.controller.items = [
+        factory.controller({
+          system_id: "abc123",
+          vault_configured: true,
+          node_type: NodeType.REGION_CONTROLLER,
+        }),
+        factory.controller({
+          system_id: "def456",
+          vault_configured: true,
+          node_type: NodeType.REGION_AND_RACK_CONTROLLER,
+        }),
+      ];
+
+      renderWithProviders(
+        <MachineList
+          grouping={null}
+          hiddenColumns={[]}
+          hiddenGroups={[]}
+          searchFilter=""
+          setHiddenGroups={vi.fn()}
+        />,
+        { state }
+      );
+
+      expect(await screen.findByTestId("vault-notification")).toHaveTextContent(
+        "Migrate your secrets to Vault to complete integration with Vault."
+      );
+    });
+
+    it("doesn't show a warning notification if Vault setup has not been started", async () => {
+      state.controller.items = [
+        factory.controller({
+          system_id: "abc123",
+          vault_configured: false,
+          node_type: NodeType.REGION_CONTROLLER,
+        }),
+        factory.controller({
+          system_id: "def456",
+          vault_configured: false,
+          node_type: NodeType.REGION_AND_RACK_CONTROLLER,
+        }),
+      ];
+
+      renderWithProviders(
+        <MachineList
+          grouping={null}
+          hiddenColumns={[]}
+          hiddenGroups={[]}
+          searchFilter=""
+          setHiddenGroups={vi.fn()}
+        />,
+        { state }
+      );
+
+      await waitFor(() => {
+        expect(systemResolvers.getSystemInfo.resolved).toBe(true);
+      });
+      expect(
+        screen.queryByTestId("vault-notification")
+      ).not.toBeInTheDocument();
+    });
+
+    it("doesn't show a warning notification if Vault is fully configured", async () => {
+      state.controller.items = [
+        factory.controller({
+          system_id: "abc123",
+          vault_configured: true,
+          node_type: NodeType.REGION_CONTROLLER,
+        }),
+        factory.controller({
+          system_id: "def456",
+          vault_configured: true,
+          node_type: NodeType.REGION_AND_RACK_CONTROLLER,
+        }),
+      ];
+      mockServer.use(
+        systemResolvers.getSystemInfo.handler(
+          factory.systemInfo({ vault_enabled: true })
+        )
+      );
+
+      renderWithProviders(
+        <MachineList
+          grouping={null}
+          hiddenColumns={[]}
+          hiddenGroups={[]}
+          searchFilter=""
+          setHiddenGroups={vi.fn()}
+        />,
+        { state }
+      );
+
+      await waitFor(() => {
+        expect(systemResolvers.getSystemInfo.resolved).toBe(true);
+      });
+      expect(
+        screen.queryByTestId("vault-notification")
+      ).not.toBeInTheDocument();
+    });
   });
 
   it("uses the stored machineListPageSize", () => {

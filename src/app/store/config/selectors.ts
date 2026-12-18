@@ -489,15 +489,6 @@ const maasAutoIpmiKGBmcKey = createSelector([all], (configs) =>
 );
 
 /**
- * Returns the MAAS url.
- * @param state - The redux state.
- * @returns MAAS url.
- */
-const maasUrl = createSelector([all], (configs) =>
-  getValueFromName<string>(configs, ConfigNames.MAAS_URL)
-);
-
-/**
  * Returns the MAAS config for whether the intro has been completed.
  * @param state - The redux state.
  * @returns Whether the intro has been completed
@@ -595,7 +586,6 @@ const config = {
   maasAutoIpmiUser,
   maasAutoIpmiKGBmcKey,
   maasAutoUserPrivilegeLevel,
-  maasUrl,
   networkDiscovery,
   networkDiscoveryOptions,
   ntpExternalOnly,

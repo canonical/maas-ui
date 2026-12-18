@@ -89,8 +89,6 @@ const WebSocketEndpoints = {
     "region_controller_actions",
     "release_options",
     "target_version",
-    "tls_certificate",
-    "vault_enabled",
     "version",
   ],
   iprange: ["create", "delete", "get", "list", "update"],
