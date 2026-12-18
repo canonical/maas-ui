@@ -395,6 +395,9 @@ import type {
   InitiateAuthFlowData,
   InitiateAuthFlowErrors,
   InitiateAuthFlowResponses,
+  ListArchitecturesData,
+  ListArchitecturesErrors,
+  ListArchitecturesResponses,
   ListBootloadersData,
   ListBootloadersErrors,
   ListBootloadersResponses,
@@ -654,6 +657,31 @@ export type Options<
    */
   meta?: keyof ClientMeta extends never ? Record<string, unknown> : ClientMeta;
 };
+
+/**
+ * List Architectures
+ *
+ * List the usable architectures.
+ *
+ * An architecture is usable when it has at least one commissioning
+ * image and at least one install image.
+ */
+export const listArchitectures = <ThrowOnError extends boolean = false>(
+  options?: Options<ListArchitecturesData, ThrowOnError>
+): RequestResult<
+  ListArchitecturesResponses,
+  ListArchitecturesErrors,
+  ThrowOnError
+> =>
+  (options?.client ?? client).get<
+    ListArchitecturesResponses,
+    ListArchitecturesErrors,
+    ThrowOnError
+  >({
+    security: [{ scheme: "bearer", type: "http" }],
+    url: "/MAAS/a/v3/architectures",
+    ...options,
+  });
 
 /**
  * List Oauth Providers

@@ -63,6 +63,16 @@ export type ARecordResponse = {
 };
 
 /**
+ * ArchitecturesListResponse
+ */
+export type ArchitecturesListResponse = {
+  /**
+   * Items
+   */
+  items: string[];
+};
+
+/**
  * AuthInfoResponse
  *
  * Content for a response returning authentication flow information.
@@ -5670,6 +5680,33 @@ export type ZonesWithStatisticsListResponse = {
    */
   kind?: string;
 };
+
+export type ListArchitecturesData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: "/MAAS/a/v3/architectures";
+};
+
+export type ListArchitecturesErrors = {
+  /**
+   * Unprocessable Content
+   */
+  422: ValidationErrorBodyResponse;
+};
+
+export type ListArchitecturesError =
+  ListArchitecturesErrors[keyof ListArchitecturesErrors];
+
+export type ListArchitecturesResponses = {
+  /**
+   * Successful Response
+   */
+  200: ArchitecturesListResponse;
+};
+
+export type ListArchitecturesResponse =
+  ListArchitecturesResponses[keyof ListArchitecturesResponses];
 
 export type ListOauthProvidersData = {
   body?: never;
