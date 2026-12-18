@@ -132,6 +132,7 @@ import {
   handleOauthCallback,
   importUserSshkeys,
   initiateAuthFlow,
+  listArchitectures,
   listBootloaders,
   listBootsourceBootsourceselection,
   listBootsourceBootsourceselectionResources,
@@ -595,6 +596,9 @@ import type {
   InitiateAuthFlowData,
   InitiateAuthFlowError,
   InitiateAuthFlowResponse,
+  ListArchitecturesData,
+  ListArchitecturesError,
+  ListArchitecturesResponse,
   ListBootloadersData,
   ListBootloadersError,
   ListBootloadersResponse,
@@ -874,6 +878,39 @@ const createQueryKey = <TOptions extends Options>(
   }
   return [params];
 };
+
+export const listArchitecturesQueryKey = (
+  options?: Options<ListArchitecturesData>
+) => createQueryKey("listArchitectures", options);
+
+/**
+ * List Architectures
+ *
+ * List the usable architectures.
+ *
+ * An architecture is usable when it has at least one commissioning
+ * image and at least one install image.
+ */
+export const listArchitecturesOptions = (
+  options?: Options<ListArchitecturesData>
+) =>
+  queryOptions<
+    ListArchitecturesResponse,
+    ListArchitecturesError,
+    ListArchitecturesResponse,
+    ReturnType<typeof listArchitecturesQueryKey>
+  >({
+    queryFn: async ({ queryKey, signal }) => {
+      const { data } = await listArchitectures({
+        ...options,
+        ...queryKey[0],
+        signal,
+        throwOnError: true,
+      });
+      return data;
+    },
+    queryKey: listArchitecturesQueryKey(options),
+  });
 
 export const listOauthProvidersQueryKey = (
   options?: Options<ListOauthProvidersData>
