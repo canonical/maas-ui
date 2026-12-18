@@ -261,7 +261,7 @@ Site Manager as its upstream image source."
             <li className="p-inline-list__item">
               <Button
                 appearance="link"
-                className="p-status-bar__link-button u-no-margin u-no-padding"
+                className="is-plain-link u-no-margin u-no-padding"
                 onClick={() => {
                   window.usabilla_live("click");
                 }}

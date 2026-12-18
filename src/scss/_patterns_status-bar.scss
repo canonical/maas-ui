@@ -33,23 +33,6 @@
     }
   }
 
-  // "Give feedback" is a button, but it sits in a list of plain links, so
-  // drop Pragma's link-button typography (medium weight, permanent underline)
-  // and match Vanilla's anchors instead.
-  .p-status-bar .p-status-bar__link-button {
-    font-size: inherit;
-    font-weight: inherit;
-    line-height: inherit;
-    text-decoration: none;
-    vertical-align: baseline;
-
-    &:hover {
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.075em;
-    }
-  }
-
   .p-status-bar__secondary {
     @media only screen and (min-width: $breakpoint-large) {
       justify-content: flex-end;

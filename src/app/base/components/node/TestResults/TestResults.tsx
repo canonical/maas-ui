@@ -147,7 +147,7 @@ const TestResults = ({
             >
               <Button
                 appearance="link"
-                className="u-no-margin--bottom u-no-padding--top"
+                className="is-plain-link u-no-margin--bottom u-no-padding--top"
                 disabled={!machine.actions.includes(NodeActions.TEST)}
                 onClick={() => {
                   openSidePanel({

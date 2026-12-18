@@ -179,6 +179,23 @@
     padding-top: 0;
   }
 
+  // Link-variant buttons that sit among plain anchors (e.g. "Test CPU…" next
+  // to "View results ›", "Give feedback" in the status bar) drop Pragma's link typography (medium weight,
+  // permanent underline) to match Vanilla's anchors.
+  button:where(.ds.button.link).is-plain-link {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    text-decoration: none;
+    vertical-align: baseline;
+
+    &:hover:not([aria-disabled="true"]) {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.075em;
+    }
+  }
+
   // "Clear selection" sits on the toolbar row with Delete and Columns. Zero
   // block padding lifts it above them, and the toolbar's baseline alignment
   // leaves the label high in the button. Restore Vanilla's vertical padding
