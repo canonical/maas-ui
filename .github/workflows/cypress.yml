@@ -210,7 +210,7 @@ jobs:
           build-from-source: true
           maas-url: http://localhost:5240/MAAS
       - name: Use Node.js from .nvmrc
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version-file: ".nvmrc"
       - name: Install Cypress
@@ -396,7 +396,7 @@ jobs:
               --temporary=false
           "
       - name: Use Node.js from .nvmrc
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version-file: ".nvmrc"
       - name: Install Cypress
