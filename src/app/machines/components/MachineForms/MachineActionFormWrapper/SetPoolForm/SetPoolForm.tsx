@@ -7,7 +7,7 @@ import * as Yup from "yup";
 import SetPoolFormFields from "./SetPoolFormFields";
 import type { SetPoolFormValues } from "./types";
 
-import { useCreatePool, usePools } from "@/app/api/query/pools";
+import { useAllPools, useCreatePool } from "@/app/api/query/pools";
 import type { ResourcePoolResponse } from "@/app/apiclient";
 import ActionForm from "@/app/base/components/ActionForm";
 import type { APIError } from "@/app/base/types";
@@ -53,7 +53,7 @@ export const SetPoolForm = ({
     description: "",
     name: "",
   });
-  const resourcePools = usePools();
+  const resourcePools = useAllPools();
   const createPool = useCreatePool();
   const errorsToShow =
     Object.keys(errors || {}).length > 0

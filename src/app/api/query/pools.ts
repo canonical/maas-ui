@@ -2,7 +2,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { useWebsocketAwareQuery } from "./base";
 
+import type { WithHeaders } from "@/app/api/utils";
 import {
+  fetchAllPages,
   mutationOptionsWithHeaders,
   queryOptionsWithHeaders,
 } from "@/app/api/utils";
@@ -17,7 +19,9 @@ import type {
   GetResourcePoolErrors,
   GetResourcePoolResponses,
   ListResourcePoolsStatisticsData,
+  ListResourcePoolsStatisticsError,
   ListResourcePoolsStatisticsErrors,
+  ListResourcePoolsStatisticsResponse,
   ListResourcePoolsStatisticsResponses,
   Options,
   UpdateResourcePoolData,
@@ -51,6 +55,27 @@ export const usePools = (
     )
   );
 };
+
+/**
+ * Fetches every resource pool, for pickers and lookups that need the complete
+ * list rather than one page of it.
+ */
+export const useAllPools = () =>
+  useWebsocketAwareQuery<
+    WithHeaders<ListResourcePoolsStatisticsResponse>,
+    ListResourcePoolsStatisticsError
+  >({
+    queryKey: [...listResourcePoolsStatisticsQueryKey({ query: {} }), "all"],
+    queryFn: ({ signal }) =>
+      fetchAllPages(async (page, size) => {
+        const { data, response } = await listResourcePoolsStatistics({
+          query: { page, size },
+          signal,
+          throwOnError: true,
+        });
+        return { ...data, headers: response.headers };
+      }),
+  });
 
 export const usePoolCount = (
   options?: Options<ListResourcePoolsStatisticsData>
