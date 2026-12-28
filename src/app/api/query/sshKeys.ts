@@ -2,7 +2,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { useWebsocketAwareQuery } from "./base";
 
+import type { WithHeaders } from "@/app/api/utils";
 import {
+  fetchAllPages,
   mutationOptionsWithHeaders,
   queryOptionsWithHeaders,
 } from "@/app/api/utils";
@@ -12,6 +14,8 @@ import type {
   ListUserSshkeysData,
   DeleteUserSshkeyData,
   Options,
+  ListUserSshkeysError,
+  ListUserSshkeysResponse,
   ListUserSshkeysResponses,
   ListUserSshkeysErrors,
   CreateUserSshkeysResponses,
@@ -38,6 +42,27 @@ export const useListSshKeys = (options?: Options<ListUserSshkeysData>) => {
     >(options, listUserSshkeys, listUserSshkeysQueryKey(options))
   );
 };
+
+/**
+ * Fetches every SSH key of the current user, for lists that need all of them
+ * rather than one page.
+ */
+export const useAllSshKeys = () =>
+  useWebsocketAwareQuery<
+    WithHeaders<ListUserSshkeysResponse>,
+    ListUserSshkeysError
+  >({
+    queryKey: [...listUserSshkeysQueryKey({ query: {} }), "all"],
+    queryFn: ({ signal }) =>
+      fetchAllPages(async (page, size) => {
+        const { data, response } = await listUserSshkeys({
+          query: { page, size },
+          signal,
+          throwOnError: true,
+        });
+        return { ...data, headers: response.headers };
+      }),
+  });
 
 export const useCreateSshKeys = (
   mutationOptions?: Options<CreateUserSshkeysData>

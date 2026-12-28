@@ -2,7 +2,9 @@ import type { UseQueryResult } from "@tanstack/react-query";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 
 import { useWebsocketAwareQuery } from "@/app/api/query/base";
+import type { WithHeaders } from "@/app/api/utils";
 import {
+  fetchAllPages,
   mutationOptionsWithHeaders,
   queryOptionsWithHeaders,
 } from "@/app/api/utils";
@@ -17,7 +19,9 @@ import type {
   GetZoneErrors,
   GetZoneResponses,
   ListZonesData,
+  ListZonesError,
   ListZonesErrors,
+  ListZonesResponse,
   ListZonesResponses,
   ListZonesWithStatisticsData,
   ListZonesWithStatisticsErrors,
@@ -69,7 +73,9 @@ export const useZones = (options?: Options<ListZonesData>): UseZonesResult => {
   );
   const zoneIds = zones.data?.items.map((zone) => zone.id) ?? [];
   const statistics = useZonesStatistics({
-    query: { id: zoneIds },
+    // Ask for a result per zone: a page of zones can hold more than the API's
+    // default of 20 results.
+    query: { id: zoneIds, size: zoneIds.length || undefined },
   });
 
   return {
@@ -87,6 +93,24 @@ export const useZones = (options?: Options<ListZonesData>): UseZonesResult => {
       : undefined,
   };
 };
+
+/**
+ * Fetches every zone, for pickers and lookups that need the complete list
+ * rather than one page of it.
+ */
+export const useAllZones = () =>
+  useWebsocketAwareQuery<WithHeaders<ListZonesResponse>, ListZonesError>({
+    queryKey: [...listZonesQueryKey({ query: {} }), "all"],
+    queryFn: ({ signal }) =>
+      fetchAllPages(async (page, size) => {
+        const { data, response } = await listZones({
+          query: { page, size },
+          signal,
+          throwOnError: true,
+        });
+        return { ...data, headers: response.headers };
+      }),
+  });
 
 export const useZonesStatistics = (
   options?: Options<ListZonesWithStatisticsData>,

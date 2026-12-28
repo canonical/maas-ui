@@ -1,7 +1,12 @@
 import type { UseQueryResult } from "@tanstack/react-query";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { mutationOptionsWithHeaders, queryOptionsWithHeaders } from "../utils";
+import type { WithHeaders } from "../utils";
+import {
+  fetchAllPages,
+  mutationOptionsWithHeaders,
+  queryOptionsWithHeaders,
+} from "../utils";
 
 import { useWebsocketAwareQuery } from "./base";
 
@@ -15,7 +20,9 @@ import type {
   GetGroupErrors,
   GetGroupResponses,
   ListGroupsData,
+  ListGroupsError,
   ListGroupsErrors,
+  ListGroupsResponse,
   ListGroupsResponses,
   ListGroupsStatisticsData,
   ListGroupsStatisticsErrors,
@@ -98,7 +105,9 @@ export const useGroups = (
   const groupIds = groups.data?.items.map((group) => group.id) ?? [];
 
   const statistics = useGroupStatistics({
-    query: { id: groupIds },
+    // Ask for a result per group: a page of groups can hold more than the API's
+    // default of 20 results.
+    query: { id: groupIds, size: groupIds.length || undefined },
   });
 
   return {
@@ -116,6 +125,24 @@ export const useGroups = (
       : undefined,
   };
 };
+
+/**
+ * Fetches every group, for pickers that need the complete list rather than
+ * one page of it.
+ */
+export const useAllGroups = () =>
+  useWebsocketAwareQuery<WithHeaders<ListGroupsResponse>, ListGroupsError>({
+    queryKey: [...listGroupsQueryKey({ query: {} }), "all"],
+    queryFn: ({ signal }) =>
+      fetchAllPages(async (page, size) => {
+        const { data, response } = await listGroups({
+          query: { page, size },
+          signal,
+          throwOnError: true,
+        });
+        return { ...data, headers: response.headers };
+      }),
+  });
 
 export const useGroupStatistics = (
   options: Options<ListGroupsStatisticsData>,

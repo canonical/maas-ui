@@ -10,7 +10,7 @@ import * as Yup from "yup";
 import AddDeviceInterfaces from "./AddDeviceInterfaces";
 import type { AddDeviceValues } from "./types";
 
-import { useZones } from "@/app/api/query/zones";
+import { useAllZones } from "@/app/api/query/zones";
 import DomainSelect from "@/app/base/components/DomainSelect";
 import FormikField from "@/app/base/components/FormikField";
 import FormikForm from "@/app/base/components/FormikForm";
@@ -127,7 +127,7 @@ export const AddDeviceForm = (): React.ReactElement => {
   const domains = useSelector(domainSelectors.all);
   const domainsLoaded = useSelector(domainSelectors.loaded);
   const subnetsLoaded = useSelector(subnetSelectors.loaded);
-  const zones = useZones();
+  const zones = useAllZones();
 
   const [secondarySubmit, setSecondarySubmit] = useState(false);
 

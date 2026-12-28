@@ -3,7 +3,7 @@ import React from "react";
 
 import { Select } from "@canonical/react-components";
 
-import { usePools } from "@/app/api/query/pools";
+import { useAllPools } from "@/app/api/query/pools";
 import FormikField from "@/app/base/components/FormikField";
 
 type Props = HTMLProps<HTMLSelectElement> & {
@@ -20,7 +20,7 @@ export const ResourcePoolSelect = ({
   valueKey = "name",
   ...props
 }: Props): React.ReactElement => {
-  const listPools = usePools();
+  const listPools = useAllPools();
   const resourcePools = listPools.data?.items || [];
 
   return (

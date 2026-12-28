@@ -8,7 +8,7 @@ import {
 } from "@canonical/maas-react-components";
 import { Notification as NotificationBanner } from "@canonical/react-components";
 
-import { useListSshKeys } from "@/app/api/query/sshKeys";
+import { useAllSshKeys } from "@/app/api/query/sshKeys";
 import type { SshKeyResponse } from "@/app/apiclient";
 import Button from "@/app/base/components/Button";
 import docsUrls from "@/app/base/docsUrls";
@@ -60,7 +60,7 @@ const groupBySource = (sshKeys: SshKeyResponse[]): SSHKeyValue[] => {
 
 const SSHKeysTable = ({ isIntro = false }: SSHKeysTableProps): ReactElement => {
   const { openSidePanel } = useSidePanel();
-  const { data, failureReason, isPending } = useListSshKeys();
+  const { data, failureReason, isPending } = useAllSshKeys();
   const sshKeys = groupBySource(data?.items ?? []);
 
   const columns = useSSHKeysTableColumns();

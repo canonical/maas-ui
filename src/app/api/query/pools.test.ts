@@ -1,4 +1,7 @@
+import { HttpResponse } from "msw";
+
 import {
+  useAllPools,
   useCreatePool,
   useDeletePool,
   useGetPool,
@@ -7,13 +10,39 @@ import {
   useUpdatePool,
 } from "./pools";
 
-import type { ResourcePoolRequest } from "@/app/apiclient";
+import type {
+  ListResourcePoolsResponse,
+  ResourcePoolRequest,
+} from "@/app/apiclient";
+import { resourcePool } from "@/testing/factories";
 import { mockPools, poolsResolvers } from "@/testing/resolvers/pools";
 import {
+  createResolver,
   renderHookWithProviders,
   setupMockServer,
   waitFor,
 } from "@/testing/utils";
+
+// Pages the pools like the v3 API does: 20 per page unless the request asks
+// for another size.
+const pagedPools = createResolver({
+  method: "get",
+  path: "resource_pools:statistics",
+  data: mockPools,
+  error: { message: "Internal server error", code: 500, kind: "Error" },
+  respond: (data: ListResourcePoolsResponse | undefined, { request }) => {
+    const pools = data ?? mockPools;
+    const params = new URL(request.url).searchParams;
+    const page = Number(params.get("page") ?? 1);
+    const size = Number(params.get("size") ?? 20);
+    return HttpResponse.json({
+      ...pools,
+      items: pools.items.slice((page - 1) * size, page * size),
+    });
+  },
+});
+
+const manyPools = Array.from({ length: 120 }, () => resourcePool());
 
 const mockServer = setupMockServer(
   poolsResolvers.listPools.handler(),
@@ -30,6 +59,34 @@ describe("usePools", () => {
       expect(result.current.isSuccess).toBe(true);
     });
     expect(result.current.data?.items).toEqual(mockPools.items);
+  });
+});
+
+describe("useAllPools", () => {
+  it("returns every pool, not only the API's first page", async () => {
+    mockServer.use(
+      pagedPools.handler({ items: manyPools, total: manyPools.length })
+    );
+    const { result } = renderHookWithProviders(() => useAllPools());
+    await waitFor(() => {
+      expect(result.current.isSuccess).toBe(true);
+    });
+    expect(result.current.data?.items).toEqual(manyPools);
+  });
+
+  it("does not return a partial list when a later page fails", async () => {
+    mockServer.use(
+      pagedPools.error(undefined, {
+        when: ({ request }) =>
+          new URL(request.url).searchParams.get("page") === "2",
+      }),
+      pagedPools.handler({ items: manyPools, total: manyPools.length })
+    );
+    const { result } = renderHookWithProviders(() => useAllPools());
+    await waitFor(() => {
+      expect(result.current.isError).toBe(true);
+    });
+    expect(result.current.data).toBeUndefined();
   });
 });
 
