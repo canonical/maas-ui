@@ -1,3 +1,5 @@
+import { HttpResponse } from "msw";
+
 import {
   useCreateUser,
   useDeleteUser,
@@ -8,9 +10,11 @@ import {
   useUsersStatistics,
 } from "@/app/api/query/users";
 import type {
+  ListUsersStatisticsResponse,
   UserCreateRequest,
   UserUpdateRequestAdmin,
 } from "@/app/apiclient";
+import { user, userStatistics } from "@/testing/factories";
 import { authResolvers } from "@/testing/resolvers/auth";
 import {
   mockUsers,
@@ -18,6 +22,7 @@ import {
   usersResolvers,
 } from "@/testing/resolvers/users";
 import {
+  createResolver,
   renderHookWithProviders,
   setupMockServer,
   waitFor,
@@ -135,5 +140,52 @@ describe("useDeleteUser", () => {
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true);
     });
+  });
+});
+
+// Page the results like the v3 API does: 20 per page unless the request asks
+// for another size, keeping only the requested ids when it filters by id.
+const pageOf = <T extends { id: number }>(items: T[], request: Request) => {
+  const params = new URL(request.url).searchParams;
+  const ids = params.getAll("id").map(Number);
+  const matching = items.filter(
+    (item) => ids.length === 0 || ids.includes(item.id)
+  );
+  const page = Number(params.get("page") ?? 1);
+  const size = Number(params.get("size") ?? 20);
+  return {
+    items: matching.slice((page - 1) * size, page * size),
+    total: matching.length,
+  };
+};
+
+const pagedUserStatistics = createResolver({
+  method: "get",
+  path: "users:statistics",
+  data: mockUsersStatistics,
+  error: { message: "Internal server error", code: 500, kind: "Error" },
+  respond: (data: ListUsersStatisticsResponse | undefined, { request }) =>
+    HttpResponse.json(pageOf((data ?? mockUsersStatistics).items, request)),
+});
+
+describe("useUsers statistics", () => {
+  it("fetches the statistics of every user on a page larger than 20", async () => {
+    const users = Array.from({ length: 50 }, () => user());
+    const statistics = users.map(({ id }) => userStatistics({ id }));
+    mockServer.use(
+      usersResolvers.listUsers.handler({ items: users, total: 120 }),
+      pagedUserStatistics.handler({ items: statistics, total: 50 })
+    );
+    const { result } = renderHookWithProviders(() =>
+      useUsers({ query: { page: 1, size: 50 } })
+    );
+    await waitFor(() => {
+      expect(result.current.data?.items.every((item) => item.statistics)).toBe(
+        true
+      );
+    });
+    expect(result.current.data?.items.map((item) => item.statistics)).toEqual(
+      statistics
+    );
   });
 });

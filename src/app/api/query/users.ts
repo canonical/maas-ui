@@ -78,7 +78,9 @@ export const useUsers = (options?: Options<ListUsersData>): UseUsersResult => {
   );
   const userIds = users.data?.items.map((user) => user.id) ?? [];
   const statistics = useUsersStatistics({
-    query: { id: userIds },
+    // Ask for a result per user: a page of users can hold more than the API's
+    // default of 20 results.
+    query: { id: userIds, size: userIds.length || undefined },
   });
 
   return {

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { MultiSelect, type MultiSelectItem } from "@canonical/react-components";
 import { useField, useFormikContext } from "formik";
 
-import { useGroups } from "@/app/api/query/groups";
+import { useAllGroups } from "@/app/api/query/groups";
 import FormikField from "@/app/base/components/FormikField";
 import { FormikFieldChangeError } from "@/app/base/components/FormikField/FormikField";
 
@@ -29,7 +29,7 @@ export const GroupMultiSelect = ({
   const { setFieldValue } = useFormikContext();
   const [field] = useField<(number | string)[]>(name);
 
-  const { data: groups } = useGroups();
+  const { data: groups } = useAllGroups();
 
   const [isOpen, setIsOpen] = useState(false);
   const [renderKey, setRenderKey] = useState(0);
