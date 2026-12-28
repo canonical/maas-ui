@@ -1,7 +1,7 @@
 import { Strip } from "@canonical/react-components";
 import { useDispatch, useSelector } from "react-redux";
 
-import { useZones } from "@/app/api/query/zones";
+import { useAllZones } from "@/app/api/query/zones";
 import Definition from "@/app/base/components/Definition";
 import EditableSection from "@/app/base/components/EditableSection";
 import FormikForm from "@/app/base/components/FormikForm";
@@ -43,7 +43,7 @@ const DeviceConfiguration = ({ systemId }: Props): React.ReactElement => {
   const deviceTags = useSelector((state: RootState) =>
     tagSelectors.getByIDs(state, device?.tags || null)
   );
-  const zones = useZones();
+  const zones = useAllZones();
   const loaded = isDeviceDetails(device) && !zones.isPending;
   const canEdit = useCanEdit(device, true);
   useWindowTitle(`${`${device?.hostname}` || "Device"} configuration`);

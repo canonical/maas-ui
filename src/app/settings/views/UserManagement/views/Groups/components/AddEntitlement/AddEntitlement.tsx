@@ -17,7 +17,7 @@ import {
   useAddGroupEntitlement,
   useGroupEntitlements,
 } from "@/app/api/query/groups";
-import { usePools } from "@/app/api/query/pools";
+import { useAllPools } from "@/app/api/query/pools";
 import type {
   AddGroupEntitlementError,
   UserGroupResponse,
@@ -47,7 +47,7 @@ const AddEntitlementSchema = Yup.object().shape({
 
 const AddEntitlement = ({ group_id }: AddEntitlementProps) => {
   const { closeSidePanel } = useSidePanel();
-  const pools = usePools();
+  const pools = useAllPools();
   const addEntitlement = useAddGroupEntitlement();
   const groupEntitlements = useGroupEntitlements({
     path: { group_id },

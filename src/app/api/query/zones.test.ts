@@ -1,4 +1,7 @@
+import { HttpResponse } from "msw";
+
 import {
+  useAllZones,
   useZones,
   useZoneCount,
   useGetZone,
@@ -7,17 +10,65 @@ import {
   useDeleteZone,
   useZonesStatistics,
 } from "@/app/api/query/zones";
-import type { ZoneRequest } from "@/app/apiclient";
+import type {
+  ListZonesResponse,
+  ZoneRequest,
+  ZonesWithStatisticsListResponse,
+} from "@/app/apiclient";
+import { zone, zoneWithStatistics } from "@/testing/factories";
 import {
   mockZones,
   zoneResolvers,
   mockZonesWithStatistics,
 } from "@/testing/resolvers/zones";
 import {
+  createResolver,
   renderHookWithProviders,
   setupMockServer,
   waitFor,
 } from "@/testing/utils";
+
+// Page the results like the v3 API does: 20 per page unless the request asks
+// for another size.
+const pageOf = <T>(items: T[], request: Request) => {
+  const params = new URL(request.url).searchParams;
+  const page = Number(params.get("page") ?? 1);
+  const size = Number(params.get("size") ?? 20);
+  return items.slice((page - 1) * size, page * size);
+};
+
+const pagedZones = createResolver({
+  method: "get",
+  path: "zones",
+  data: mockZones,
+  error: { message: "Internal server error", code: 500, kind: "Error" },
+  respond: (data: ListZonesResponse | undefined, { request }) => {
+    const zones = data ?? mockZones;
+    return HttpResponse.json({
+      ...zones,
+      items: pageOf(zones.items, request),
+    });
+  },
+});
+
+const pagedZoneStatistics = createResolver({
+  method: "get",
+  path: "zones:statistics",
+  data: mockZonesWithStatistics,
+  error: { message: "Internal server error", code: 500, kind: "Error" },
+  respond: (data: ZonesWithStatisticsListResponse | undefined, { request }) => {
+    const ids = new URL(request.url).searchParams.getAll("id").map(Number);
+    const matching = (data ?? mockZonesWithStatistics).items.filter(
+      (stats) => ids.length === 0 || ids.includes(stats.id)
+    );
+    return HttpResponse.json({
+      items: pageOf(matching, request),
+      total: matching.length,
+    });
+  },
+});
+
+const manyZones = Array.from({ length: 120 }, () => zone());
 
 const mockServer = setupMockServer(
   zoneResolvers.listZones.handler(),
@@ -35,6 +86,56 @@ describe("useZones", () => {
       expect(result.current.isSuccess).toBe(true);
     });
     expect(result.current.data).toMatchObject(mockZones);
+  });
+});
+
+describe("useZones statistics", () => {
+  it("fetches the statistics of every zone on a page larger than 20", async () => {
+    const zones = manyZones.slice(0, 50);
+    const statistics = zones.map(({ id }) => zoneWithStatistics({ id }));
+    mockServer.use(
+      zoneResolvers.listZones.handler({ items: zones, total: 120 }),
+      pagedZoneStatistics.handler({ items: statistics, total: 50 })
+    );
+    const { result } = renderHookWithProviders(() =>
+      useZones({ query: { page: 1, size: 50 } })
+    );
+    await waitFor(() => {
+      expect(result.current.data?.items.every((item) => item.statistics)).toBe(
+        true
+      );
+    });
+    expect(result.current.data?.items.map((item) => item.statistics)).toEqual(
+      statistics
+    );
+  });
+});
+
+describe("useAllZones", () => {
+  it("returns every zone, not only the API's first page", async () => {
+    mockServer.use(
+      pagedZones.handler({ items: manyZones, total: manyZones.length })
+    );
+    const { result } = renderHookWithProviders(() => useAllZones());
+    await waitFor(() => {
+      expect(result.current.isSuccess).toBe(true);
+    });
+    expect(result.current.data?.items).toEqual(manyZones);
+  });
+
+  it("does not return a partial list when a later page fails", async () => {
+    mockServer.use(
+      pagedZones.error(undefined, {
+        when: ({ request }) =>
+          new URL(request.url).searchParams.get("page") === "2",
+      }),
+      pagedZones.handler({ items: manyZones, total: manyZones.length })
+    );
+    const { result } = renderHookWithProviders(() => useAllZones());
+    await waitFor(() => {
+      expect(result.current.isError).toBe(true);
+    });
+    expect(result.current.data).toBeUndefined();
   });
 });
 

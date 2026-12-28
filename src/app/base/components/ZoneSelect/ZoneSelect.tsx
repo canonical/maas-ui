@@ -2,7 +2,7 @@ import type { HTMLProps } from "react";
 
 import { Select } from "@canonical/react-components";
 
-import { useZones } from "@/app/api/query/zones";
+import { useAllZones } from "@/app/api/query/zones";
 import FormikField from "@/app/base/components/FormikField";
 
 type Props = HTMLProps<HTMLSelectElement> & {
@@ -23,7 +23,7 @@ export const ZoneSelect = ({
   valueKey,
   ...props
 }: Props): React.ReactElement => {
-  const zones = useZones();
+  const zones = useAllZones();
 
   return (
     <FormikField

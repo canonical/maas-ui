@@ -4,7 +4,7 @@ import { Tooltip } from "@canonical/react-components";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router";
 
-import { useZones } from "@/app/api/query/zones";
+import { useAllZones } from "@/app/api/query/zones";
 import type { ZoneResponse } from "@/app/apiclient";
 import DoubleRow from "@/app/base/components/DoubleRow";
 import Spinner from "@/app/base/components/Spinner";
@@ -47,7 +47,7 @@ export const ZoneColumn = ({
   const machine = useSelector((state: RootState) =>
     machineSelectors.getById(state, systemId)
   );
-  const zones = useZones();
+  const zones = useAllZones();
   const toggleMenu = useToggleMenu(onToggleMenu || null);
   let zoneLinks;
   const machineZones = zones.data?.items?.filter(

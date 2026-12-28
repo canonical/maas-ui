@@ -13,8 +13,8 @@ import AddMachineFormFields from "../AddMachineFormFields";
 import type { AddMachineValues } from "../types";
 
 import { useArchitectures } from "@/app/api/query/architectures";
-import { usePools } from "@/app/api/query/pools";
-import { useZones } from "@/app/api/query/zones";
+import { useAllPools } from "@/app/api/query/pools";
+import { useAllZones } from "@/app/api/query/zones";
 import FormikForm from "@/app/base/components/FormikForm";
 import docsUrls from "@/app/base/docsUrls";
 import { useFetchActions } from "@/app/base/hooks";
@@ -53,8 +53,8 @@ export const AddMachineForm = (): ReactElement => {
   const machineErrors = useSelector(machineSelectors.errors);
   const powerTypes = useSelector(powerTypesSelectors.get);
   const powerTypesLoaded = useSelector(powerTypesSelectors.loaded);
-  const resourcePools = usePools();
-  const zones = useZones();
+  const resourcePools = useAllPools();
+  const zones = useAllZones();
 
   const [powerType, setPowerType] = useState<PowerType | null>(null);
   const [secondarySubmit, setSecondarySubmit] = useState(false);

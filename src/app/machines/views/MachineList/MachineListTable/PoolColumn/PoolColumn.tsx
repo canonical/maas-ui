@@ -3,7 +3,7 @@ import { memo, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router";
 
-import { usePools } from "@/app/api/query/pools";
+import { useAllPools } from "@/app/api/query/pools";
 import type { ResourcePoolResponse } from "@/app/apiclient";
 import DoubleRow from "@/app/base/components/DoubleRow";
 import Spinner from "@/app/base/components/Spinner";
@@ -32,7 +32,7 @@ export const PoolColumn = ({
   const machine = useSelector((state: RootState) =>
     machineSelectors.getById(state, systemId)
   );
-  const { data: resourcePools } = usePools();
+  const { data: resourcePools } = useAllPools();
   const toggleMenu = useToggleMenu(onToggleMenu || null);
 
   let poolLinks;
