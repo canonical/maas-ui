@@ -356,6 +356,81 @@ describe("DeployFormFields", () => {
     });
   });
 
+  describe("hardware sync on non-Linux deploys", () => {
+    beforeEach(() => {
+      state.config.items[0].choices!.push(["windows", "Windows"]);
+      state.general.osInfo.data!.osystems.push(["windows", "Windows"]);
+      state.general.osInfo.data!.releases.push([
+        "windows/win2016",
+        "Windows Server 2016",
+      ]);
+    });
+
+    it("disables 'Periodically sync hardware' for an OS that can't sync", async () => {
+      renderWithProviders(<DeployForm isViewingDetails={false} />, { state });
+      const checkbox = screen.getByRole("checkbox", {
+        name: /Periodically sync hardware/,
+      });
+      expect(checkbox).not.toBeDisabled();
+
+      await userEvent.selectOptions(
+        screen.getByRole("combobox", { name: "OS" }),
+        "windows"
+      );
+
+      expect(checkbox).toBeDisabled();
+      expect(checkbox).toHaveAccessibleDescription(
+        "Hardware sync is only available for Linux deployments."
+      );
+    });
+
+    it("does not send enable_hw_sync after switching to an OS that can't sync", async () => {
+      state.machine.selected = { items: [state.machine.items[0].system_id] };
+      const { store } = renderWithProviders(
+        <DeployForm isViewingDetails={false} />,
+        { state }
+      );
+      const checkbox = screen.getByRole("checkbox", {
+        name: /Periodically sync hardware/,
+      });
+      await userEvent.click(checkbox);
+      expect(checkbox).toBeChecked();
+
+      await userEvent.selectOptions(
+        screen.getByRole("combobox", { name: "OS" }),
+        "windows"
+      );
+      expect(checkbox).not.toBeChecked();
+      await userEvent.click(
+        screen.getByRole("button", { name: /Deploy machine/ })
+      );
+
+      await waitFor(() => {
+        const action = store
+          .getActions()
+          .find((action) => action.type === "machine/deploy");
+        expect(action?.payload?.params?.extra?.osystem).toBe("windows");
+      });
+      const action = store
+        .getActions()
+        .find((action) => action.type === "machine/deploy");
+      expect(action?.payload?.params?.extra?.enable_hw_sync).toBeUndefined();
+    });
+
+    it("keeps 'Periodically sync hardware' available for other Linux distributions", async () => {
+      renderWithProviders(<DeployForm isViewingDetails={false} />, { state });
+
+      await userEvent.selectOptions(
+        screen.getByRole("combobox", { name: "OS" }),
+        "centos"
+      );
+
+      expect(
+        screen.getByRole("checkbox", { name: /Periodically sync hardware/ })
+      ).not.toBeDisabled();
+    });
+  });
+
   it("selects 'Deploy to disk' as the default deployment target", () => {
     renderWithProviders(<DeployForm isViewingDetails={false} />, { state });
 

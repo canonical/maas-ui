@@ -31,6 +31,16 @@ import {
 import type { RootState } from "@/app/store/root/types";
 import { timeSpanToMinutes } from "@/app/utils";
 
+// MAAS only sets up hardware sync on Linux deploys and custom images, and
+// rejects the deploy for any other OS (LINUX_OSYSTEMS in maascommon.osystem).
+export const HARDWARE_SYNC_OSYSTEMS = [
+  "ubuntu",
+  "centos",
+  "rhel",
+  "ol",
+  "custom",
+];
+
 export const DeployFormFields = (): React.ReactElement => {
   const [userDataVisible, setUserDataVisible] = useState(false);
   const formikProps = useFormikContext<DeployFormValues>();
@@ -51,6 +61,7 @@ export const DeployFormFields = (): React.ReactElement => {
   const hardwareSyncInterval = useSelector(
     configSelectors.hardwareSyncInterval
   );
+  const canSyncHardware = HARDWARE_SYNC_OSYSTEMS.includes(values.oSystem);
 
   // When the kernel options change then reset the selected kernel. If the
   // selected release contains the default kernel then select it.
@@ -98,6 +109,17 @@ export const DeployFormFields = (): React.ReactElement => {
               onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
                 handleChange(e);
                 const value = e.target.value;
+                if (!HARDWARE_SYNC_OSYSTEMS.includes(value)) {
+                  setFieldValue("enableHwSync", false).catch(
+                    (reason: unknown) => {
+                      throw new FormikFieldChangeError(
+                        "enableHwSync",
+                        "setFieldValue",
+                        reason as string
+                      );
+                    }
+                  );
+                }
                 setFieldValue("kernel", "").catch((reason: unknown) => {
                   throw new FormikFieldChangeError(
                     "kernel",
@@ -237,14 +259,19 @@ export const DeployFormFields = (): React.ReactElement => {
               />
             )}
             <FormikField
+              disabled={!canSyncHardware}
               help={
-                <>
-                  Hardware sync interval:{" "}
-                  {!hardwareSyncInterval
-                    ? "Invalid"
-                    : `${timeSpanToMinutes(hardwareSyncInterval)} minutes`}{" "}
-                  - Admins can change this in the global settings.
-                </>
+                canSyncHardware ? (
+                  <>
+                    Hardware sync interval:{" "}
+                    {!hardwareSyncInterval
+                      ? "Invalid"
+                      : `${timeSpanToMinutes(hardwareSyncInterval)} minutes`}{" "}
+                    - Admins can change this in the global settings.
+                  </>
+                ) : (
+                  "Hardware sync is only available for Linux deployments."
+                )
               }
               label={
                 <>
