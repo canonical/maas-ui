@@ -67,11 +67,13 @@ type BaseProps = {
 };
 
 type ActionProps = BaseProps & {
+  selected?: Selected[];
   setExpanded?: SetExpanded;
   setSelected?: SetSelected;
 };
 
 type WithoutActionProps = BaseProps & {
+  selected?: never;
   setExpanded?: never;
   setSelected?: never;
 };
@@ -204,6 +206,7 @@ const extractSelected = (
 
 const NetworkTable = ({
   node,
+  selected,
   setExpanded,
   setSelected,
 }: Props): ReactElement => {
@@ -256,6 +259,25 @@ const NetworkTable = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [rowSelection]
   );
+
+  // The side panel forms change the selection through setSelected, for
+  // example clearing it when they close. Keep the checked rows in step, or
+  // the table keeps showing rows as checked that are no longer selected.
+  useEffect(() => {
+    if (!selected) {
+      return;
+    }
+    const selectedIds = selected.map(generateUniqueId);
+    setRowSelection((current) => {
+      const checkedIds = Object.keys(current).filter((id) => current[id]);
+      const unchanged =
+        checkedIds.length === selectedIds.length &&
+        selectedIds.every((id) => current[id]);
+      return unchanged
+        ? current
+        : Object.fromEntries(selectedIds.map((id) => [id, true]));
+    });
+  }, [selected]);
 
   return (
     <GenericTable

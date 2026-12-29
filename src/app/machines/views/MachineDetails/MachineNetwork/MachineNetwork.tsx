@@ -43,6 +43,7 @@ const MachineNetwork = (): ReactElement => {
       interfaceTable={(_, setExpanded) => (
         <NetworkTable
           node={machine}
+          selected={selected}
           setExpanded={setExpanded}
           setSelected={setSelected}
         />
